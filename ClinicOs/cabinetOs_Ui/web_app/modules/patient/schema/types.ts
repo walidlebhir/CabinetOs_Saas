@@ -11,6 +11,7 @@ export type PatientInfo = {
   antecedents: string | null;
   adresse: string | null;
   ville: string | null;
+  photoUrl: string | null;
 };
 
 export type PatientInfoPayload = {

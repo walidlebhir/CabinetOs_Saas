@@ -5,7 +5,7 @@ resource "aws_lb_target_group" "backend" {
   port        = 8080
   protocol    = "HTTP"
   vpc_id      = module.network.vpc_id
-  target_type = "instance"
+  target_type = "ip"
 
   health_check {
     enabled             = true
@@ -29,7 +29,7 @@ resource "aws_lb_target_group" "frontend" {
   port        = 3000
   protocol    = "HTTP"
   vpc_id      = module.network.vpc_id
-  target_type = "instance"
+  target_type = "ip"
 
   health_check {
     enabled             = true
@@ -46,20 +46,6 @@ resource "aws_lb_target_group" "frontend" {
   tags = merge(local.common_tags, {
     Name = "${var.project_name}-${var.environment}-frontend-tg"
   })
-}
-
-# --- Target Group Attachments ---
-
-resource "aws_lb_target_group_attachment" "backend" {
-  target_group_arn = aws_lb_target_group.backend.arn
-  target_id        = aws_instance.backend.id
-  port             = 8080
-}
-
-resource "aws_lb_target_group_attachment" "frontend" {
-  target_group_arn = aws_lb_target_group.frontend.arn
-  target_id        = aws_instance.frontend.id
-  port             = 3000
 }
 
 # --- Application Load Balancer ---

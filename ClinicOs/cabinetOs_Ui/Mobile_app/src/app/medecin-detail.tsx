@@ -8,6 +8,7 @@ import { MedosButton } from '@/components/medos-button';
 import { MedosTextInput } from '@/components/medos-text-input';
 import { ThemedText } from '@/components/themed-text';
 import { MedosColors } from '@/constants/theme';
+import { useThemeStore } from '@/store/theme-store';
 import { getApiErrorMessage } from '@/lib/api';
 import { getMedecinProfil } from '@/services/medecin/medecin.api';
 import { getMyPatientInfo } from '@/services/patient/patient.api';
@@ -24,6 +25,8 @@ export default function MedecinDetailScreen() {
   const [heure, setHeure] = useState('');
   const [motif, setMotif] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const mode = useThemeStore((state) => state.mode);
+  const isDark = mode === 'dark';
 
   useEffect(() => {
     if (!id) return;
@@ -61,12 +64,12 @@ export default function MedecinDetailScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
-      <View style={styles.topBar}>
-        <Pressable onPress={() => router.back()} style={styles.back}>
-          <ArrowLeft size={20} color={MedosColors.navy} />
+    <SafeAreaView style={[styles.safeArea, isDark && styles.safeDark]} edges={['top', 'bottom']}>
+      <View style={[styles.topBar, isDark && styles.topBarDark]}>
+        <Pressable onPress={() => router.back()} style={[styles.back, isDark && styles.backDark]}>
+          <ArrowLeft size={20} color={isDark ? '#ffffff' : MedosColors.navy} />
         </Pressable>
-        <ThemedText style={styles.topTitle}>Prendre rendez-vous</ThemedText>
+        <ThemedText style={[styles.topTitle, isDark && styles.textLight]}>Prendre rendez-vous</ThemedText>
       </View>
 
       {loading ? (
@@ -76,19 +79,19 @@ export default function MedecinDetailScreen() {
       ) : (
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.hero}>
-            <ThemedText style={styles.name}>
+            <ThemedText style={[styles.name, isDark && styles.textLight]}>
               Dr {medecin.prenom} {medecin.nom}
             </ThemedText>
             <ThemedText style={styles.spec}>{medecin.specialite}</ThemedText>
-            <ThemedText style={styles.exp}>{medecin.anneesExperience} ans d'expérience</ThemedText>
+            <ThemedText style={styles.exp}>{medecin.anneesExperience} ans d&apos;expérience</ThemedText>
           </View>
 
           {medecin.disponibilites.length > 0 ? (
             <View style={styles.dispo}>
-              <ThemedText style={styles.dispoTitle}>Disponibilités</ThemedText>
+              <ThemedText style={[styles.dispoTitle, isDark && styles.textLight]}>Disponibilités</ThemedText>
               {medecin.disponibilites.map((d) => (
-                <View key={d.id} style={styles.dispoRow}>
-                  <ThemedText style={styles.dispoDay}>{d.joursemaine}</ThemedText>
+                <View key={d.id} style={[styles.dispoRow, isDark && styles.dispoRowDark]}>
+                  <ThemedText style={[styles.dispoDay, isDark && styles.textLight]}>{d.joursemaine}</ThemedText>
                   <ThemedText style={styles.dispoTime}>
                     {d.heurDebut} – {d.heurFin}
                   </ThemedText>
@@ -126,6 +129,7 @@ export default function MedecinDetailScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#ffffff' },
+  safeDark: { backgroundColor: '#000000' },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -134,7 +138,9 @@ const styles = StyleSheet.create({
     gap: 12,
     borderBottomWidth: 1,
     borderBottomColor: MedosColors.line,
+    backgroundColor: '#ffffff',
   },
+  topBarDark: { backgroundColor: '#000000', borderBottomColor: '#1f1f1f' },
   back: {
     width: 36,
     height: 36,
@@ -143,6 +149,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  backDark: { backgroundColor: '#1a1a1a' },
   topTitle: { fontSize: 17, fontWeight: '700', color: MedosColors.navy },
   center: { textAlign: 'center', color: MedosColors.slate, marginTop: 40, padding: 24 },
   content: { padding: 24, gap: 24, paddingBottom: 40 },
@@ -161,7 +168,9 @@ const styles = StyleSheet.create({
     borderColor: MedosColors.line,
     padding: 14,
   },
+  dispoRowDark: { backgroundColor: '#111111', borderColor: '#2a2a2a' },
   dispoDay: { fontSize: 14, fontWeight: '600', color: MedosColors.ink },
   dispoTime: { fontSize: 14, color: MedosColors.tealDark },
   form: { gap: 16 },
+  textLight: { color: '#ffffff' },
 });

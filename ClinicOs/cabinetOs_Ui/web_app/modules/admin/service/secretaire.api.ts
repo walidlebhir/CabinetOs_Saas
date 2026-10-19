@@ -2,6 +2,7 @@ import { api } from "@/lib/api";
 import type {
   Secretaire,
   SecretairePayload,
+  SecretaireSelfUpdatePayload,
   SecretaireUpdatePayload,
 } from "../schema/types";
 
@@ -27,6 +28,13 @@ export async function getAllSecretaires(): Promise<Secretaire[]> {
 
 export async function getMyProfile(): Promise<Secretaire> {
   const response = await api.get<Secretaire>("/api/secretaire/me");
+  return response.data;
+}
+
+export async function updateMyProfile(
+  payload: SecretaireSelfUpdatePayload
+): Promise<Secretaire> {
+  const response = await api.put<Secretaire>("/api/secretaire/me", payload);
   return response.data;
 }
 

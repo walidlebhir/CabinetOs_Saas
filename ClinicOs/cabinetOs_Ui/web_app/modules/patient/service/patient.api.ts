@@ -27,3 +27,19 @@ export async function updatePatientInfo(
     ? response.data
     : String(response.data);
 }
+
+export async function uploadPatientPhoto(file: File): Promise<PatientInfo> {
+  const formData = new FormData();
+  formData.append("file", file);
+  const response = await api.post<PatientInfo>(
+    "/patient/info/photo",
+    formData,
+    { headers: { "Content-Type": "multipart/form-data" } }
+  );
+  return response.data;
+}
+
+export async function deletePatientPhoto(): Promise<PatientInfo> {
+  const response = await api.delete<PatientInfo>("/patient/info/photo");
+  return response.data;
+}

@@ -31,6 +31,14 @@ export type RendezvousCreatePayload = {
   motif?: string;
 };
 
+// Payload de report d'un rendez-vous existant (patient) : nouveau créneau
+export type RendezvousUpdatePayload = {
+  date_rendezvous: string;
+  heur_debut: string;
+  heur_fin: string;
+  motif?: string;
+};
+
 export type Creneau = {
   heureDebut: string;
   heureFin: string;
@@ -57,5 +65,6 @@ export type MedecinProfilDetail = {
   teliphone: string | null;
   biographie: string | null;
   anneesExperience: number;
+  photoUrl: string | null;
   disponibilites: DisponibiliteMedecin[];
 };

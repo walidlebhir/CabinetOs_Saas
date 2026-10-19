@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { MedosColors } from '@/constants/theme';
+import { useThemeStore } from '@/store/theme-store';
 import { getCabinetDetail } from '@/services/cabinet/cabinet.api';
 import type { CabinetDetail, MedecinDetail } from '@/types/cabinet';
 
@@ -15,6 +16,8 @@ export default function CabinetDetailScreen() {
   const [cabinet, setCabinet] = useState<CabinetDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const mode = useThemeStore((state) => state.mode);
+  const isDark = mode === 'dark';
 
   useEffect(() => {
     if (!id) return;
@@ -29,12 +32,12 @@ export default function CabinetDetailScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
-      <View style={styles.topBar}>
-        <Pressable onPress={() => router.back()} style={styles.back}>
-          <ArrowLeft size={20} color={MedosColors.navy} />
+    <SafeAreaView style={[styles.safeArea, isDark && styles.safeDark]} edges={['top', 'bottom']}>
+      <View style={[styles.topBar, isDark && styles.topBarDark]}>
+        <Pressable onPress={() => router.back()} style={[styles.back, isDark && styles.backDark]}>
+          <ArrowLeft size={20} color={isDark ? '#ffffff' : MedosColors.navy} />
         </Pressable>
-        <ThemedText style={styles.topTitle}>Cabinet</ThemedText>
+        <ThemedText style={[styles.topTitle, isDark && styles.textLight]}>Cabinet</ThemedText>
       </View>
 
       {loading ? (
@@ -44,17 +47,17 @@ export default function CabinetDetailScreen() {
       ) : (
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.hero}>
-            <View style={styles.icon}>
+            <View style={[styles.icon, isDark && styles.iconDark]}>
               <Building2 size={28} color={MedosColors.teal} />
             </View>
-            <ThemedText style={styles.name}>{cabinet.nom}</ThemedText>
+            <ThemedText style={[styles.name, isDark && styles.textLight]}>{cabinet.nom}</ThemedText>
             <ThemedText style={styles.specialite}>{cabinet.specialite}</ThemedText>
             <ThemedText style={styles.ville}>
               {cabinet.ville ?? cabinet.localisation ?? 'Ville non renseignée'}
             </ThemedText>
           </View>
 
-          <ThemedText style={styles.sectionTitle}>
+          <ThemedText style={[styles.sectionTitle, isDark && styles.textLight]}>
             Médecins ({cabinet.medecins.length})
           </ThemedText>
 
@@ -62,15 +65,15 @@ export default function CabinetDetailScreen() {
             {cabinet.medecins.map((medecin) => (
               <Pressable
                 key={medecin.id}
-                style={styles.medecinCard}
+                style={[styles.medecinCard, isDark && styles.medecinCardDark]}
                 onPress={() => handleMedecin(medecin)}>
                 <View>
-                  <ThemedText style={styles.medecinName}>
+                  <ThemedText style={[styles.medecinName, isDark && styles.textLight]}>
                     Dr {medecin.prenom} {medecin.nom}
                   </ThemedText>
                   <ThemedText style={styles.medecinSpec}>{medecin.specialite}</ThemedText>
                   <ThemedText style={styles.medecinExp}>
-                    {medecin.anneesExperience} ans d'expérience
+                    {medecin.anneesExperience} ans d&apos;expérience
                   </ThemedText>
                 </View>
                 <ThemedText style={styles.reserve}>Réserver →</ThemedText>
@@ -85,6 +88,7 @@ export default function CabinetDetailScreen() {
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#ffffff' },
+  safeDark: { backgroundColor: '#000000' },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -93,7 +97,9 @@ const styles = StyleSheet.create({
     gap: 12,
     borderBottomWidth: 1,
     borderBottomColor: MedosColors.line,
+    backgroundColor: '#ffffff',
   },
+  topBarDark: { backgroundColor: '#000000', borderBottomColor: '#1f1f1f' },
   back: {
     width: 36,
     height: 36,
@@ -102,6 +108,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  backDark: { backgroundColor: '#1a1a1a' },
   topTitle: { fontSize: 17, fontWeight: '700', color: MedosColors.navy },
   center: { textAlign: 'center', color: MedosColors.slate, marginTop: 40, padding: 24 },
   content: { padding: 24, gap: 20, paddingBottom: 40 },
@@ -115,6 +122,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 4,
   },
+  iconDark: { backgroundColor: '#1a1a1a' },
   name: { fontSize: 22, fontWeight: '800', color: MedosColors.navy, textAlign: 'center' },
   specialite: { fontSize: 14, fontWeight: '600', color: MedosColors.tealDark },
   ville: { fontSize: 13, color: MedosColors.slate },
@@ -130,8 +138,10 @@ const styles = StyleSheet.create({
     borderColor: MedosColors.line,
     padding: 16,
   },
+  medecinCardDark: { backgroundColor: '#111111', borderColor: '#2a2a2a' },
   medecinName: { fontSize: 16, fontWeight: '700', color: MedosColors.ink },
   medecinSpec: { fontSize: 13, color: MedosColors.tealDark, marginTop: 2 },
   medecinExp: { fontSize: 12, color: MedosColors.slate, marginTop: 2 },
   reserve: { fontSize: 13, fontWeight: '700', color: MedosColors.tealDark },
+  textLight: { color: '#ffffff' },
 });

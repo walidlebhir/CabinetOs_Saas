@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X, ArrowRight, LogIn, UserPlus } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { label: "Accueil", href: "#accueil" },
-  { label: "Fonctionnalités", href: "#fonctionnalites" },
-  { label: "Solutions", href: "#solutions" },
+  { label: "Accueil", href: "/" },
+  { label: "Fonctionnalités", href: "/#fonctionnalites" },
+  { label: "Solutions", href: "/#solutions" },
   { label: "Pour les cabinets", href: "/cabinet" },
-  { label: "Pour les cliniques", href: "#cliniques" },
-  { label: "Tarifs", href: "#tarifs" },
-  { label: "À propos", href: "#apropos" },
+  { label: "Pour les cliniques", href: "/#cliniques" },
+  { label: "Tarifs", href: "/#tarifs" },
+  { label: "À propos", href: "/#apropos" },
 ];
 
 export function Navbar() {
@@ -43,9 +45,9 @@ export function Navbar() {
         )}
       >
         <div className="flex items-center gap-6 xl:gap-10">
-          <a href="#accueil" aria-label="MedOS — Accueil">
+          <Link href="/" aria-label="MedOS — Accueil">
             <Logo />
-          </a>
+          </Link>
 
           <nav className="hidden items-center gap-1 xl:flex">
             {NAV_LINKS.map((link) => (
@@ -61,6 +63,7 @@ export function Navbar() {
         </div>
 
         <div className="ml-auto hidden items-center gap-3 lg:flex">
+          <ThemeToggle />
           <Button variant="link" size="sm" href="/login">
             <LogIn className="h-4 w-4" />
             Connexion
@@ -71,14 +74,17 @@ export function Navbar() {
           </Button>
         </div>
 
-        <button
-          type="button"
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-          onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-medos-line bg-white text-medos-navy lg:hidden"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            onClick={() => setOpen((v) => !v)}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-medos-line bg-white text-medos-navy"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (

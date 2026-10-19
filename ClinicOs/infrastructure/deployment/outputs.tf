@@ -8,14 +8,29 @@ output "alb_arn" {
   value       = aws_lb.main.arn
 }
 
-output "backend_ec2_id" {
-  description = "Instance ID of the Spring Boot backend"
-  value       = aws_instance.backend.id
+output "backend_ecr_repository_url" {
+  description = "URL of the backend ECR repository (push target)"
+  value       = aws_ecr_repository.backend.repository_url
 }
 
-output "frontend_ec2_id" {
-  description = "Instance ID of the Next.js frontend"
-  value       = aws_instance.frontend.id
+output "frontend_ecr_repository_url" {
+  description = "URL of the frontend ECR repository (push target)"
+  value       = aws_ecr_repository.frontend.repository_url
+}
+
+output "ecs_cluster_name" {
+  description = "Name of the ECS Fargate cluster"
+  value       = aws_ecs_cluster.main.name
+}
+
+output "backend_task_definition_arn" {
+  description = "ARN of the backend ECS task definition"
+  value       = aws_ecs_task_definition.backend.arn
+}
+
+output "frontend_task_definition_arn" {
+  description = "ARN of the frontend ECS task definition"
+  value       = aws_ecs_task_definition.frontend.arn
 }
 
 output "rds_endpoint" {

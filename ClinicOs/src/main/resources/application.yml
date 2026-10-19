@@ -22,6 +22,8 @@ spring:
     serialization:
       fail-on-empty-beans: false
 
+
+# configuration de service Email :
   mail:
     host: ${MAIL_HOST:smtp.gmail.com}
     port: ${MAIL_PORT:587}
@@ -37,6 +39,21 @@ spring:
             required: ${MAIL_SMTP_STARTTLS:true}
         debug: ${MAIL_DEBUG:false}
 
+#redis configuration :
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: ${REDIS_DATABASE:0}
+      timeout: ${REDIS_TIMEOUT:2000ms}
+      lettuce:
+        pool:
+          max-active: ${REDIS_POOL_MAX_ACTIVE:8}
+          max-idle: ${REDIS_POOL_MAX_IDLE:8}
+          min-idle: ${REDIS_POOL_MIN_IDLE:0}
+          max-wait: ${REDIS_POOL_MAX_WAIT:-1ms}
+
   servlet:
     multipart:
       max-file-size: ${MULTIPART_MAX_FILE_SIZE:10MB}
@@ -44,10 +61,27 @@ spring:
 
 server:
   port: ${SERVER_PORT:8081}
+  address: ${SERVER_ADDRESS:0.0.0.0}
 
 jwt:
   secret: ${JWT_SECRET:}
   expiration: ${JWT_EXPIRATION:604800000}
+
+cache:
+  default-ttl: ${CACHE_DEFAULT_TTL:30m}
+
+app:
+  upload:
+    dir: ${UPLOAD_DIR:uploads}
+    baseUrl: ${UPLOAD_BASE_URL:http://localhost:8081}
+  superadmin:
+    # resynchronise la contrainte CHECK de users.role avec l'enum Role au demarrage.
+    # necessaire car ddl-auto=update ne modifie jamais une contrainte existante.
+    sync-role-constraint: ${SUPERADMIN_SYNC_ROLE_CONSTRAINT:true}
+    # creation du tout premier compte SUPER_ADMIN, uniquement si aucun n'existe deja.
+    # laissez ces variables vides une fois le compte cree.
+    bootstrap-email: ${SUPERADMIN_BOOTSTRAP_EMAIL:admin@gmail.com}
+    bootstrap-password: ${SUPERADMIN_BOOTSTRAP_PASSWORD:admin}
 
 springdoc:
   api-docs:

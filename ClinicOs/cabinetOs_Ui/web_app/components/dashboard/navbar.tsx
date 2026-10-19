@@ -5,18 +5,17 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Menu,
-  Bell,
   Search,
-  Globe,
   LogOut,
   ChevronDown,
   Settings,
   UserRound,
+  CreditCard,
 } from "lucide-react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CabinetSwitcher } from "@/components/admin/cabinet-switcher";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 import {
   clearSession,
   decodeJwtPayload,
@@ -29,6 +28,7 @@ type DashboardNavbarProps = {
   displayName?: string;
   settingsHref?: string;
   profileHref?: string;
+  paymentHref?: string;
 };
 
 export function DashboardNavbar({
@@ -36,6 +36,7 @@ export function DashboardNavbar({
   displayName = "Admin cabinet",
   settingsHref = "/admin-cabinet/parametres",
   profileHref = "/admin-cabinet/profil",
+  paymentHref,
 }: DashboardNavbarProps) {
   const router = useRouter();
   const accessToken = useSyncExternalStore(
@@ -104,19 +105,14 @@ export function DashboardNavbar({
       {user?.role === "ADMIN" && <CabinetSwitcher email={user.email} />}
 
       <div className="ml-auto flex items-center gap-2 sm:gap-3">
-        <Button variant="secondary" size="sm" href="/" className="hidden sm:inline-flex">
-          <Globe className="h-4 w-4" />
-          Site web
-        </Button>
-
-        <button
-          type="button"
-          aria-label="Notifications"
-          className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-medos-line bg-white text-medos-navy transition-colors hover:border-medos-teal/40 hover:bg-medos-frost"
-        >
-          <Bell className="h-4.5 w-4.5" />
-          <span className="absolute right-2 top-2 flex h-2 w-2 rounded-full bg-red-500 ring-2 ring-white" />
-        </button>
+        <NotificationBell
+          role={user?.role}
+          teamHref={
+            user?.role === "SECRETAIRE"
+              ? "/espace-secretaire/notifications"
+              : "/espace-medecin/notifications"
+          }
+        />
 
         <div className="h-8 w-px bg-medos-line" />
 
@@ -171,6 +167,17 @@ export function DashboardNavbar({
                 <UserRound className="h-4 w-4" />
                 Mon profil
               </Link>
+              {paymentHref && (
+                <Link
+                  href={paymentHref}
+                  role="menuitem"
+                  onClick={() => setMenuOpen(false)}
+                  className="flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-medos-ink transition-colors hover:bg-medos-frost hover:text-medos-teal-dark"
+                >
+                  <CreditCard className="h-4 w-4" />
+                  Paiement de l&apos;application
+                </Link>
+              )}
               <button
                 type="button"
                 role="menuitem"

@@ -15,6 +15,7 @@ public record PatientResponse(
         String allergie,
         String antecedents,
         String adresse,
-        String ville
+        String ville,
+        String photoUrl
 ) {
 }

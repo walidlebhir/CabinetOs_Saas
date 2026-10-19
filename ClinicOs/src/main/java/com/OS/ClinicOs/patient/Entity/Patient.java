@@ -62,6 +62,9 @@ public class Patient extends SoftDeletableEntity {
     @Builder.Default
     private List<Avis> avis = new ArrayList<>();
 
+    @Column(name = "photo_url", length = 500)
+    private String photoUrl;
+
     @CreationTimestamp
     private LocalDateTime CreatedAt;
 }

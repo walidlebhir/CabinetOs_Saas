@@ -80,7 +80,8 @@ public class HomeService {
                 medecin.getNumeroOrder() ,
                 medecin.getTeliphone() ,
                 medecin.getBiographie() ,
-                medecin.getAnneesExperience()
+                medecin.getAnneesExperience() ,
+                medecin.getPhotoUrl()
         );
     }
 
@@ -106,6 +107,7 @@ public class HomeService {
                 medecin.getTeliphone() ,
                 medecin.getBiographie() ,
                 medecin.getAnneesExperience() ,
+                medecin.getPhotoUrl() ,
                 dispo
         );
     }

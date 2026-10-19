@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { getCabinetDetail } from "@/modules/home/service/cabinet.api";
 import { extractApiErrorMessage } from "@/modules/auth/service/api-error";
+import { Avatar } from "@/components/ui/avatar";
 import type { CabinetDetail } from "@/modules/home/schema/types";
 
 export default function CabinetDetailPage() {
@@ -144,10 +145,12 @@ export default function CabinetDetailPage() {
                 className="flex flex-col rounded-2xl border border-medos-line bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-medos-teal/40 hover:shadow-md hover:shadow-medos-navy/5"
               >
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-medos-navy text-xs font-bold text-white">
-                    {medecin.prenom?.[0]}
-                    {medecin.nom?.[0]}
-                  </span>
+                  <Avatar
+                    src={medecin.photoUrl}
+                    alt={`Dr ${medecin.prenom} ${medecin.nom}`}
+                    fallback={`${medecin.prenom?.[0] ?? ""}${medecin.nom?.[0] ?? ""}`}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-medos-navy text-xs font-bold text-white"
+                  />
                   <div className="min-w-0 leading-tight">
                     <Link
                       href={`/espace-patient/cabinets/${cabinet.id}/medecins/${medecin.id}`}

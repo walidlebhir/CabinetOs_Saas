@@ -9,6 +9,8 @@ import com.OS.ClinicOs.medecin.Repository.MedecinRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
 import com.OS.ClinicOs.user.Entity.User;
 import com.OS.ClinicOs.user.Repository.UserRepository;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -39,6 +41,7 @@ public class CabinetConfigService {
 
     // creer un nouveau cabinet pour l'admin connecte
     @Transactional
+    @CacheEvict(cacheNames = "cabinets", allEntries = true)
     public ResponseEntity<String> CreateNewCabinet(CabinetRequestDto datacabinet , UserDetails user_concted ){
 
         User user = this.getUserConnecte(user_concted);
@@ -90,6 +93,7 @@ public class CabinetConfigService {
 
     // consulter un cabinet par son id
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "cabinets", key = "#cabinetId + ':' + #user_conected.username")
     public CabinetResponse getCabinet(UUID cabinetId , UserDetails user_conected){
         Cabinet cabinet = this.getOwnedCabinet(cabinetId , user_conected);
         return this.toResponse(cabinet);
@@ -97,6 +101,7 @@ public class CabinetConfigService {
 
     // mettre a jour la configuration d'un cabinet
     @Transactional
+    @CacheEvict(cacheNames = "cabinets", allEntries = true)
     public ResponseEntity<String> UpdateCabinet(UUID cabinetId , CabinetRequestDto datacabinet , UserDetails user_concted){
         Cabinet cabinet = this.getOwnedCabinet(cabinetId , user_concted);
 
@@ -115,12 +120,14 @@ public class CabinetConfigService {
 
     // activer un cabinet
     @Transactional
+    @CacheEvict(cacheNames = "cabinets", allEntries = true)
     public ResponseEntity<String> ActiverCabinet(UUID cabinetId , UserDetails user_conect){
         return this.changerStatus(cabinetId , Status.ACTIF , "cabinet active avec succes " , user_conect);
     }
 
     // desactiver un cabinet
     @Transactional
+    @CacheEvict(cacheNames = "cabinets", allEntries = true)
     public ResponseEntity<String> DesactiverCabinet(UUID cabinetId , UserDetails user_conect){
         return this.changerStatus(cabinetId , Status.INACTIF , "cabinet desactive avec succes " , user_conect);
     }

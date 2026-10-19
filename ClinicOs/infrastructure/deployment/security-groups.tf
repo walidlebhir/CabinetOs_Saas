@@ -41,7 +41,7 @@ resource "aws_vpc_security_group_egress_rule" "alb_egress_all" {
 
 resource "aws_security_group" "app" {
   name        = "${var.project_name}-${var.environment}-app-sg"
-  description = "Security group for the private EC2 instances"
+  description = "Security group for the private ECS Fargate tasks"
   vpc_id      = module.network.vpc_id
 
   tags = merge(local.common_tags, {
@@ -65,15 +65,6 @@ resource "aws_vpc_security_group_ingress_rule" "app_nextjs_from_alb" {
   to_port                      = 3000
   ip_protocol                  = "tcp"
   referenced_security_group_id = aws_security_group.alb.id
-}
-
-resource "aws_vpc_security_group_ingress_rule" "app_ssm_443" {
-  security_group_id = aws_security_group.app.id
-  description       = "Allow SSM Session Manager connectivity"
-  from_port         = 443
-  to_port           = 443
-  ip_protocol       = "tcp"
-  cidr_ipv4         = "0.0.0.0/0"
 }
 
 resource "aws_vpc_security_group_egress_rule" "app_egress_all" {

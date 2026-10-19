@@ -6,15 +6,22 @@ import {
   BriefcaseBusiness,
   Building2,
   CalendarDays,
+  Loader2,
   Mail,
   MapPin,
+  Pencil,
   Phone,
   RotateCw,
+  Save,
   UserRound,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { getMyProfile } from "@/modules/admin/service/secretaire.api";
+import { Input } from "@/components/ui/input";
+import {
+  getMyProfile,
+  updateMyProfile,
+} from "@/modules/admin/service/secretaire.api";
 import { extractApiErrorMessage } from "@/modules/auth/service/api-error";
 import type { Secretaire } from "@/modules/admin/schema/types";
 
@@ -30,6 +37,9 @@ export function MonProfilSecretaire() {
   const [secretaire, setSecretaire] = useState<Secretaire | null>(null);
   const [phase, setPhase] = useState<Phase>("loading");
   const [hasError, setHasError] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [form, setForm] = useState({ teliphone: "", adresse: "" });
 
   useEffect(() => {
     let cancelled = false;
@@ -78,6 +88,38 @@ export function MonProfilSecretaire() {
       }
     };
     void reload();
+  };
+
+  const startEditing = () => {
+    if (!secretaire) return;
+    setForm({
+      teliphone: secretaire.teliphone ?? "",
+      adresse: secretaire.adress ?? "",
+    });
+    setIsEditing(true);
+  };
+
+  const handleSave = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setIsSaving(true);
+    try {
+      const updated = await updateMyProfile({
+        teliphone: form.teliphone.trim(),
+        adresse: form.adresse.trim(),
+      });
+      setSecretaire(updated);
+      setIsEditing(false);
+      toast.success("Informations mises à jour.");
+    } catch (error) {
+      toast.error(
+        extractApiErrorMessage(
+          error,
+          "Impossible de mettre à jour vos informations."
+        )
+      );
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   if (phase === "loading") {
@@ -154,18 +196,27 @@ export function MonProfilSecretaire() {
               Secrétaire médicale
             </p>
           </div>
-          <Button
-            variant="secondary"
-            onClick={handleRefresh}
-            disabled={phase === "refreshing"}
-          >
-            <RotateCw
-              className={
-                phase === "refreshing" ? "h-4 w-4 animate-spin" : "h-4 w-4"
-              }
-            />
-            Actualiser
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              variant="secondary"
+              onClick={isEditing ? () => setIsEditing(false) : startEditing}
+            >
+              <Pencil className="h-4 w-4" />
+              {isEditing ? "Annuler" : "Modifier"}
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={handleRefresh}
+              disabled={phase === "refreshing"}
+            >
+              <RotateCw
+                className={
+                  phase === "refreshing" ? "h-4 w-4 animate-spin" : "h-4 w-4"
+                }
+              />
+              Actualiser
+            </Button>
+          </div>
         </div>
 
         <dl className="grid gap-px border-t border-medos-line bg-medos-line sm:grid-cols-2 lg:grid-cols-3">
@@ -214,6 +265,72 @@ export function MonProfilSecretaire() {
         </dl>
       </div>
 
+      {isEditing && (
+        <form
+          onSubmit={handleSave}
+          className="rounded-2xl border border-medos-line bg-white p-5 shadow-sm sm:p-6"
+        >
+          <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-medos-navy">
+            <Pencil className="h-4 w-4 text-medos-teal" />
+            Modifier mes informations
+          </h3>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="teliphone"
+                className="mb-1.5 block text-sm font-medium text-medos-navy"
+              >
+                Téléphone
+              </label>
+              <Input
+                id="teliphone"
+                value={form.teliphone}
+                onChange={(event) =>
+                  setForm((f) => ({ ...f, teliphone: event.target.value }))
+                }
+                placeholder="06 12 34 56 78"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label
+                htmlFor="adresse"
+                className="mb-1.5 block text-sm font-medium text-medos-navy"
+              >
+                Adresse
+              </label>
+              <textarea
+                id="adresse"
+                rows={2}
+                value={form.adresse}
+                onChange={(event) =>
+                  setForm((f) => ({ ...f, adresse: event.target.value }))
+                }
+                placeholder="Rue, ville…"
+                className="w-full rounded-lg border border-medos-line bg-white px-3 py-2.5 text-sm text-medos-ink placeholder:text-medos-slate/60 transition-colors focus:border-medos-teal focus:outline-2 focus:outline-offset-1 focus:outline-medos-teal/40"
+              />
+            </div>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Button type="submit" disabled={isSaving}>
+              {isSaving ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Save className="h-4 w-4" />
+              )}
+              {isSaving ? "Enregistrement…" : "Enregistrer"}
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => setIsEditing(false)}
+              disabled={isSaving}
+            >
+              Annuler
+            </Button>
+          </div>
+        </form>
+      )}
+
       <div className="rounded-2xl border border-medos-line bg-white p-5 shadow-sm sm:p-6">
         <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-medos-navy">
           <Building2 className="h-4 w-4 text-medos-teal" />
@@ -222,8 +339,8 @@ export function MonProfilSecretaire() {
         <p className="mt-3 text-sm leading-relaxed text-medos-slate">
           <BriefcaseBusiness className="mr-1.5 inline h-4 w-4 text-medos-teal" />
           Votre compte d&apos;accès a été créé par l&apos;administrateur du
-          cabinet. Pour toute modification de vos informations personnelles,
-          contactez l&apos;administration.
+          cabinet. Vous pouvez modifier vos coordonnées directement dans votre
+          profil.
         </p>
       </div>
     </div>

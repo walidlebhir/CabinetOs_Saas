@@ -34,7 +34,9 @@ export default function LoginPage() {
       const payload = decodeJwtPayload(tokens.access_token);
       toast.success("Connexion réussie !");
 
-      if (payload?.role === "ADMIN") {
+      if (payload?.role === "SUPER_ADMIN") {
+        router.push("/super-admin");
+      } else if (payload?.role === "ADMIN") {
         router.push("/selection-cabinet");
       } else if (payload?.role === "MEDECIN") {
         router.push("/espace-medecin");

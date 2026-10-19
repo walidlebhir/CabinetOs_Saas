@@ -47,4 +47,5 @@ public class Avis extends SoftDeletableEntity {
 
     @CreationTimestamp
     private LocalDateTime CreatedAt;
+
 }

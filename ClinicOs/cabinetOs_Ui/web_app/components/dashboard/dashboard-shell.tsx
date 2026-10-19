@@ -36,6 +36,7 @@ export function DashboardShell({
           displayName={config.displayName}
           settingsHref={config.settingsHref}
           profileHref={config.profileHref}
+          paymentHref={config.paymentHref}
         />
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
           <div className="mx-auto w-full max-w-7xl">{children}</div>

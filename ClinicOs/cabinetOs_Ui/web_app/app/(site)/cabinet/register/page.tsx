@@ -17,11 +17,13 @@ import {
   CalendarCheck,
   Users,
   BarChart3,
+  Check,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Logo } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 import { registerAdmin } from "@/modules/auth/service/register-admin.api";
 import { extractApiErrorMessage } from "@/modules/auth/service/api-error";
 import { saveAccessToken } from "@/lib/auth-storage";
@@ -174,85 +176,85 @@ export default function CabinetAdminRegisterPage() {
   };
 
   return (
-    <section className="flex min-h-screen items-center justify-center bg-medos-mist px-4 pt-36 pb-16 sm:pt-40 sm:pb-20">
-      <div className="w-full max-w-[1400px] overflow-hidden rounded-3xl border border-medos-line bg-white shadow-[0_8px_40px_-16px_rgba(6,59,92,0.25)] lg:grid lg:grid-cols-[420px_1fr] xl:grid-cols-[480px_1fr]">
-        <aside className="flex flex-col justify-between gap-10 bg-medos-navy p-8 text-white sm:p-10">
+    <section className="relative overflow-hidden bg-gradient-to-br from-medos-frost via-white to-medos-mist px-4 pb-16 pt-32 sm:pt-36">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-32 top-24 h-80 w-80 rounded-full bg-medos-cyan/10 blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-medos-teal/8 blur-3xl"
+      />
+
+      <div className="relative mx-auto w-full max-w-4xl">
+        <div className="flex flex-col items-center text-center">
           <Link href="/" aria-label="MedOS — Accueil">
-            <Logo dark />
+            <Logo />
           </Link>
+          <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-medos-line bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-medos-teal shadow-sm">
+            <Building2 className="h-3.5 w-3.5" />
+            Espace cabinet
+          </span>
+          <h1 className="mt-4 max-w-xl text-3xl font-bold tracking-tight text-medos-navy sm:text-4xl">
+            Créer votre espace{" "}
+            <span className="text-medos-teal">admin cabinet</span>
+          </h1>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-medos-slate sm:text-base">
+            Devenez administrateur de votre cabinet médical : pilotez rendez-vous,
+            équipe et activité depuis un tableau de bord dédié.
+          </p>
+        </div>
 
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-medos-cyan">
-              <Building2 className="h-3.5 w-3.5" />
-              Espace cabinet
-            </span>
-            <h2 className="mt-5 text-2xl font-bold leading-snug tracking-tight sm:text-3xl">
-              Devenez l&apos;administrateur de votre cabinet médical
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-cyan-100/75">
-              Créez votre compte en deux étapes, puis pilotez rendez-vous,
-              équipe et activité depuis un tableau de bord dédié.
-            </p>
-
-            <ol className="mt-8 space-y-5">
-              {STEPS.map((item) => (
-                <li key={item.index} className="flex items-start gap-4">
-                  <span
-                    className={
-                      step >= item.index
-                        ? "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-medos-teal text-sm font-bold"
-                        : "flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/25 text-sm font-bold text-cyan-100/60"
-                    }
-                  >
-                    {item.index}
-                  </span>
-                  <span>
-                    <span
-                      className={
-                        step >= item.index
-                          ? "block text-sm font-semibold"
-                          : "block text-sm font-semibold text-cyan-100/60"
-                      }
-                    >
-                      {item.label}
-                    </span>
-                    <span className="mt-0.5 block text-xs text-cyan-100/55">
-                      {item.description}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <ul className="space-y-4 border-t border-white/10 pt-6">
-            {PANEL_FEATURES.map((feature) => (
-              <li key={feature.title} className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10">
-                  <feature.icon className="h-4 w-4 text-medos-cyan" />
+        <div className="relative mx-auto mt-9 grid max-w-xl grid-cols-2 gap-3">
+          <div
+            aria-hidden
+            className="absolute left-1/4 right-1/4 top-5 h-0.5 bg-medos-line"
+          />
+          {STEPS.map((item) => {
+            const done = step > item.index;
+            const active = step === item.index;
+            return (
+              <div
+                key={item.index}
+                className="relative flex flex-col items-center text-center"
+              >
+                <span
+                  className={cn(
+                    "flex h-10 w-10 items-center justify-center rounded-full border text-sm font-bold transition-colors",
+                    active || done
+                      ? "border-medos-teal bg-medos-teal text-white shadow-md shadow-medos-teal/30"
+                      : "border-medos-line bg-white text-medos-slate"
+                  )}
+                >
+                  {done ? <Check className="h-4 w-4" /> : item.index}
                 </span>
-                <span>
-                  <span className="block text-sm font-semibold">
-                    {feature.title}
-                  </span>
-                  <span className="text-xs text-cyan-100/60">
-                    {feature.description}
-                  </span>
+                <span
+                  className={cn(
+                    "mt-2 text-sm font-semibold",
+                    active ? "text-medos-teal" : "text-medos-navy"
+                  )}
+                >
+                  {item.label}
                 </span>
-              </li>
-            ))}
-          </ul>
-        </aside>
+                <span className="mt-0.5 hidden text-xs text-medos-slate sm:block">
+                  {item.description}
+                </span>
+              </div>
+            );
+          })}
+        </div>
 
-        <div className="p-6 sm:p-10 lg:p-12">
-          <div>
+        <div className="mt-8 rounded-3xl border border-medos-line bg-white/95 p-6 shadow-[0_20px_60px_-28px_rgba(6,59,92,0.35)] backdrop-blur sm:p-10">
+          <div className="border-b border-medos-line pb-5">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-medos-teal">
               Étape {step} sur 2
             </p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-medos-navy sm:text-3xl">
-              Créer un espace Admin de cabinet
-            </h1>
-            <p className="mt-1.5 text-sm text-medos-slate">
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-medos-navy">
+              {step === 1
+                ? "Informations de connexion"
+                : "Profil professionnel"}
+            </h2>
+            <p className="mt-1 text-sm text-medos-slate">
               {step === 1
                 ? "Renseignez vos informations de connexion."
                 : "Complétez votre profil professionnel."}
@@ -260,7 +262,7 @@ export default function CabinetAdminRegisterPage() {
           </div>
 
           <form
-            className="mt-8 grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2"
+            className="mt-7 grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2"
             onSubmit={handleSubmit(onSubmit)}
             noValidate
           >
@@ -389,7 +391,7 @@ export default function CabinetAdminRegisterPage() {
                   </div>
                 </Field>
 
-                <div className="sm:col-span-2 pt-2">
+                <div className="pt-2 sm:col-span-2">
                   <Button
                     type="button"
                     size="lg"
@@ -509,17 +511,30 @@ export default function CabinetAdminRegisterPage() {
               </>
             )}
           </form>
-
-          <p className="mt-6 text-center text-sm text-medos-slate">
-            Vous avez déjà un espace ?{" "}
-            <Link
-              href="/login"
-              className="font-medium text-medos-teal hover:text-medos-teal-dark"
-            >
-              Se connecter
-            </Link>
-          </p>
         </div>
+
+        <ul className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+          {PANEL_FEATURES.map((feature) => (
+            <li
+              key={feature.title}
+              title={feature.description}
+              className="flex items-center gap-2 rounded-full border border-medos-line bg-white px-3.5 py-2 text-xs font-semibold text-medos-ink/80 shadow-sm"
+            >
+              <feature.icon className="h-3.5 w-3.5 text-medos-teal" />
+              {feature.title}
+            </li>
+          ))}
+        </ul>
+
+        <p className="mt-6 text-center text-sm text-medos-slate">
+          Vous avez déjà un espace ?{" "}
+          <Link
+            href="/login"
+            className="font-medium text-medos-teal hover:text-medos-teal-dark"
+          >
+            Se connecter
+          </Link>
+        </p>
       </div>
     </section>
   );

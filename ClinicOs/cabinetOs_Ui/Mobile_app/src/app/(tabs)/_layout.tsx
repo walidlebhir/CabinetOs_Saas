@@ -1,12 +1,12 @@
 import { Calendar, Home, Search, User } from 'lucide-react-native';
 import { Tabs } from 'expo-router';
-import { useColorScheme } from 'react-native';
 
 import { Colors, MedosColors } from '@/constants/theme';
+import { useThemeStore } from '@/store/theme-store';
 
 export default function TabsLayout() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'light' ? 'light' : 'dark'];
+  const mode = useThemeStore((state) => state.mode);
+  const colors = Colors[mode];
 
   return (
     <Tabs
@@ -14,10 +14,10 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: MedosColors.teal,
-        tabBarInactiveTintColor: MedosColors.slate,
+        tabBarInactiveTintColor: mode === 'dark' ? '#8fb3c2' : MedosColors.slate,
         tabBarStyle: {
           backgroundColor: colors.background,
-          borderTopColor: MedosColors.line,
+          borderTopColor: mode === 'dark' ? '#1f1f1f' : MedosColors.line,
         },
         tabBarLabelStyle: {
           fontSize: 11,
@@ -52,6 +52,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, size }) => <User color={color} size={size} />,
         }}
       />
+      <Tabs.Screen name="settings" options={{ href: null }} />
     </Tabs>
   );
 }

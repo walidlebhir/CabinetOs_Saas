@@ -1,13 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { Building2, UserRound } from "lucide-react";
+import { Building2, CreditCard, Mail, Palette, UserRound } from "lucide-react";
 import { CabinetConfig } from "@/components/admin/cabinet-config";
+import { CabinetEmailConfig } from "@/components/admin/cabinet-email-config";
 import { MonProfilMedecin } from "@/components/medecin/mon-profil";
+import { ApplicationPaiement } from "@/components/admin/application-paiement";
+import { AppearanceSettings } from "@/components/settings/appearance-settings";
 
 const TABS = [
   { id: "cabinet", label: "Cabinet", icon: Building2 },
+  { id: "email", label: "Email", icon: Mail },
   { id: "profil", label: "Mon profil", icon: UserRound },
+  { id: "apparence", label: "Apparence", icon: Palette },
+  { id: "paiement", label: "Paiement", icon: CreditCard },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -44,7 +50,17 @@ export function ParametresTabs() {
         })}
       </div>
 
-      {tab === "cabinet" ? <CabinetConfig /> : <MonProfilMedecin />}
+      {tab === "cabinet" ? (
+        <CabinetConfig />
+      ) : tab === "email" ? (
+        <CabinetEmailConfig />
+      ) : tab === "profil" ? (
+        <MonProfilMedecin />
+      ) : tab === "apparence" ? (
+        <AppearanceSettings />
+      ) : (
+        <ApplicationPaiement />
+      )}
     </div>
   );
 }

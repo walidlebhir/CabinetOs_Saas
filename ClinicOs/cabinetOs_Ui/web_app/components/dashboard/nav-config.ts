@@ -1,18 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import {
-  LayoutDashboard,
-  CalendarDays,
-  Users,
-  Stethoscope,
-  UserCog,
-  CalendarRange,
-  FolderOpen,
-  BarChart3,
-  Settings,
-  Home,
-  Building2,
-  UserRound,
-} from "lucide-react";
+import { LayoutDashboard, CalendarDays, Users, Stethoscope, UserCog, CalendarRange, FolderOpen, BarChart3, Settings, Home, Building2, UserRound, Bell, CreditCard } from "lucide-react";
 
 export type SidebarNavItem = {
   title: string;
@@ -36,6 +23,7 @@ export const ADMIN_SIDEBAR_SECTIONS: SidebarSection[] = [
       },
       { title: "Rendez-vous", href: "/admin-cabinet/rendez-vous", icon: CalendarDays },
       { title: "Planning", href: "/admin-cabinet/planning", icon: CalendarRange },
+      { title: "Notifications", href: "/admin-cabinet/notifications", icon: Bell },
     ],
   },
   {
@@ -92,6 +80,7 @@ export const MEDECIN_SIDEBAR_SECTIONS: SidebarSection[] = [
       },
       { title: "Rendez-vous", href: "/espace-medecin/rendez-vous", icon: CalendarDays },
       { title: "Mon planning", href: "/espace-medecin/planning", icon: CalendarRange },
+      { title: "Notifications", href: "/espace-medecin/notifications", icon: Bell },
     ],
   },
   {
@@ -103,6 +92,12 @@ export const MEDECIN_SIDEBAR_SECTIONS: SidebarSection[] = [
         href: "/espace-medecin/dossiers",
         icon: FolderOpen,
       },
+    ],
+  },
+  {
+    label: "Pilotage",
+    items: [
+      { title: "Paramètres", href: "/espace-medecin/parametres", icon: Settings },
     ],
   },
 ];
@@ -117,6 +112,7 @@ export const SECRETAIRE_SIDEBAR_SECTIONS: SidebarSection[] = [
         icon: LayoutDashboard,
       },
       { title: "Rendez-vous", href: "/espace-secretaire/rendez-vous", icon: CalendarDays },
+      { title: "Notifications", href: "/espace-secretaire/notifications", icon: Bell },
     ],
   },
   {
@@ -127,9 +123,52 @@ export const SECRETAIRE_SIDEBAR_SECTIONS: SidebarSection[] = [
       { title: "Mon profil", href: "/espace-secretaire/profil", icon: UserRound },
     ],
   },
+  {
+    label: "Pilotage",
+    items: [
+      {
+        title: "Paramètres",
+        href: "/espace-secretaire/parametres",
+        icon: Settings,
+      },
+    ],
+  },
 ];
 
-export type DashboardSpace = "admin" | "patient" | "medecin" | "secretaire";
+export const SUPER_ADMIN_SIDEBAR_SECTIONS: SidebarSection[] = [
+  {
+    label: "Plateforme",
+    items: [
+      {
+        title: "Tableau de bord",
+        href: "/super-admin",
+        icon: LayoutDashboard,
+      },
+      {
+        title: "Cabinets",
+        href: "/super-admin/cabinets",
+        icon: Building2,
+      },
+      {
+        title: "Utilisateurs",
+        href: "/super-admin/utilisateurs",
+        icon: Users,
+      },
+      {
+        title: "Plans et abonnements",
+        href: "/super-admin/abonnements",
+        icon: CreditCard,
+      },
+    ],
+  },
+];
+
+export type DashboardSpace =
+  | "admin"
+  | "super-admin"
+  | "patient"
+  | "medecin"
+  | "secretaire";
 
 export type DashboardSpaceConfig = {
   sections: SidebarSection[];
@@ -138,6 +177,7 @@ export type DashboardSpaceConfig = {
   displayName: string;
   settingsHref: string;
   profileHref: string;
+  paymentHref?: string;
 };
 
 export const DASHBOARD_SPACES: Record<DashboardSpace, DashboardSpaceConfig> = {
@@ -148,6 +188,15 @@ export const DASHBOARD_SPACES: Record<DashboardSpace, DashboardSpaceConfig> = {
     displayName: "Admin cabinet",
     settingsHref: "/admin-cabinet/parametres",
     profileHref: "/admin-cabinet/profil",
+    paymentHref: "/admin-cabinet/paiement",
+  },
+  "super-admin": {
+    sections: SUPER_ADMIN_SIDEBAR_SECTIONS,
+    brandTitle: "Console plateforme",
+    brandRole: "Super administrateur",
+    displayName: "Super Admin",
+    settingsHref: "/super-admin",
+    profileHref: "/super-admin",
   },
   patient: {
     sections: PATIENT_SIDEBAR_SECTIONS,
@@ -162,7 +211,7 @@ export const DASHBOARD_SPACES: Record<DashboardSpace, DashboardSpaceConfig> = {
     brandTitle: "Espace médecin",
     brandRole: "Médecin",
     displayName: "Docteur",
-    settingsHref: "/espace-medecin",
+    settingsHref: "/espace-medecin/parametres",
     profileHref: "/espace-medecin/profil",
   },
   secretaire: {
@@ -170,7 +219,7 @@ export const DASHBOARD_SPACES: Record<DashboardSpace, DashboardSpaceConfig> = {
     brandTitle: "Espace secrétaire",
     brandRole: "Secrétariat",
     displayName: "Secrétaire",
-    settingsHref: "/espace-secretaire",
+    settingsHref: "/espace-secretaire/parametres",
     profileHref: "/espace-secretaire/profil",
   },
 };

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
@@ -9,6 +10,19 @@ import {
   type SidebarSection,
 } from "@/components/dashboard/nav-config";
 import { cn } from "@/lib/utils";
+
+function LinkPendingHint() {
+  const { pending } = useLinkStatus();
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-medos-teal transition-opacity",
+        pending ? "opacity-100 animate-pulse" : "opacity-0"
+      )}
+    />
+  );
+}
 
 type DashboardSidebarProps = {
   mobileOpen: boolean;
@@ -84,6 +98,7 @@ export function DashboardSidebar({
                     >
                       <item.icon className="h-4.5 w-4.5 shrink-0" />
                       {item.title}
+                      <LinkPendingHint />
                     </Link>
                   </li>
                 ))}

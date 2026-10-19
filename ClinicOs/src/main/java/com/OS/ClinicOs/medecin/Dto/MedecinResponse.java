@@ -16,6 +16,7 @@ public record MedecinResponse(
         UUID accountId ,
         Boolean accountActive ,
         UUID cabinetId ,
-        String cabinetNom
+        String cabinetNom ,
+        String photoUrl
 ) {
 }

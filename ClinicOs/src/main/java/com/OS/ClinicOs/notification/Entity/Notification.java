@@ -1,5 +1,6 @@
 package com.OS.ClinicOs.notification.Entity;
 
+import com.OS.ClinicOs.cabinet.Entity.Cabinet;
 import com.OS.ClinicOs.notification.Entity.Enum.StatusNotification;
 import com.OS.ClinicOs.notification.Entity.Enum.TypeCanal;
 import com.OS.ClinicOs.notification.Entity.Enum.TypeNotification;
@@ -27,14 +28,18 @@ public class Notification extends SoftDeletableEntity {
     @JoinColumn(name = "user_id")
     private User user;
 
+    @ManyToOne
+    @JoinColumn(name = "cabinet_id")
+    private Cabinet cabinet;
+
     @Enumerated(EnumType.STRING)
     private TypeNotification type;
 
     private String titre;
     private String message;
     private Boolean lu;
-    private LocalDateTime date_envoi;
-    private LocalDateTime date_lecture;
+    private LocalDateTime dateEnvoi;
+    private LocalDateTime dateLecture;
 
     @Enumerated(EnumType.STRING)
     private TypeCanal canal;

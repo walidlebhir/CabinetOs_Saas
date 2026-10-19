@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SectionPage } from "@/components/dashboard/section-page";
+import { DossiersManager } from "@/components/dossiers/dossiers-manager";
 
 export const metadata: Metadata = {
   title: "Dossiers médicaux",
@@ -7,10 +7,21 @@ export const metadata: Metadata = {
 
 export default function DossiersPage() {
   return (
-    <SectionPage
-      eyebrow="Cabinet"
-      title="Dossiers médicaux"
-      description="Accédez aux dossiers médicaux de vos patients : antécédents, ordonnances et documents."
-    />
+    <div className="space-y-6">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-medos-teal">
+          Patients
+        </p>
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-medos-navy sm:text-3xl">
+          Dossiers médicaux
+        </h1>
+        <p className="mt-1.5 max-w-2xl text-sm text-medos-slate">
+          Consultez et suivez les dossiers médicaux de vos patients :
+          diagnostics, observations et traitements.
+        </p>
+      </div>
+
+      <DossiersManager mode="medecin" />
+    </div>
   );
 }

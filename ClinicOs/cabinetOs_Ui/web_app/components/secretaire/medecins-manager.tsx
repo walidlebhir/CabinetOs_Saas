@@ -1,15 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   BadgeCheck,
   Building2,
   RotateCw,
   ShieldOff,
   Stethoscope,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Avatar } from "@/components/ui/avatar";
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { extractApiErrorMessage } from "@/modules/auth/service/api-error";
 import {
@@ -62,12 +64,48 @@ export function MedecinsManagerSecretaire() {
   const [toggleTarget, setToggleTarget] = useState<ToggleTarget | null>(null);
   const [isToggling, setIsToggling] = useState(false);
 
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const headerCheckboxRef = useRef<HTMLInputElement>(null);
+
+  const allSelected =
+    medecins.length > 0 && selectedIds.size === medecins.length;
+  const someSelected = selectedIds.size > 0 && !allSelected;
+
+  useEffect(() => {
+    if (headerCheckboxRef.current) {
+      headerCheckboxRef.current.indeterminate = someSelected;
+    }
+  }, [someSelected]);
+
+  const toggleAll = useCallback(() => {
+    setSelectedIds((current) =>
+      medecins.length > 0 && current.size === medecins.length
+        ? new Set()
+        : new Set(medecins.map((medecin) => medecin.id))
+    );
+  }, [medecins]);
+
+  const toggleSelected = useCallback((id: string) => {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  }, []);
+
+  const clearSelection = useCallback(() => setSelectedIds(new Set()), []);
+
   useEffect(() => {
     let cancelled = false;
     getMedecinsDeMonCabinet()
       .then((data) => {
         if (!cancelled) {
           setMedecins(data);
+          setSelectedIds(new Set());
           setCabinetNom(data[0]?.cabinetNom ?? null);
           setHasError(false);
           setPhase("ready");
@@ -95,6 +133,7 @@ export function MedecinsManagerSecretaire() {
     try {
       const data = await getMedecinsDeMonCabinet();
       setMedecins(data);
+      setSelectedIds(new Set());
       setCabinetNom(data[0]?.cabinetNom ?? null);
       setHasError(false);
     } catch (error) {
@@ -222,23 +261,44 @@ export function MedecinsManagerSecretaire() {
         </div>
       ) : (
         <section className="rounded-2xl border border-medos-line bg-white shadow-sm">
-          <header className="flex items-center justify-between border-b border-medos-line px-5 py-4">
+          <header className="flex flex-wrap items-center justify-between gap-3 border-b border-medos-line px-5 py-4">
             <div>
               <h2 className="text-base font-bold text-medos-navy">
                 Liste des médecins
               </h2>
               <p className="text-xs text-medos-slate">
-                {medecins.length}{" "}
-                {medecins.length > 1
-                  ? "médecins enregistrés"
-                  : "médecin enregistré"}
+                {selectedIds.size > 0
+                  ? `${selectedIds.size} sélectionné${
+                      selectedIds.size > 1 ? "s" : ""
+                    } sur ${medecins.length}`
+                  : `${medecins.length} ${
+                      medecins.length > 1
+                        ? "médecins enregistrés"
+                        : "médecin enregistré"
+                    }`}
               </p>
             </div>
+            {selectedIds.size > 0 && (
+              <Button size="sm" variant="secondary" onClick={clearSelection}>
+                <X className="h-4 w-4" />
+                Désélectionner
+              </Button>
+            )}
           </header>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left text-sm">
+            <table className="w-full min-w-[820px] text-left text-sm">
               <thead>
                 <tr className="border-b border-medos-line bg-medos-mist/60 text-xs uppercase tracking-wide text-medos-slate">
+                  <th className="w-12 px-4 py-3">
+                    <input
+                      ref={headerCheckboxRef}
+                      type="checkbox"
+                      aria-label="Tout sélectionner"
+                      className="h-4 w-4 rounded border-medos-line text-medos-teal focus:ring-medos-teal"
+                      checked={allSelected}
+                      onChange={toggleAll}
+                    />
+                  </th>
                   <th className="px-5 py-3 font-semibold">Médecin</th>
                   <th className="px-5 py-3 font-semibold">Spécialité</th>
                   <th className="px-5 py-3 font-semibold">N° d&apos;ordre</th>
@@ -248,54 +308,72 @@ export function MedecinsManagerSecretaire() {
                 </tr>
               </thead>
               <tbody>
-                {medecins.map((medecin) => (
-                  <tr
-                    key={medecin.id}
-                    className="border-b border-medos-line/60 last:border-0 transition-colors hover:bg-medos-frost/50"
-                  >
-                    <td className="px-5 py-3.5">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-medos-frost text-xs font-bold text-medos-teal-dark">
-                          {`${medecin.prenom.charAt(0)}${medecin.nom.charAt(0)}`.toUpperCase()}
-                        </span>
-                        <span className="font-semibold text-medos-navy">
-                          {fullName(medecin)}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-5 py-3.5 text-medos-slate">
-                      {medecin.specialite}
-                    </td>
-                    <td className="px-5 py-3.5 font-medium text-medos-ink">
-                      {medecin.numeroOrder}
-                    </td>
-                    <td className="px-5 py-3.5 text-medos-slate">
-                      {medecin.email ?? "—"}
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <AccountStatusBadge medecin={medecin} />
-                    </td>
-                    <td className="px-5 py-3.5 text-right">
-                      {medecin.hasAccount ? (
-                        <span className="inline-flex items-center gap-2">
-                          <Button
-                            size="sm"
-                            variant={
-                              medecin.accountActive ? "secondary" : "primary"
-                            }
-                            onClick={() => requestToggleAccount(medecin)}
-                          >
-                            {medecin.accountActive ? "Désactiver" : "Activer"}
-                          </Button>
-                        </span>
-                      ) : (
-                        <span className="text-xs text-medos-slate">
-                          Aucun compte à gérer
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
+                {medecins.map((medecin) => {
+                  const isSelected = selectedIds.has(medecin.id);
+                  return (
+                    <tr
+                      key={medecin.id}
+                      className={`border-b border-medos-line/60 last:border-0 transition-colors ${
+                        isSelected
+                          ? "bg-medos-frost/70"
+                          : "hover:bg-medos-frost/50"
+                      }`}
+                    >
+                      <td className="px-4 py-3.5">
+                        <input
+                          type="checkbox"
+                          aria-label={`Sélectionner ${fullName(medecin)}`}
+                          className="h-4 w-4 rounded border-medos-line text-medos-teal focus:ring-medos-teal"
+                          checked={isSelected}
+                          onChange={() => toggleSelected(medecin.id)}
+                        />
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <div className="flex items-center gap-3">
+                          <Avatar
+                            src={medecin.photoUrl}
+                            alt={fullName(medecin)}
+                            fallback={`${medecin.prenom.charAt(0)}${medecin.nom.charAt(0)}`.toUpperCase()}
+                          />
+                          <span className="font-semibold text-medos-navy">
+                            {fullName(medecin)}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-5 py-3.5 text-medos-slate">
+                        {medecin.specialite}
+                      </td>
+                      <td className="px-5 py-3.5 font-medium text-medos-ink">
+                        {medecin.numeroOrder}
+                      </td>
+                      <td className="px-5 py-3.5 text-medos-slate">
+                        {medecin.email ?? "—"}
+                      </td>
+                      <td className="px-5 py-3.5">
+                        <AccountStatusBadge medecin={medecin} />
+                      </td>
+                      <td className="px-5 py-3.5 text-right">
+                        {medecin.hasAccount ? (
+                          <span className="inline-flex items-center gap-2">
+                            <Button
+                              size="sm"
+                              variant={
+                                medecin.accountActive ? "secondary" : "primary"
+                              }
+                              onClick={() => requestToggleAccount(medecin)}
+                            >
+                              {medecin.accountActive ? "Désactiver" : "Activer"}
+                            </Button>
+                          </span>
+                        ) : (
+                          <span className="text-xs text-medos-slate">
+                            Aucun compte à gérer
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

@@ -15,6 +15,7 @@ public record MedecinProfilDetailResponse(
         String teliphone,
         String biographie,
         int anneesExperience,
+        String photoUrl,
         List<DisponibiliteMedecinResponse> disponibilites
 ) {
 

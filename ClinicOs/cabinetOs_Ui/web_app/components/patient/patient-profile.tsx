@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CalendarDays,
+  Camera,
   Droplets,
   HeartPulse,
   Loader2,
@@ -11,16 +12,20 @@ import {
   Pencil,
   RotateCw,
   Save,
+  Trash2,
   UserRound,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { resolvePhotoUrl } from "@/lib/utils";
 import {
   addPatientInfo,
+  deletePatientPhoto,
   getPatientInfo,
   updatePatientInfo,
+  uploadPatientPhoto,
 } from "@/modules/patient/service/patient.api";
 import { extractApiErrorMessage } from "@/modules/auth/service/api-error";
 import {
@@ -74,6 +79,8 @@ export function PatientProfile() {
   const [isEditing, setIsEditing] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [form, setForm] = useState<FormState>(emptyForm);
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const applyPatient = (data: PatientInfo) => {
     const firstSetup = !hasPatientInfo(data);
@@ -123,6 +130,57 @@ export function PatientProfile() {
     if (patient && hasPatientInfo(patient)) {
       setForm(toFormState(patient));
       setIsEditing(false);
+    }
+  };
+
+  const handlePhotoSelect = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      toast.error("Le fichier doit être une image (JPG, PNG ou WebP).");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("L'image ne doit pas dépasser 5 Mo.");
+      return;
+    }
+
+    setIsUploadingPhoto(true);
+    try {
+      const updated = await uploadPatientPhoto(file);
+      setPatient((prev) => (prev ? { ...prev, photoUrl: updated.photoUrl } : prev));
+      toast.success("Photo de profil mise à jour.");
+    } catch (error) {
+      toast.error(
+        extractApiErrorMessage(
+          error,
+          "Impossible de téléverser la photo de profil."
+        )
+      );
+    } finally {
+      setIsUploadingPhoto(false);
+    }
+  };
+
+  const handlePhotoDelete = async () => {
+    setIsUploadingPhoto(true);
+    try {
+      const updated = await deletePatientPhoto();
+      setPatient((prev) => (prev ? { ...prev, photoUrl: updated.photoUrl } : prev));
+      toast.success("Photo de profil supprimée.");
+    } catch (error) {
+      toast.error(
+        extractApiErrorMessage(
+          error,
+          "Impossible de supprimer la photo de profil."
+        )
+      );
+    } finally {
+      setIsUploadingPhoto(false);
     }
   };
 
@@ -245,9 +303,62 @@ export function PatientProfile() {
       <div className="rounded-2xl border border-medos-line bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-medos-frost">
-              <UserRound className="h-5 w-5 text-medos-teal" />
-            </span>
+            <div className="flex flex-col items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isUploadingPhoto}
+                className="group relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-medos-teal text-white shadow-sm transition-opacity hover:opacity-90 disabled:opacity-60"
+                aria-label="Changer la photo de profil"
+              >
+                {patient.photoUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={resolvePhotoUrl(patient.photoUrl)}
+                    alt={`Photo de ${patient.name}`}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span className="flex h-full w-full items-center justify-center">
+                    <UserRound className="h-6 w-6" />
+                  </span>
+                )}
+                <span className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
+                  {isUploadingPhoto ? (
+                    <Loader2 className="h-4 w-4 animate-spin text-white" />
+                  ) : (
+                    <Camera className="h-4 w-4 text-white" />
+                  )}
+                </span>
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="hidden"
+                onChange={handlePhotoSelect}
+              />
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isUploadingPhoto}
+                  className="text-xs font-medium text-medos-teal hover:underline"
+                >
+                  {patient.photoUrl ? "Changer" : "Ajouter une photo"}
+                </button>
+                {patient.photoUrl && (
+                  <button
+                    type="button"
+                    onClick={handlePhotoDelete}
+                    disabled={isUploadingPhoto}
+                    className="text-xs font-medium text-red-600 hover:underline"
+                  >
+                    <Trash2 className="inline h-3 w-3" />
+                  </button>
+                )}
+              </div>
+            </div>
             <div>
               <p className="text-base font-bold text-medos-navy">
                 {patient.name}

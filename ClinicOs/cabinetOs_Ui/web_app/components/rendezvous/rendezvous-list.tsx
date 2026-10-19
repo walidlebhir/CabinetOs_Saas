@@ -3,31 +3,44 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   CalendarCheck,
+  CalendarClock,
   CalendarX2,
   CheckCircle2,
   ClipboardCheck,
   Loader2,
+  Pencil,
+  Plus,
   RefreshCw,
   Undo2,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
+import { CreneauPicker } from "@/components/rendezvous/creneau-picker";
+import { SecretaireCreatePanel } from "@/components/rendezvous/secretaire-create-panel";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import type { Medecin } from "@/modules/admin/schema/types";
 import { extractApiErrorMessage } from "@/modules/auth/service/api-error";
 import {
   annulerRdv,
+  annulerRdvPatient,
   confirmerRdv,
+  getCreneauxDuMedecin,
   getMesRdvMedecin,
   getMesRdvPatient,
   getRdvCabinetAdmin,
   getRdvCabinetSecretaire,
   marquerAbsentRdv,
+  modifierRdvPatient,
   remettreEnAttenteRdv,
   terminerRdv,
 } from "@/modules/rendezvous/service/rendezvous.api";
 import type {
+  Creneau,
   Rendezvous,
   RendezvousStatus,
 } from "@/modules/rendezvous/schema/types";
+import { getMedecinsDeMonCabinet } from "@/modules/secretaire/service/medecin.api";
 
 type Mode = "admin" | "medecin" | "secretaire" | "patient";
 
@@ -69,6 +82,19 @@ function sortByDate(list: Rendezvous[]): Rendezvous[] {
   );
 }
 
+// Indique si le créneau du rendez-vous est encore dans le futur
+function estFutur(rdv: Rendezvous): boolean {
+  const moment = new Date(`${rdv.dateRendezvous}T${rdv.heureDebut}`);
+  return !Number.isNaN(moment.getTime()) && moment.getTime() > Date.now();
+}
+
+// Un RDV est modifiable/annulable par le patient s'il est futur et en attente ou confirmé
+function estModifiableParPatient(rdv: Rendezvous): boolean {
+  return (
+    estFutur(rdv) && (rdv.status === "EN_ATTENTE" || rdv.status === "CONFIRME")
+  );
+}
+
 export function RendezvousList({
   mode,
   cabinetId,
@@ -82,6 +108,15 @@ export function RendezvousList({
   );
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
+  // Médecins du cabinet + filtre par médecin (espace secrétaire)
+  const [medecins, setMedecins] = useState<Medecin[]>([]);
+  const [medecinFiltre, setMedecinFiltre] = useState("all");
+  // Ouverture du panneau de création de rendez-vous (espace secrétaire)
+  const [creating, setCreating] = useState(false);
+  // RDV dont le panneau de report (modification) est ouvert
+  const [editingId, setEditingId] = useState<string | null>(null);
+  // RDV en attente de confirmation d'annulation en ligne
+  const [pendingCancelId, setPendingCancelId] = useState<string | null>(null);
 
   const getter = useCallback(() => {
     switch (mode) {
@@ -119,6 +154,22 @@ export function RendezvousList({
       cancelled = true;
     };
   }, [getter, mode, cabinetId]);
+
+  // Charge les médecins du cabinet (filtre + création de RDV, espace secrétaire)
+  useEffect(() => {
+    if (mode !== "secretaire") return;
+    let cancelled = false;
+    getMedecinsDeMonCabinet()
+      .then((data) => {
+        if (!cancelled) setMedecins(data);
+      })
+      .catch(() => {
+        if (!cancelled) setMedecins([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [mode]);
 
   async function refresh() {
     setPhase("refreshing");
@@ -161,28 +212,91 @@ export function RendezvousList({
     }
   }
 
+  // Annule un rendez-vous du patient connecté après confirmation en ligne
+  async function runPatientCancel(id: string) {
+    setBusyId(id);
+    try {
+      await annulerRdvPatient(id);
+      toast.success("Rendez-vous annulé.");
+      setPendingCancelId(null);
+      setEditingId((current) => (current === id ? null : current));
+      await refresh();
+    } catch (cause) {
+      toast.error(
+        extractApiErrorMessage(cause, "Impossible d'annuler le rendez-vous.")
+      );
+    } finally {
+      setBusyId(null);
+    }
+  }
+
   const showActions = mode !== "patient";
+
+  // Liste filtrée par le médecin sélectionné (espace secrétaire)
+  const visibles =
+    mode === "secretaire" && medecinFiltre !== "all"
+      ? items.filter((rdv) => rdv.medecinId === medecinFiltre)
+      : items;
 
   return (
     <div className="rounded-2xl border border-medos-line bg-white shadow-sm">
-      <div className="flex items-center justify-between border-b border-medos-line px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-medos-line px-5 py-4">
         <h2 className="text-base font-bold text-medos-navy">
-          {items.length} rendez-vous
+          {visibles.length} rendez-vous
         </h2>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={refresh}
-          disabled={phase === "refreshing"}
-        >
-          {phase === "refreshing" ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <RefreshCw className="h-4 w-4" />
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Filtre par médecin (espace secrétaire) */}
+          {mode === "secretaire" && (
+            <select
+              value={medecinFiltre}
+              onChange={(event) => setMedecinFiltre(event.target.value)}
+              aria-label="Filtrer les rendez-vous par médecin"
+              className="h-9 rounded-lg border border-medos-line bg-white px-3 text-sm text-medos-navy transition-colors focus:border-medos-teal focus:outline-2 focus:outline-offset-1 focus:outline-medos-teal/40"
+            >
+              <option value="all">Tous les médecins</option>
+              {medecins.map((medecin) => (
+                <option key={medecin.id} value={medecin.id}>
+                  Dr {medecin.prenom} {medecin.nom}
+                </option>
+              ))}
+            </select>
           )}
-          Actualiser
-        </Button>
+          {/* Création d'un rendez-vous (espace secrétaire) */}
+          {mode === "secretaire" && (
+            <Button size="sm" onClick={() => setCreating((ouvert) => !ouvert)}>
+              <Plus className="h-4 w-4" />
+              Nouveau rendez-vous
+            </Button>
+          )}
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={refresh}
+            disabled={phase === "refreshing"}
+          >
+            {phase === "refreshing" ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <RefreshCw className="h-4 w-4" />
+            )}
+            Actualiser
+          </Button>
+        </div>
       </div>
+
+      {/* Panneau de création de rendez-vous (espace secrétaire) */}
+      {mode === "secretaire" && creating && (
+        <div className="border-b border-medos-line bg-medos-frost/20 p-4">
+          <SecretaireCreatePanel
+            medecins={medecins}
+            onClose={() => setCreating(false)}
+            onCreated={() => {
+              setCreating(false);
+              void refresh();
+            }}
+          />
+        </div>
+      )}
 
       <div className="divide-y divide-medos-line">
         {mode === "admin" && !cabinetId ? (
@@ -197,12 +311,12 @@ export function RendezvousList({
           </div>
         ) : error ? (
           <div className="px-6 py-12 text-center text-sm text-red-600">{error}</div>
-        ) : items.length === 0 ? (
+        ) : visibles.length === 0 ? (
           <div className="px-6 py-12 text-center text-sm text-medos-slate">
             Aucun rendez-vous.
           </div>
         ) : (
-          items.map((rdv) => (
+          visibles.map((rdv) => (
             <div
               key={rdv.id}
               className="flex flex-wrap items-center gap-4 px-5 py-4"
@@ -296,6 +410,61 @@ export function RendezvousList({
                   )}
                 </div>
               )}
+              {/* Actions du patient : annuler / reporter ses propres rendez-vous */}
+              {mode === "patient" &&
+                estModifiableParPatient(rdv) &&
+                editingId !== rdv.id && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {pendingCancelId === rdv.id ? (
+                      <>
+                        <ActionButton
+                          icon={<CalendarX2 className="h-4 w-4" />}
+                          label="Confirmer l'annulation"
+                          tone="danger"
+                          loading={busyId === rdv.id}
+                          onClick={() => runPatientCancel(rdv.id)}
+                        />
+                        <ActionButton
+                          icon={<Undo2 className="h-4 w-4" />}
+                          label="Retour"
+                          tone="ghost"
+                          onClick={() => setPendingCancelId(null)}
+                        />
+                      </>
+                    ) : (
+                      <>
+                        <ActionButton
+                          icon={<Pencil className="h-4 w-4" />}
+                          label="Modifier"
+                          onClick={() => {
+                            setPendingCancelId(null);
+                            setEditingId(rdv.id);
+                          }}
+                        />
+                        <ActionButton
+                          icon={<CalendarX2 className="h-4 w-4" />}
+                          label="Annuler"
+                          tone="danger"
+                          onClick={() => setPendingCancelId(rdv.id)}
+                        />
+                      </>
+                    )}
+                  </div>
+                )}
+
+              {/* Panneau de report du rendez-vous sélectionné (pleine largeur sous la ligne) */}
+              {editingId === rdv.id && (
+                <div className="w-full">
+                  <ReporterPanel
+                    rdv={rdv}
+                    onClose={() => setEditingId(null)}
+                    onSaved={() => {
+                      setEditingId(null);
+                      void refresh();
+                    }}
+                  />
+                </div>
+              )}
             </div>
           ))
         )}
@@ -335,5 +504,181 @@ function ActionButton({
       {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : icon}
       {label}
     </button>
+  );
+}
+
+// Panneau de report d'un rendez-vous : nouveau choix de date + créneau + motif
+function ReporterPanel({
+  rdv,
+  onClose,
+  onSaved,
+}: {
+  rdv: Rendezvous;
+  onClose: () => void;
+  onSaved: () => void;
+}) {
+  const [date, setDate] = useState(rdv.dateRendezvous);
+  const [creneaux, setCreneaux] = useState<Creneau[]>([]);
+  const [loadingCreneaux, setLoadingCreneaux] = useState(true);
+  const [creneauxError, setCreneauxError] = useState<string | null>(null);
+  const [selection, setSelection] = useState<Creneau | null>(null);
+  const [motif, setMotif] = useState(rdv.motif ?? "");
+  const [saving, setSaving] = useState(false);
+
+  // Charge les créneaux du médecin du rendez-vous à chaque changement de date
+  useEffect(() => {
+    let cancelled = false;
+    getCreneauxDuMedecin(rdv.medecinId, date)
+      .then((data) => {
+        if (!cancelled) setCreneaux(data);
+      })
+      .catch((cause) => {
+        if (!cancelled) {
+          setCreneauxError(
+            extractApiErrorMessage(cause, "Impossible de charger les créneaux.")
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingCreneaux(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [rdv.medecinId, date]);
+
+  // Change la date cible et réinitialise la sélection / le chargement des créneaux
+  function handleDateChange(nouvelleDate: string) {
+    setDate(nouvelleDate);
+    setSelection(null);
+    setCreneauxError(null);
+    setLoadingCreneaux(true);
+  }
+
+  // Enregistre le report vers le créneau sélectionné et rafraîchit la liste
+  async function handleSave() {
+    if (!selection) {
+      toast.error("Choisissez un nouveau créneau.");
+      return;
+    }
+    setSaving(true);
+    try {
+      await modifierRdvPatient(rdv.id, {
+        date_rendezvous: date,
+        heur_debut: selection.heureDebut,
+        heur_fin: selection.heureFin,
+        motif: motif.trim() ? motif.trim() : undefined,
+      });
+      toast.success(
+        "Rendez-vous reporté. Il repasse en attente de confirmation."
+      );
+      onSaved();
+    } catch (cause) {
+      toast.error(
+        extractApiErrorMessage(cause, "Impossible de reporter le rendez-vous.")
+      );
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <div className="w-full rounded-xl border border-medos-line bg-medos-frost/40 p-4">
+      <div className="flex items-center justify-between gap-3">
+        <p className="flex items-center gap-2 text-sm font-bold text-medos-navy">
+          <CalendarClock className="h-4 w-4 text-medos-teal" />
+          Reporter le rendez-vous
+        </p>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Fermer le panneau de report"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-medos-slate transition-colors hover:bg-white hover:text-medos-navy"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
+      <div className="mt-3 grid gap-4 lg:grid-cols-[220px_1fr]">
+        <div className="space-y-3">
+          <div>
+            <label
+              htmlFor={`reporter-date-${rdv.id}`}
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-medos-slate"
+            >
+              Nouvelle date
+            </label>
+            <Input
+              id={`reporter-date-${rdv.id}`}
+              type="date"
+              value={date}
+              min={new Date().toISOString().slice(0, 10)}
+              onChange={(event) => handleDateChange(event.target.value)}
+            />
+          </div>
+          <div>
+            <label
+              htmlFor={`reporter-motif-${rdv.id}`}
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-medos-slate"
+            >
+              Motif (optionnel)
+            </label>
+            <Input
+              id={`reporter-motif-${rdv.id}`}
+              value={motif}
+              onChange={(event) => setMotif(event.target.value)}
+              placeholder="Motif de consultation"
+            />
+          </div>
+        </div>
+
+        <div>
+          <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-medos-slate">
+            Créneau
+          </p>
+          {loadingCreneaux ? (
+            <div className="flex items-center gap-2 py-6 text-sm text-medos-slate">
+              <Loader2 className="h-4 w-4 animate-spin text-medos-teal" />
+              Chargement des créneaux…
+            </div>
+          ) : creneauxError ? (
+            <p className="py-6 text-sm text-red-600">{creneauxError}</p>
+          ) : creneaux.length === 0 ? (
+            <p className="py-6 text-sm text-medos-slate">
+              Aucun créneau disponible ce jour-là.
+            </p>
+          ) : (
+            <CreneauPicker
+              creneaux={creneaux}
+              selection={selection}
+              onSelect={setSelection}
+            />
+          )}
+        </div>
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <Button
+          type="button"
+          onClick={handleSave}
+          disabled={saving || !selection}
+        >
+          {saving ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <CheckCircle2 className="h-4 w-4" />
+          )}
+          {saving ? "Enregistrement…" : "Enregistrer le nouveau créneau"}
+        </Button>
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={onClose}
+          disabled={saving}
+        >
+          Annuler
+        </Button>
+      </div>
+    </div>
   );
 }

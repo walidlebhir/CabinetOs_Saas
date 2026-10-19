@@ -21,6 +21,7 @@ export type MedecinDetail = {
   teliphone: string | null;
   biographie: string | null;
   anneesExperience: number;
+  photoUrl: string | null;
 };
 
 export type CabinetDetail = {

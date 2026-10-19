@@ -16,16 +16,58 @@ variable "project_name" {
   default     = "medical-saas"
 }
 
-variable "backend_instance_type" {
-  description = "EC2 instance type for the Spring Boot backend"
+variable "backend_image_tag" {
+  description = "Image tag to deploy for the Spring Boot backend"
   type        = string
-  default     = "t3.small"
+  default     = "latest"
 }
 
-variable "frontend_instance_type" {
-  description = "EC2 instance type for the Next.js frontend"
+variable "frontend_image_tag" {
+  description = "Image tag to deploy for the Next.js frontend"
   type        = string
-  default     = "t3.small"
+  default     = "latest"
+}
+
+variable "backend_cpu" {
+  description = "CPU units for the backend Fargate task (e.g. 256 = 0.25 vCPU)"
+  type        = number
+  default     = 256
+}
+
+variable "backend_memory" {
+  description = "Memory in MB for the backend Fargate task"
+  type        = number
+  default     = 512
+}
+
+variable "frontend_cpu" {
+  description = "CPU units for the frontend Fargate task (e.g. 256 = 0.25 vCPU)"
+  type        = number
+  default     = 256
+}
+
+variable "frontend_memory" {
+  description = "Memory in MB for the frontend Fargate task"
+  type        = number
+  default     = 512
+}
+
+variable "backend_desired_count" {
+  description = "Desired number of backend Fargate tasks"
+  type        = number
+  default     = 1
+}
+
+variable "frontend_desired_count" {
+  description = "Desired number of frontend Fargate tasks"
+  type        = number
+  default     = 1
+}
+
+variable "db_password_secret_arn" {
+  description = "ARN of the Secrets Manager secret holding the DB password (optional; if empty the env var is not injected)"
+  type        = string
+  default     = ""
 }
 
 variable "db_instance_class" {

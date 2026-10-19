@@ -2,19 +2,29 @@ import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   Alert,
+  Pressable,
   RefreshControl,
   ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  Calendar,
+  ChevronRight,
+  Droplets,
+  LogOut,
+  MapPin,
+  Settings as SettingsIcon,
+  Venus,
+} from 'lucide-react-native';
 
 import { MedosButton } from '@/components/medos-button';
-import { MedosLogo } from '@/components/medos-logo';
 import { MedosTextInput } from '@/components/medos-text-input';
-import { Screen } from '@/components/ui/screen';
+import { Navbar } from '@/components/navbar';
 import { ThemedText } from '@/components/themed-text';
 import { MedosColors } from '@/constants/theme';
+import { useThemeStore } from '@/store/theme-store';
 import { getApiErrorMessage } from '@/lib/api';
 import { addPatientInfo, getMyPatientInfo } from '@/services/patient/patient.api';
 import { useAuthStore } from '@/store/auth-store';
@@ -24,6 +34,8 @@ export default function ProfilScreen() {
   const router = useRouter();
   const email = useAuthStore((state) => state.email);
   const logout = useAuthStore((state) => state.logout);
+  const mode = useThemeStore((state) => state.mode);
+  const isDark = mode === 'dark';
 
   const [patient, setPatient] = useState<{
     name: string;
@@ -104,35 +116,88 @@ export default function ProfilScreen() {
     router.replace('/');
   };
 
-  return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
-      <View style={styles.topBar}>
-        <MedosLogo />
-        <MedosButton title="Déconnexion" variant="ghost" onPress={handleLogout} />
-      </View>
+  const initials = patient
+    ? patient.name
+        .split(' ')
+        .map((p) => p[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase()
+    : email
+    ? email[0].toUpperCase()
+    : 'U';
 
+  return (
+    <SafeAreaView style={[styles.safeArea, isDark && styles.safeDark]} edges={['top', 'bottom']}>
+      <Navbar />
       <ScrollView
         contentContainerStyle={styles.content}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(true)} />}>
-        <ThemedText style={styles.title}>Mon profil</ThemedText>
-        <ThemedText style={styles.subtitle}>{email ?? ''}</ThemedText>
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => load(true)}
+            tintColor={isDark ? '#19b8c5' : MedosColors.teal}
+          />
+        }>
+        <PressableRow
+          isDark={isDark}
+          icon={<SettingsIcon size={18} color={MedosColors.teal} />}
+          label="Paramètres"
+          onPress={() => router.push('/settings')}
+        />
 
         {loading ? (
           <ThemedText style={styles.center}>Chargement…</ThemedText>
         ) : patient ? (
-          <View style={styles.infoCard}>
-            <ThemedText style={styles.infoName}>{patient.name}</ThemedText>
-            <InfoRow label="Date de naissance" value={patient.date_naissance ?? '—'} />
-            <InfoRow label="Sexe" value={patient.sex ?? '—'} />
-            <InfoRow label="Groupe sanguin" value={patient.groupe_sanguin ?? '—'} />
-            <InfoRow label="Ville" value={patient.ville ?? '—'} />
-            <InfoRow label="Adresse" value={patient.adresse ?? '—'} />
-          </View>
+          <>
+            <View style={[styles.headerCard, isDark && styles.cardBgDark]}>
+              <View style={styles.avatar}>
+                <ThemedText style={styles.avatarText}>{initials}</ThemedText>
+              </View>
+              <View style={styles.headerInfo}>
+                <ThemedText style={[styles.name, isDark && styles.textLight]}>{patient.name}</ThemedText>
+                <ThemedText style={styles.email}>{email ?? ''}</ThemedText>
+              </View>
+            </View>
+
+            <View style={[styles.card, isDark && styles.cardDark]}>
+              <ThemedText style={[styles.cardTitle, isDark && styles.textLight]}>
+                Informations médicales
+              </ThemedText>
+              <InfoRow isDark={isDark} icon={<Calendar size={15} color={MedosColors.teal} />} label="Date de naissance" value={patient.date_naissance ?? '—'} />
+              <InfoRow isDark={isDark} icon={<Venus size={15} color={MedosColors.teal} />} label="Sexe" value={patient.sex ?? '—'} />
+              <InfoRow isDark={isDark} icon={<Droplets size={15} color={MedosColors.teal} />} label="Groupe sanguin" value={patient.groupe_sanguin ?? '—'} />
+              <InfoRow isDark={isDark} icon={<MapPin size={15} color={MedosColors.teal} />} label="Ville" value={patient.ville ?? '—'} />
+              <InfoRow isDark={isDark} icon={<MapPin size={15} color={MedosColors.teal} />} label="Adresse" value={patient.adresse ?? '—'} />
+              <View style={styles.editHint}>
+                <ThemedText style={styles.editHintText}>
+                  Pour modifier vos informations, ouvrez les Paramètres.
+                </ThemedText>
+              </View>
+            </View>
+
+            <View style={styles.logoutWrap}>
+              <Pressable
+                onPress={handleLogout}
+                style={({ pressed }) => [styles.logoutButton, pressed && styles.logoutButtonPressed]}>
+                <LogOut size={18} color="#ffffff" />
+                <ThemedText style={styles.logoutText}>Se déconnecter</ThemedText>
+              </Pressable>
+            </View>
+          </>
         ) : (
           <View style={styles.completeForm}>
-            <ThemedText style={styles.formTitle}>
-              {error ? 'Complétez votre profil' : 'Votre profil est incomplet'}
-            </ThemedText>
+            <View style={[styles.formHeader, isDark && styles.cardBgDark]}>
+              <View style={styles.avatar}>
+                <ThemedText style={styles.avatarText}>{initials}</ThemedText>
+              </View>
+              <View style={styles.headerInfo}>
+                <ThemedText style={[styles.name, isDark && styles.textLight]}>{email ?? 'Patient'}</ThemedText>
+                <ThemedText style={styles.email}>
+                  {error ? 'Complétez votre profil' : 'Votre profil est incomplet'}
+                </ThemedText>
+              </View>
+            </View>
             <ThemedText style={styles.formHint}>
               Renseignez ces informations médicales pour finaliser votre compte patient.
             </ThemedText>
@@ -150,45 +215,187 @@ export default function ProfilScreen() {
   );
 }
 
-function InfoRow({ label, value }: { label: string; value: string }) {
+function PressableRow({
+  icon,
+  label,
+  onPress,
+  isDark,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  onPress: () => void;
+  isDark: boolean;
+}) {
   return (
-    <View style={styles.infoRow}>
-      <ThemedText style={styles.infoLabel}>{label}</ThemedText>
-      <ThemedText style={styles.infoValue}>{value}</ThemedText>
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.settingsRow,
+        isDark && styles.settingsRowDark,
+        pressed && { opacity: 0.85 },
+      ]}>
+      <View style={styles.settingsLeft}>
+        <View style={[styles.settingsIcon, isDark && styles.settingsIconDark]}>{icon}</View>
+        <ThemedText style={[styles.settingsText, isDark && styles.textLight]}>{label}</ThemedText>
+      </View>
+      <ChevronRight size={18} color={isDark ? '#8fb3c2' : MedosColors.slate} />
+    </Pressable>
+  );
+}
+
+function InfoRow({
+  icon,
+  label,
+  value,
+  isDark,
+}: {
+  icon: React.ReactNode;
+  label: string;
+  value: string;
+  isDark: boolean;
+}) {
+  return (
+    <View style={[styles.infoRow, isDark && styles.infoRowDark]}>
+      <View style={[styles.infoIcon, isDark && styles.infoIconDark]}>{icon}</View>
+      <View style={styles.infoText}>
+        <ThemedText style={styles.infoLabel}>{label}</ThemedText>
+        <ThemedText style={[styles.infoValue, isDark && styles.infoValueDark]}>{value}</ThemedText>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#ffffff' },
-  topBar: {
+  safeDark: { backgroundColor: '#000000' },
+  content: { padding: 20, gap: 14, paddingBottom: 40 },
+  center: { textAlign: 'center', color: MedosColors.slate, marginTop: 40 },
+  settingsRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: MedosColors.line,
+    backgroundColor: '#ffffff',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: MedosColors.line,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
   },
-  content: { padding: 24, gap: 12, paddingBottom: 40 },
-  title: { fontSize: 26, fontWeight: '800', color: MedosColors.navy, marginTop: 8 },
-  subtitle: { fontSize: 14, color: MedosColors.tealDark, fontWeight: '600' },
-  center: { textAlign: 'center', color: MedosColors.slate, marginTop: 40 },
-  infoCard: {
-    marginTop: 16,
-    backgroundColor: MedosColors.mist,
-    borderRadius: 16,
+  settingsRowDark: { backgroundColor: '#111111', borderColor: '#2a2a2a' },
+  settingsLeft: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  settingsIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    backgroundColor: MedosColors.frost,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  settingsIconDark: { backgroundColor: '#0a0a0a' },
+  settingsText: { fontSize: 15, fontWeight: '700' },
+  headerCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+    backgroundColor: MedosColors.frost,
+    borderRadius: 20,
+    padding: 20,
+  },
+  cardBgDark: { backgroundColor: '#1a1a1a' },
+  avatar: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: MedosColors.teal,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: MedosColors.teal,
+    shadowOpacity: 0.3,
+    shadowOffset: { width: 0, height: 4 },
+    shadowRadius: 10,
+    elevation: 3,
+  },
+  avatarText: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#ffffff',
+  },
+  headerInfo: { flex: 1, gap: 2 },
+  name: { fontSize: 20, fontWeight: '800', color: MedosColors.navy },
+  textLight: { color: '#ffffff' },
+  email: { fontSize: 13, color: MedosColors.tealDark, fontWeight: '600' },
+  card: {
+    backgroundColor: '#ffffff',
+    borderRadius: 20,
     borderWidth: 1,
     borderColor: MedosColors.line,
     padding: 20,
-    gap: 12,
+    gap: 4,
   },
-  infoName: { fontSize: 18, fontWeight: '800', color: MedosColors.navy },
-  infoRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  infoLabel: { fontSize: 14, color: MedosColors.slate },
-  infoValue: { fontSize: 14, fontWeight: '600', color: MedosColors.ink },
-  completeForm: { marginTop: 16, gap: 12 },
-  formTitle: { fontSize: 18, fontWeight: '800', color: MedosColors.navy },
-  formHint: { fontSize: 13, color: MedosColors.slate, marginBottom: 4 },
+  cardDark: { backgroundColor: '#111111', borderColor: '#2a2a2a' },
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: MedosColors.navy,
+    marginBottom: 8,
+  },
+  infoRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: MedosColors.line,
+  },
+  infoRowDark: { borderBottomColor: '#2a2a2a' },
+  infoIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 8,
+    backgroundColor: MedosColors.frost,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  infoIconDark: { backgroundColor: '#0a0a0a' },
+  infoText: { flex: 1 },
+  infoLabel: { fontSize: 12, color: MedosColors.slate },
+  infoValue: { fontSize: 15, fontWeight: '600', color: MedosColors.ink, marginTop: 1 },
+  infoValueDark: { color: '#ffffff' },
+  editHint: { marginTop: 8 },
+  editHintText: { fontSize: 12, color: MedosColors.tealDark },
+  logoutWrap: { marginTop: 8 },
+  logoutButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: '#dc2626',
+    borderRadius: 14,
+    paddingVertical: 14,
+    shadowColor: '#dc2626',
+    shadowOpacity: 0.3,
+    shadowOffset: { width: 0, height: 4 },
+    shadowRadius: 10,
+    elevation: 3,
+  },
+  logoutButtonPressed: {
+    opacity: 0.88,
+    transform: [{ scale: 0.98 }],
+  },
+  logoutText: {
+    color: '#ffffff',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  formHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+    backgroundColor: MedosColors.frost,
+    borderRadius: 20,
+    padding: 20,
+  },
+  completeForm: { gap: 12 },
+  formHint: { fontSize: 13, color: MedosColors.slate, marginTop: 4 },
   errorText: { fontSize: 12, color: '#991b1b', textAlign: 'center' },
 });

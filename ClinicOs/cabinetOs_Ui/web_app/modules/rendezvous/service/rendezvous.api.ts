@@ -4,6 +4,7 @@ import type {
   MedecinProfilDetail,
   Rendezvous,
   RendezvousCreatePayload,
+  RendezvousUpdatePayload,
 } from "../schema/types";
 
 function normalizeMessage(data: unknown): string {
@@ -79,3 +80,23 @@ export const annulerRdv = (id: string) => changerStatus(id, "annuler");
 export const terminerRdv = (id: string) => changerStatus(id, "terminer");
 export const marquerAbsentRdv = (id: string) => changerStatus(id, "absent");
 export const remettreEnAttenteRdv = (id: string) => changerStatus(id, "attente");
+
+// Annuler son propre rendez-vous (patient connecté) — vérifie propriété, statut et date future côté API
+export async function annulerRdvPatient(id: string): Promise<Rendezvous> {
+  const response = await api.patch<Rendezvous>(
+    `/rendezvous/patient/${id}/annuler`
+  );
+  return response.data;
+}
+
+// Reporter (date/heure) son propre rendez-vous (patient connecté) — le RDV repasse en attente après report
+export async function modifierRdvPatient(
+  id: string,
+  payload: RendezvousUpdatePayload
+): Promise<Rendezvous> {
+  const response = await api.patch<Rendezvous>(
+    `/rendezvous/patient/${id}/modifier`,
+    payload
+  );
+  return response.data;
+}

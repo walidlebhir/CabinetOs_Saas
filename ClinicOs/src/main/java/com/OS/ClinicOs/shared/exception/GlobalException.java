@@ -5,11 +5,16 @@ import com.OS.ClinicOs.shared.exception.exception_per.AutreException;
 import com.OS.ClinicOs.shared.exception.exception_per.DatabaseConnexionException;
 import com.OS.ClinicOs.shared.exception.exception_per.Dto.ErrorResponse;
 import com.OS.ClinicOs.shared.exception.exception_per.PersonnelleException;
+import com.OS.ClinicOs.shared.exception.exception_per.RendezvousDansLePasseException;
 import com.OS.ClinicOs.shared.exception.exception_per.RendezvousDejaReserveException;
+import com.OS.ClinicOs.shared.exception.exception_per.AccesInterditException;
+import com.OS.ClinicOs.shared.exception.exception_per.RegleMetierException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -71,6 +76,47 @@ public class GlobalException {
             HttpServletRequest request
     ) {
         return buildResponse(HttpStatus.CONFLICT, ex.getMessage(), request);
+    }
+
+    // Reservation dans le passe : erreur de validation cote client (400)
+    @ExceptionHandler(RendezvousDansLePasseException.class)
+    public ResponseEntity<ErrorResponse> handleRendezvousDansLePasseException(
+            RendezvousDansLePasseException ex,
+            HttpServletRequest request
+    ) {
+        return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(AccesInterditException.class)
+    public ResponseEntity<ErrorResponse> handleAccesInterditException(
+            AccesInterditException ex,
+            HttpServletRequest request
+    ) {
+        return buildResponse(HttpStatus.FORBIDDEN, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(RegleMetierException.class)
+    public ResponseEntity<ErrorResponse> handleRegleMetierException(
+            RegleMetierException ex,
+            HttpServletRequest request
+    ) {
+        return buildResponse(HttpStatus.CONFLICT, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ErrorResponse> handleAccessDeniedException(
+            AccessDeniedException ex,
+            HttpServletRequest request
+    ) {
+        return buildResponse(HttpStatus.FORBIDDEN, "acces refuse : vous n'avez pas les droits necessaires ", request);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ErrorResponse> handleAuthenticationException(
+            AuthenticationException ex,
+            HttpServletRequest request
+    ) {
+        return buildResponse(HttpStatus.UNAUTHORIZED, "authentification requise ", request);
     }
 
     @ExceptionHandler(AutreException.class)

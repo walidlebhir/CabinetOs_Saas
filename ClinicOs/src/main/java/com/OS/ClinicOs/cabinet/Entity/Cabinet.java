@@ -45,6 +45,24 @@ public class Cabinet extends SoftDeletableEntity {
     private  Double latitude ;
     private  Double longitude ;
 
+    @Column(name = "email_smtp_host")
+    private String emailSmtpHost;
+
+    @Column(name = "email_smtp_port")
+    private Integer emailSmtpPort;
+
+    @Column(name = "email_username")
+    private String emailUsername;
+
+    @Column(name = "email_password")
+    private String emailPassword;
+
+    @Column(name = "email_from_name")
+    private String emailFromName;
+
+    @Column(name = "email_enabled")
+    @Builder.Default
+    private Boolean emailEnabled = false;
 
     @Enumerated(EnumType.STRING)
     private Status status;

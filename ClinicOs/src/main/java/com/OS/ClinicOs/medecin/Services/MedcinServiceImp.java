@@ -10,10 +10,13 @@ import com.OS.ClinicOs.medecin.Dto.MedecinAccountResponse;
 import com.OS.ClinicOs.medecin.Dto.MedecinImportResult;
 import com.OS.ClinicOs.medecin.Dto.MedecinRequest;
 import com.OS.ClinicOs.medecin.Dto.MedecinResponse;
+import com.OS.ClinicOs.medecin.Dto.MedecinSelfUpdateRequest;
 import com.OS.ClinicOs.medecin.Dto.UpdateMedecinRequest;
 import com.OS.ClinicOs.medecin.Entity.Medecin;
 import com.OS.ClinicOs.medecin.Repository.MedecinRepository;
 import com.OS.ClinicOs.medecin.Services.Interface.MedecinService;
+import com.OS.ClinicOs.notification.Entity.Enum.TypeNotification;
+import com.OS.ClinicOs.notification.services.NotificationService;
 import com.OS.ClinicOs.shared.email.EmailService;
 import com.OS.ClinicOs.shared.exception.exception_per.AccountExisteException;
 import com.OS.ClinicOs.shared.exception.exception_per.AutreException;
@@ -37,6 +40,8 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -67,6 +72,7 @@ public class MedcinServiceImp implements MedecinService {
     private final PasswordEncoder passwordEncoder ;
     private final EmailService emailService ;
     private final PasswordGenerator passwordGenerator ;
+    private final NotificationService notificationService ;
 
 
     public MedcinServiceImp(
@@ -75,7 +81,8 @@ public class MedcinServiceImp implements MedecinService {
             CabinetRepository cabinetrepository ,
             PasswordEncoder passwordEncoder ,
             EmailService emailService ,
-            PasswordGenerator passwordGenerator
+            PasswordGenerator passwordGenerator ,
+            NotificationService notificationService
     ){
         this.medcinrepository = medcinrepository ;
         this.userrepository = userrepository ;
@@ -83,12 +90,14 @@ public class MedcinServiceImp implements MedecinService {
         this.passwordEncoder = passwordEncoder ;
         this.emailService = emailService ;
         this.passwordGenerator = passwordGenerator ;
+        this.notificationService = notificationService ;
     }
 
 
     @Override
     @Transactional
     @Audit(operation = Action.CREATE , description = "Creation d'un nouveau medecin")
+    @CacheEvict(cacheNames = "medecins", key = "#datamedecin.cabinetId()")
     public MedecinResponse CreateMedecin(MedecinRequest datamedecin) {
         try{
 
@@ -149,7 +158,45 @@ public class MedcinServiceImp implements MedecinService {
 
     @Override
     @Transactional
+    @Audit(operation = Action.UPDATE , description = "Mise a jour de la photo de profil du medecin")
+    @CacheEvict(cacheNames = "medecins", allEntries = true)
+    public MedecinResponse updatePhoto(Medecin medecin, String photoUrl) {
+        medecin.setPhotoUrl(photoUrl);
+        Medecin saved = medcinrepository.save(medecin);
+        return mapToResponse(saved);
+    }
+
+    @Override
+    @Transactional
+    @Audit(operation = Action.UPDATE , description = "Mise a jour des informations du profil du medecin connecte")
+    @CacheEvict(cacheNames = "medecins", allEntries = true)
+    public MedecinResponse UpdateMonProfil(Medecin medecin, MedecinSelfUpdateRequest data) {
+        try{
+            if (data.specialite() != null && !data.specialite().isBlank()) {
+                medecin.setSpecialite(data.specialite().trim());
+            }
+            if (data.teliphone() != null) medecin.setTeliphone(data.teliphone().trim());
+            if (data.biographie() != null) medecin.setBiographie(data.biographie().trim());
+            if (data.anneesExperience() != null) {
+                if (data.anneesExperience() < 0 || data.anneesExperience() > 80) {
+                    throw new PersonnelleException("Le nombre d'annees d'experience est invalide.");
+                }
+                medecin.setAnneesExperience(data.anneesExperience());
+            }
+
+            Medecin saved = medcinrepository.save(medecin);
+            return mapToResponse(saved);
+
+        }catch (DatabaseConnexionException e){
+            System.out.println("Problemme dans database "+e.getMessage());
+            throw new DatabaseConnexionException("data base conection problem ");
+        }
+    }
+
+    @Override
+    @Transactional
     @Audit(operation = Action.UPDATE , description = "Modification des donnees d'un medecin")
+    @CacheEvict(cacheNames = "medecins", allEntries = true)
     public ResponseEntity<String> UpdateMedecinData(UpdateMedecinRequest data) {
         try{
 
@@ -178,6 +225,7 @@ public class MedcinServiceImp implements MedecinService {
     @Override
     @Transactional
     @Audit(operation = Action.DELETE , description = "Suppression logique d'un medecin")
+    @CacheEvict(cacheNames = "medecins", allEntries = true)
     public ResponseEntity<String> deleteMedecin(UUID id) {
         try{
 
@@ -200,6 +248,7 @@ public class MedcinServiceImp implements MedecinService {
     @Override
     @Transactional
     @Audit(operation = Action.UPDATE , description = "Restauration d'un medecin supprime")
+    @CacheEvict(cacheNames = "medecins", allEntries = true)
     public ResponseEntity<String> restoreMedecin(UUID id) {
         try{
 
@@ -225,13 +274,15 @@ public class MedcinServiceImp implements MedecinService {
 
     @Override
     @Audit(operation = Action.READ , description = "Liste des medecins d'un cabinet")
+    @Cacheable(cacheNames = "medecins", key = "#cabinet_id")
     public List<MedecinResponse> getALlMedecinByCabinet(UUID cabinet_id) {
         try{
 
-            return medcinrepository.findByCabinet_Id(cabinet_id)
-                    .stream()
-                    .map(this::mapToResponse)
-                    .toList() ;
+            return new ArrayList<>(
+                    medcinrepository.findByCabinet_Id(cabinet_id)
+                            .stream()
+                            .map(this::mapToResponse)
+                            .toList());
 
         }catch (DatabaseConnexionException e){
             System.out.println("Problemme dans database "+e.getMessage());
@@ -241,6 +292,7 @@ public class MedcinServiceImp implements MedecinService {
 
     @Override
     @Transactional
+    @CacheEvict(cacheNames = "medecins", allEntries = true)
     public MedecinAccountResponse CreateMedecinAccount(MedecinAccountRequest data) {
         try{
 
@@ -277,6 +329,14 @@ public class MedcinServiceImp implements MedecinService {
                     generatedPassword
             );
 
+            notificationService.createForRecipient(
+                    saved_user ,
+                    medecin.getCabinet() ,
+                    TypeNotification.COMPTE_CREE ,
+                    "Votre compte medecin a ete cree" ,
+                    "Votre compte d'acces au cabinet est pret. Vos identifiants ont ete envoyes par email."
+            );
+
             return new MedecinAccountResponse(
                     medecin.getId() ,
                     saved_user.getEmail() ,
@@ -292,6 +352,7 @@ public class MedcinServiceImp implements MedecinService {
     @Override
     @Transactional
     @Audit(operation = Action.CREATE , description = "Import de medecins depuis un fichier CSV ou Excel")
+    @CacheEvict(cacheNames = "medecins", key = "#cabinetId")
     public MedecinImportResult importMedecins(MultipartFile file , UUID cabinetId ) {
         Cabinet cabinet = cabinetrepository.findById(cabinetId)
                 .orElseThrow(() -> new RessourceNotFoundException(
@@ -599,7 +660,8 @@ public class MedcinServiceImp implements MedecinService {
                 user != null ? user.getId() : null ,
                 user != null ? user.getIsActive() : null ,
                 medecin.getCabinet() != null ? medecin.getCabinet().getId() : null ,
-                medecin.getCabinet() != null ? medecin.getCabinet().getNom() : null
+                medecin.getCabinet() != null ? medecin.getCabinet().getNom() : null ,
+                medecin.getPhotoUrl()
         );
     }
 }

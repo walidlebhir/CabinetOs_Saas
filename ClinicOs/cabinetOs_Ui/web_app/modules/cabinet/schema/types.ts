@@ -21,6 +21,24 @@ export type CabinetPayload = {
   longitude: number | null;
 };
 
+export type CabinetEmailConfig = {
+  cabinetId: string;
+  smtpHost: string | null;
+  smtpPort: number | null;
+  username: string | null;
+  fromName: string | null;
+  enabled: boolean;
+};
+
+export type CabinetEmailConfigPayload = {
+  smtpHost: string;
+  smtpPort: number;
+  username: string;
+  password: string | null;
+  fromName: string;
+  enabled: boolean;
+};
+
 export function statusLabel(status: CabinetStatus): string {
   return status === "ACTIF" ? "Actif" : "Inactif";
 }

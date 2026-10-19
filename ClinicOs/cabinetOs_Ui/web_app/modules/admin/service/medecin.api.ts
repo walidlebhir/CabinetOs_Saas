@@ -4,6 +4,7 @@ import type {
   MedecinAccount,
   MedecinImportResult,
   MedecinPayload,
+  MedecinSelfUpdatePayload,
   MedecinUpdatePayload,
 } from "../schema/types";
 
@@ -47,6 +48,32 @@ export async function getMedecin(medecinId: string): Promise<Medecin> {
 export async function getMyProfile(): Promise<Medecin> {
   const response = await api.get<Medecin>("/api/medecin/me");
   return normalizeMedecin(response.data);
+}
+
+export async function updateMyProfile(
+  payload: MedecinSelfUpdatePayload
+): Promise<Medecin> {
+  const response = await api.put<Medecin>("/api/medecin/me", payload);
+  return normalizeMedecin(response.data);
+}
+
+export async function uploadMyPhoto(file: File): Promise<Medecin> {
+  const formData = new FormData();
+  formData.append("file", file);
+  const response = await api.post<Medecin>("/api/medecin/me/photo", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return normalizeMedecin(response.data);
+}
+
+export async function deleteMyPhoto(): Promise<Medecin> {
+  const response = await api.delete<{ profile: Medecin }>(
+    "/api/medecin/me/photo"
+  );
+  const profile =
+    (response.data as { profile?: Medecin })?.profile ??
+    (response.data as unknown as Medecin);
+  return normalizeMedecin(profile);
 }
 
 export async function createMedecin(

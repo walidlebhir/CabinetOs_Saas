@@ -1,45 +1,36 @@
-import * as SplashScreen from 'expo-splash-screen';
-import { Stack, useRouter, useSegments } from 'expo-router';
-import { useEffect } from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { Stack } from 'expo-router';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
+import { useThemeStore } from '@/store/theme-store';
 import { useAuthStore } from '@/store/auth-store';
 
-SplashScreen.preventAutoHideAsync();
-
-function useProtectedRoute() {
-  const router = useRouter();
-  const segments = useSegments();
+export default function RootLayout() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const hasHydrated = useAuthStore((state) => state._hasHydrated);
+  const mode = useThemeStore((state) => state.mode);
 
-  useEffect(() => {
-    if (!hasHydrated) return;
+  if (!hasHydrated) {
+    return null;
+  }
 
-    const inAuthGroup = segments[0] === '(auth)';
-    const inTabsGroup = segments[0] === '(tabs)';
-
-    if (isAuthenticated && !inTabsGroup) {
-      router.replace('/accueil');
-    } else if (!isAuthenticated && !inAuthGroup) {
-      router.replace('/');
-    }
-  }, [isAuthenticated, hasHydrated, segments, router]);
-}
-
-export default function RootLayout() {
-  useProtectedRoute();
+  const isDark = mode === 'dark';
 
   return (
     <>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       <Stack
-        initialRouteName="(auth)"
+        initialRouteName={isAuthenticated ? '(tabs)' : '(auth)'}
         screenOptions={{
           headerShown: false,
-          contentStyle: { backgroundColor: '#ffffff' },
+          contentStyle: { backgroundColor: isDark ? '#000000' : '#ffffff' },
         }}>
-        <Stack.Screen name="(auth)" />
-        <Stack.Screen name="(tabs)" />
+        <Stack.Protected guard={isAuthenticated}>
+          <Stack.Screen name="(tabs)" />
+        </Stack.Protected>
+        <Stack.Protected guard={!isAuthenticated}>
+          <Stack.Screen name="(auth)" />
+        </Stack.Protected>
       </Stack>
       <AnimatedSplashOverlay />
     </>

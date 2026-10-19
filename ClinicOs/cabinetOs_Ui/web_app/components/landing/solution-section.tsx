@@ -89,7 +89,11 @@ export function SolutionSection() {
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {MODULES.map((module, index) => (
             <Reveal key={module.title} delay={(index % 5) * 80}>
-              <article className="group h-full rounded-2xl border border-medos-line bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-medos-teal/40 hover:shadow-md hover:shadow-medos-navy/5">
+              <article className="group relative h-full overflow-hidden rounded-2xl border border-medos-line bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-medos-teal/40 hover:shadow-lg hover:shadow-medos-navy/10">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-medos-teal to-medos-cyan transition-transform duration-300 group-hover:scale-x-100"
+                />
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-medos-frost transition-colors group-hover:bg-medos-teal">
                   <module.icon className="h-5 w-5 text-medos-teal transition-colors group-hover:text-white" />
                 </span>

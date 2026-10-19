@@ -43,11 +43,12 @@ module "network" {
 
 ## 3. Security Groups
 
-| Group | Inbound | Outbound |
-|-------|---------|----------|
-| `alb-sg` | HTTP 80 and HTTPS 443 from `0.0.0.0/0` | all |
-| `app-sg` | 8080 and 3000 from **ALB SG only**; 443 from internet (SSM) | all |
-| `rds-sg` | 5432 from **app SG only** | all |
+
+| Group    | Inbound                                                    | Outbound |
+| -------- | ---------------------------------------------------------- | -------- |
+| `alb-sg` | HTTP 80 and HTTPS 443 from`0.0.0.0/0`                      | all      |
+| `app-sg` | 8080 and 3000 from**ALB SG only**; 443 from internet (SSM) | all      |
+| `rds-sg` | 5432 from**app SG only**                                   | all      |
 
 Never exposed publicly: 8080, 3000, 5432, 22.
 

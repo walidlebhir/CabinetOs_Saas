@@ -34,15 +34,15 @@ public class Paiement extends SoftDeletableEntity {
     @JoinColumn(name = "cabinet_id")
     private Cabinet cabinet;
 
-    private String stripe_payment_id;
+    private String stripePaymentId;
     private BigDecimal montant;
     private String devis;
 
     @Enumerated(EnumType.STRING)
     private StatusPayement status;
 
-    private LocalDateTime date_paiement;
+    private LocalDateTime datePaiement;
 
     @CreationTimestamp
-    private LocalDateTime CreatedAt;
+    private LocalDateTime createdAt;
 }

@@ -1,36 +1,55 @@
-# --- IAM Role for EC2 instances ---
+# --- IAM Role for ECS Task Execution (pull image from ECR, send logs) ---
 
-resource "aws_iam_role" "ec2" {
-  name = "${var.project_name}-${var.environment}-ec2-role"
+resource "aws_iam_role" "ecs_execution" {
+  name = "${var.project_name}-${var.environment}-ecs-execution-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
       {
         Effect    = "Allow"
-        Principal = { Service = "ec2.amazonaws.com" }
+        Principal = { Service = "ecs-tasks.amazonaws.com" }
         Action    = "sts:AssumeRole"
       }
     ]
   })
 
   tags = merge(local.common_tags, {
-    Name = "${var.project_name}-${var.environment}-ec2-role"
+    Name = "${var.project_name}-${var.environment}-ecs-execution-role"
   })
 }
 
-# --- SSM policy ---
-
-resource "aws_iam_role_policy_attachment" "ec2_ssm" {
-  role       = aws_iam_role.ec2.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+# Managed policy: ECS task execution (params, secrets, logs, ECR auth)
+resource "aws_iam_role_policy_attachment" "ecs_execution_policy" {
+  role       = aws_iam_role.ecs_execution.name
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
 }
 
-# --- CloudWatch Agent policy ---
+# Pull Spring Boot / Next.js images from ECR
+resource "aws_iam_role_policy_attachment" "ecs_execution_cr_read" {
+  role       = aws_iam_role.ecs_execution.name
+  policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+}
 
-resource "aws_iam_role_policy_attachment" "ec2_cloudwatch" {
-  role       = aws_iam_role.ec2.name
-  policy_arn = "arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy"
+# --- IAM Role for ECS Tasks (runtime permissions: S3, CloudWatch) ---
+
+resource "aws_iam_role" "ecs_task" {
+  name = "${var.project_name}-${var.environment}-ecs-task-role"
+
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect    = "Allow"
+        Principal = { Service = "ecs-tasks.amazonaws.com" }
+        Action    = "sts:AssumeRole"
+      }
+    ]
+  })
+
+  tags = merge(local.common_tags, {
+    Name = "${var.project_name}-${var.environment}-ecs-task-role"
+  })
 }
 
 # --- Minimal S3 policy scoped to the medical documents bucket ---
@@ -66,18 +85,53 @@ resource "aws_iam_policy" "medical_documents" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "ec2_medical_documents" {
-  role       = aws_iam_role.ec2.name
+resource "aws_iam_role_policy_attachment" "ecs_task_medical_documents" {
+  role       = aws_iam_role.ecs_task.name
   policy_arn = aws_iam_policy.medical_documents.arn
 }
 
-# --- Instance Profile ---
+# CloudWatch logs/metrics at runtime
+resource "aws_iam_role_policy_attachment" "ecs_task_cloudwatch" {
+  role       = aws_iam_role.ecs_task.name
+  policy_arn = "arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy"
+}
 
-resource "aws_iam_instance_profile" "ec2" {
-  name = "${var.project_name}-${var.environment}-ec2-profile"
-  role = aws_iam_role.ec2.name
+# --- ECR push access for CI/CD (build & push on this machine) ---
+
+resource "aws_iam_policy" "ecr_push" {
+  name        = "${var.project_name}-${var.environment}-ecr-push"
+  description = "Allow pushing images to the project ECR repositories"
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "ecr:BatchCheckLayerAvailability",
+          "ecr:CompleteLayerUpload",
+          "ecr:InitiateLayerUpload",
+          "ecr:PutImage",
+          "ecr:UploadLayerPart",
+          "ecr:BatchGetImage",
+          "ecr:GetDownloadUrlForLayer"
+        ]
+        Resource = [
+          aws_ecr_repository.backend.arn,
+          aws_ecr_repository.frontend.arn
+        ]
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "ecr:GetAuthorizationToken"
+        ]
+        Resource = "*"
+      }
+    ]
+  })
 
   tags = merge(local.common_tags, {
-    Name = "${var.project_name}-${var.environment}-ec2-profile"
+    Name = "${var.project_name}-${var.environment}-ecr-push-policy"
   })
 }

@@ -10,6 +10,7 @@ public record MedecinDetailResponse(
         String numeroOrder ,
         String teliphone ,
         String biographie ,
-        int anneesExperience
+        int anneesExperience ,
+        String photoUrl
 ) {
 }

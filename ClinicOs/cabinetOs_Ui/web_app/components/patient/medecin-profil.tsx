@@ -13,6 +13,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Avatar } from "@/components/ui/avatar";
 import { extractApiErrorMessage } from "@/modules/auth/service/api-error";
 import {
   createRendezvousPatient,
@@ -172,10 +173,12 @@ export function MedecinProfil({ medecinId, cabinetId }: { medecinId: string; cab
       <header className="rounded-2xl border border-medos-line bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-medos-navy text-lg font-bold text-white">
-              {profil.prenom?.[0]}
-              {profil.nom?.[0]}
-            </span>
+            <Avatar
+              src={profil.photoUrl}
+              alt={`Dr ${profil.prenom} ${profil.nom}`}
+              fallback={`${profil.prenom?.[0] ?? ""}${profil.nom?.[0] ?? ""}`}
+              className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-medos-navy text-lg font-bold text-white"
+            />
             <div>
               <h1 className="text-2xl font-bold tracking-tight text-medos-navy">
                 Dr. {profil.prenom} {profil.nom}

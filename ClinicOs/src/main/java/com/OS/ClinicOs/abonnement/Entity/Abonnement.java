@@ -30,12 +30,12 @@ public class Abonnement extends SoftDeletableEntity {
     @Enumerated(EnumType.STRING)
     private StatusAbonnement status;
 
-    private String stripe_customer_id;
-    private String stripe_subscription_id;
-    private LocalDateTime date_debut;
-    private LocalDateTime date_fin;
-    private LocalDateTime date_annulation;
-    private LocalDateTime prochain_facturation;
+    private String stripeCustomerId;
+    private String stripeSubscriptionId;
+    private LocalDateTime dateDebut;
+    private LocalDateTime dateFin;
+    private LocalDateTime dateAnnulation;
+    private LocalDateTime prochainFacturation;
 
     @ManyToOne
     @JoinColumn(name = "plan_abonnement_id")
@@ -50,5 +50,6 @@ public class Abonnement extends SoftDeletableEntity {
     private List<Paiement> paiements = new ArrayList<>();
 
     @CreationTimestamp
-    private LocalDateTime CreatedAt;
+    private LocalDateTime createdAt;
+
 }

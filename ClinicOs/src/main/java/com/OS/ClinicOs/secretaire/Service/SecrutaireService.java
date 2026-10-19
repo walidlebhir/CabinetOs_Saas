@@ -4,9 +4,12 @@ import com.OS.ClinicOs.audit.Infra.Entity.Enum.Action;
 import com.OS.ClinicOs.audit.annotation.Audit;
 import com.OS.ClinicOs.cabinet.Entity.Cabinet;
 import com.OS.ClinicOs.cabinet.Repository.CabinetRepository;
+import com.OS.ClinicOs.notification.Entity.Enum.TypeNotification;
+import com.OS.ClinicOs.notification.services.NotificationService;
 import com.OS.ClinicOs.secretaire.Dto.AcountRequest;
 import com.OS.ClinicOs.secretaire.Dto.SecrutaireRequest;
 import com.OS.ClinicOs.secretaire.Dto.SecrutaireResponse;
+import com.OS.ClinicOs.secretaire.Dto.SecretaireSelfUpdateRequest;
 import com.OS.ClinicOs.secretaire.Dto.UpdateSecrutaireRequest;
 import com.OS.ClinicOs.secretaire.Entity.Secretaire;
 import com.OS.ClinicOs.secretaire.Repository.SecretaireRepository;
@@ -36,19 +39,22 @@ public class SecrutaireService {
     private final CabinetRepository cabinetrepository;
     private final PasswordGenerator passwordgeneration;
     private final PasswordEncoder passwordencoder;
+    private final NotificationService notificationService;
 
     public SecrutaireService(
             SecretaireRepository secrtetairerepository,
             UserRepository userrepository,
             CabinetRepository cabinetrepository,
             PasswordEncoder passwordencoder,
-            PasswordGenerator passwordgenrator
+            PasswordGenerator passwordgenrator,
+            NotificationService notificationService
     ) {
         this.secretairerepository = secrtetairerepository;
         this.userrepository = userrepository;
         this.cabinetrepository = cabinetrepository;
         this.passwordencoder = passwordencoder;
         this.passwordgeneration = passwordgenrator;
+        this.notificationService = notificationService;
     }
 
     private SecrutaireResponse toResponse(Secretaire s) {
@@ -107,6 +113,14 @@ public class SecrutaireService {
         this.userrepository.save(new_user);
         this.secretairerepository.save(secteraire);
 
+        notificationService.createForRecipient(
+                new_user,
+                secteraire.getCabinet(),
+                TypeNotification.COMPTE_CREE,
+                "Votre compte secretaire a ete cree",
+                "Votre compte d'acces au cabinet est pret."
+        );
+
         return ResponseEntity.status(HttpStatus.CREATED).body("Compte cree avec succes.");
     }
 
@@ -121,6 +135,20 @@ public class SecrutaireService {
     @Transactional
     @Audit(operation = Action.READ, description = "Consultation du profil de la secretaire connectee")
     public SecrutaireResponse GetMonProfil(Secretaire secretaire) {
+        return toResponse(secretaire);
+    }
+
+    @Transactional
+    @Audit(operation = Action.UPDATE, description = "Mise a jour des informations du profil de la secretaire connectee")
+    public SecrutaireResponse UpdateMonProfil(Secretaire secretaire, SecretaireSelfUpdateRequest request) {
+        if (request.teliphone() != null) {
+            secretaire.setTeliphone(request.teliphone().trim());
+        }
+        if (request.adresse() != null) {
+            secretaire.setAdresse(request.adresse().trim());
+        }
+
+        this.secretairerepository.save(secretaire);
         return toResponse(secretaire);
     }
 

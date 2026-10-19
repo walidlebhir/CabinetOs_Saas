@@ -16,18 +16,20 @@ import java.util.UUID;
 @Builder
 public class Plan_Abonnement {
 
-    @Id @UuidGenerator
+    @Id
+    @UuidGenerator
     @GeneratedValue
     private UUID id;
 
     private String name;
     private String code;
     private String description;
-    private BigDecimal prix_mensuel;
-    private BigDecimal prix_annuel;
-    private int max_secretaires;
-    private int maxpatient;
-    private int max_rdv_mensuels;
+    private BigDecimal prixMensuel;
+    private BigDecimal prixAnnuel;
+    private int maxSecretaires;
+    @Column(name = "maxpatient")
+    private int maxPatients;
+    private int maxRdvMensuels;
     private String fonctionnalites;
     private boolean actif;
 

@@ -8,6 +8,7 @@ import com.OS.ClinicOs.patient.Entity.Patient;
 import com.OS.ClinicOs.renezvous.dto.CreneauDisponibiliteResponse;
 import com.OS.ClinicOs.renezvous.dto.RendezvousRequest;
 import com.OS.ClinicOs.renezvous.dto.RendezvousResponse;
+import com.OS.ClinicOs.renezvous.dto.RendezvousUpdateRequest;
 import com.OS.ClinicOs.renezvous.services.RendezvousService;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
 import com.OS.ClinicOs.user.Entity.User;
@@ -153,6 +154,37 @@ public class RendezvousController {
             @AuthenticationPrincipal UserDetails userConect
     ) {
         return rendezvousService.remettreEnAttente(getCurrentUser(userConect), id);
+    }
+
+    // =====================================================================
+    // Actions du patient sur ses propres rendez-vous
+    // =====================================================================
+
+    /**
+     * Annule un rendez-vous appartenant au patient connecte.
+     * Le service verifie la propriete du rendez-vous, le statut (EN_ATTENTE ou
+     * CONFIRME) et que le creneau n'est pas passe.
+     */
+    @PatchMapping("/patient/{id}/annuler")
+    @PreAuthorize("hasRole('PATIENT')")
+    public RendezvousResponse annulerParPatient(@PathVariable UUID id) {
+        Patient patient = currentPatientProvider.getCurrentPatient();
+        return rendezvousService.annulerRdvParPatient(patient.getUser(), id);
+    }
+
+    /**
+     * Reporte (change date/heure) un rendez-vous appartenant au patient connecte.
+     * Le nouveau creneau est valide (planning + disponibilite) puis le rendez-vous
+     * repasse en EN_ATTENTE pour re-validation par le cabinet.
+     */
+    @PatchMapping("/patient/{id}/modifier")
+    @PreAuthorize("hasRole('PATIENT')")
+    public RendezvousResponse modifierParPatient(
+            @PathVariable UUID id,
+            @RequestBody RendezvousUpdateRequest request
+    ) {
+        Patient patient = currentPatientProvider.getCurrentPatient();
+        return rendezvousService.modifierRdvParPatient(patient.getUser(), id, request);
     }
 
     // =====================================================================

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
+import { GlobalLoader } from "@/components/ui/global-loader";
+import { PageTransitionLoader } from "@/components/ui/page-transition-loader";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -30,11 +33,16 @@ export default function DashboardRootLayout({
   return (
     <html
       lang="fr"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-medos-mist">
-        {children}
-        <Toaster position="top-center" richColors />
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {children}
+          <PageTransitionLoader />
+          <GlobalLoader />
+          <Toaster position="top-center" richColors />
+        </ThemeProvider>
       </body>
     </html>
   );

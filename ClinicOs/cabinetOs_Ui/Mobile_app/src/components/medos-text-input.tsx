@@ -3,6 +3,7 @@ import { StyleSheet, TextInput, TextInputProps, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { MedosColors } from '@/constants/theme';
+import { useThemeStore } from '@/store/theme-store';
 
 type MedosTextInputProps = TextInputProps & {
   label?: string;
@@ -10,6 +11,8 @@ type MedosTextInputProps = TextInputProps & {
 
 export function MedosTextInput({ label, style, ...rest }: MedosTextInputProps) {
   const [focused, setFocused] = useState(false);
+  const mode = useThemeStore((state) => state.mode);
+  const isDark = mode === 'dark';
 
   return (
     <View style={styles.container}>
@@ -17,10 +20,15 @@ export function MedosTextInput({ label, style, ...rest }: MedosTextInputProps) {
         <ThemedText style={styles.label}>{label}</ThemedText>
       ) : null}
       <TextInput
-        placeholderTextColor={MedosColors.slate}
+        placeholderTextColor={isDark ? '#8fb3c2' : MedosColors.slate}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        style={[styles.input, focused && styles.inputFocused, style]}
+        style={[
+          styles.input,
+          isDark && styles.inputDark,
+          focused && styles.inputFocused,
+          style,
+        ]}
         {...rest}
       />
     </View>
@@ -34,7 +42,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    fontWeight: 600,
+    fontWeight: '600' as const,
     color: MedosColors.ink,
   },
   input: {
@@ -46,6 +54,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     fontSize: 16,
     color: MedosColors.ink,
+  },
+  inputDark: {
+    backgroundColor: '#111111',
+    borderColor: '#2a2a2a',
+    color: '#ffffff',
   },
   inputFocused: {
     borderColor: MedosColors.teal,

@@ -5,6 +5,7 @@ import com.OS.ClinicOs.medecin.Dto.MedecinAccountResponse;
 import com.OS.ClinicOs.medecin.Dto.MedecinImportResult;
 import com.OS.ClinicOs.medecin.Dto.MedecinRequest;
 import com.OS.ClinicOs.medecin.Dto.MedecinResponse;
+import com.OS.ClinicOs.medecin.Dto.MedecinSelfUpdateRequest;
 import com.OS.ClinicOs.medecin.Dto.UpdateMedecinRequest;
 import com.OS.ClinicOs.medecin.Entity.Medecin;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +19,8 @@ public interface MedecinService {
      public MedecinResponse CreateMedecin(MedecinRequest datamdecin );
      public MedecinResponse GetMedecinById(UUID id ) ;
      public MedecinResponse GetMonProfil(Medecin medecin ) ;
+     public MedecinResponse updatePhoto(Medecin medecin , String photoUrl ) ;
+     public MedecinResponse UpdateMonProfil(Medecin medecin , MedecinSelfUpdateRequest data ) ;
      public ResponseEntity<String> UpdateMedecinData(UpdateMedecinRequest data ) ;
      public ResponseEntity<String> deleteMedecin(UUID id );
      public ResponseEntity<String> restoreMedecin(UUID id );

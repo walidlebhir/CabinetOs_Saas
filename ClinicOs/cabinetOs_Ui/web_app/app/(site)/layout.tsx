@@ -3,6 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Toaster } from "@/components/ui/sonner";
+import { GlobalLoader } from "@/components/ui/global-loader";
+import { PageTransitionLoader } from "@/components/ui/page-transition-loader";
+import { ThemeProvider } from "@/components/theme/theme-provider";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -28,13 +31,18 @@ export default function SiteRootLayout({ children }: { children: React.ReactNode
   return (
     <html
       lang="fr"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <Toaster position="top-center" richColors />
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <PageTransitionLoader />
+          <GlobalLoader />
+          <Toaster position="top-center" richColors />
+        </ThemeProvider>
       </body>
     </html>
   );
