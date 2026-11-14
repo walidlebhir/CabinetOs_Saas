@@ -34,8 +34,8 @@ const DOCTORS = [
 
 export function PhoneMockup() {
   return (
-    <div className="relative mx-auto w-[280px] overflow-hidden rounded-[2.75rem] border-[10px] border-medos-navy bg-white shadow-[0_32px_64px_-28px_rgba(6,59,92,0.45)]">
-      <div className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-medos-navy" />
+    <div className="relative mx-auto w-[280px] overflow-hidden rounded-[2.75rem] border-[10px] border-medos-line bg-medos-panel shadow-[0_32px_64px_-28px_var(--medos-glow)]">
+      <div className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-medos-line" />
       <div className="bg-medos-mist px-4 pb-4 pt-9">
         <div className="flex items-center justify-between text-medos-navy">
           <span className="text-[10px] font-semibold tabular-nums">9:41</span>

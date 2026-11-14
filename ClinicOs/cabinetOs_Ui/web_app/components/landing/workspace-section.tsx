@@ -16,12 +16,20 @@ const FEATURES = [
 
 export function WorkspaceSection() {
   return (
-    <section id="solutions" className="scroll-mt-24 bg-white py-20 md:py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+    <section
+      id="solutions"
+      className="relative scroll-mt-24 overflow-hidden bg-background py-24 sm:py-28"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-medos-teal/10 blur-[120px]"
+      />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <Reveal className="order-2 lg:order-1">
           <div className="relative">
-            <div className="pointer-events-none absolute -inset-6 rounded-3xl bg-medos-frost" />
-            <DashboardMockup className="relative" />
+            <div className="pointer-events-none absolute -inset-8 rounded-[2.5rem] border border-medos-line/60 bg-medos-frost/40" />
+            <div className="pointer-events-none absolute inset-6 rounded-[2rem] bg-medos-teal/10 blur-2xl" />
+            <DashboardMockup className="relative shadow-[0_40px_120px_-44px_var(--medos-glow)]" />
           </div>
         </Reveal>
 

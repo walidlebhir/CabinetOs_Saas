@@ -39,8 +39,15 @@ const CHANNELS = [
 
 export function CloudSection() {
   return (
-    <section id="cloud" className="scroll-mt-24 bg-white py-20 md:py-24">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+    <section
+      id="cloud"
+      className="relative scroll-mt-24 overflow-hidden bg-background py-24 sm:py-28"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-1/4 top-1/3 h-80 w-80 rounded-full bg-medos-teal/8 blur-[110px]"
+      />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <div>
           <SectionHeading
             align="left"
@@ -71,7 +78,7 @@ export function CloudSection() {
         </div>
 
         <Reveal delay={200} className="relative">
-          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-medos-frost" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-medos-line/60 bg-medos-frost/60" />
           <div className="relative py-6">
             <PhoneMockup />
           </div>

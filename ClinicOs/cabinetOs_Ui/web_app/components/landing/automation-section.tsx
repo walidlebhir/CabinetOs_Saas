@@ -53,9 +53,13 @@ export function AutomationSection() {
   return (
     <section
       id="automatisation"
-      className="scroll-mt-24 bg-medos-frost py-20 md:py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-medos-mist py-24 sm:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div
+        aria-hidden
+        className="medos-dot-grid pointer-events-none absolute inset-0 opacity-30"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Automatisation"
           title="Automatisez ce qui vous fait"
@@ -66,7 +70,7 @@ export function AutomationSection() {
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {AUTOMATIONS.map((automation, index) => (
             <Reveal key={automation.title} delay={(index % 4) * 80}>
-              <article className="group h-full rounded-2xl border border-medos-line bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-medos-teal/40 hover:shadow-md hover:shadow-medos-navy/5">
+              <article className="group h-full rounded-2xl border border-medos-line bg-medos-panel p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-medos-teal/40 hover:shadow-xl hover:shadow-medos-teal/5">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-medos-frost transition-colors group-hover:bg-medos-teal">
                   <automation.icon className="h-5 w-5 text-medos-teal transition-colors group-hover:text-white" />
                 </span>

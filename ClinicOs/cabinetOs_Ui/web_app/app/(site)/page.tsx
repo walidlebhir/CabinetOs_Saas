@@ -1,38 +1,28 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/landing/hero";
-import { ProblemSection } from "@/components/landing/problem-section";
-import { SolutionSection } from "@/components/landing/solution-section";
-import { WorkspaceSection } from "@/components/landing/workspace-section";
-import { RolesSection } from "@/components/landing/roles-section";
-import { WorkflowSection } from "@/components/landing/workflow-section";
-import { AutomationSection } from "@/components/landing/automation-section";
-import { AnalyticsSection } from "@/components/landing/analytics-section";
-import { SecuritySection } from "@/components/landing/security-section";
-import { CloudSection } from "@/components/landing/cloud-section";
-import { StatsSection } from "@/components/landing/stats-section";
-import { CtaSection } from "@/components/landing/cta-section";
+import { TrustBanner } from "@/components/landing/trust-banner";
+import { ServicesSection } from "@/components/landing/services-section";
+import { PlatformSection } from "@/components/landing/platform-section";
+import { TestimonialsSection } from "@/components/landing/testimonials-section";
+import { NewsletterSection } from "@/components/landing/newsletter-section";
+import { RegisterSection } from "@/components/landing/register-section";
 
 export const metadata: Metadata = {
-  title: "MedOS — Le système d'exploitation de votre cabinet médical",
+  title: "MedOS — La plateforme de gestion de votre cabinet médical",
   description:
-    "MedOS est une plateforme SaaS qui centralise rendez-vous, planning, patients, dossiers médicaux et pilotage des cabinets médicaux et cliniques.",
+    "MedOS centralise rendez-vous, dossiers patients, facturation et pilotage dans une plateforme simple, sécurisée et pensée pour les cabinets médicaux et cliniques.",
 };
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-        <ProblemSection />
-        <SolutionSection />
-        <WorkspaceSection />
-        <RolesSection />
-        <WorkflowSection />
-        <AutomationSection />
-        <AnalyticsSection />
-        <SecuritySection />
-        <CloudSection />
-        <StatsSection />
-      <CtaSection />
+      <TrustBanner />
+      <ServicesSection />
+      <PlatformSection />
+      <TestimonialsSection />
+      <NewsletterSection />
+      <RegisterSection />
     </>
   );
 }

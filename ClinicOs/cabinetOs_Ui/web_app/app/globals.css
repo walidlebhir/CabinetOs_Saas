@@ -49,103 +49,107 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --medos-navy: #063b5c;
-  --medos-navy-deep: #04293f;
-  --medos-teal: #08a6b5;
-  --medos-teal-dark: #067f8b;
-  --medos-cyan: #19b8c5;
-  --medos-mist: #f5fafc;
-  --medos-frost: #eef8fa;
-  --medos-ink: #123047;
-  --medos-slate: #667085;
-  --medos-line: #dcecef;
+  --background: #ffffff;
+  --foreground: #1c2833;
+  --card: #ffffff;
+  --card-foreground: #1c2833;
+  --popover: #ffffff;
+  --popover-foreground: #1c2833;
+  --primary: #117a65;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f4f4;
+  --secondary-foreground: #1c2833;
+  --muted: #f7faf9;
+  --muted-foreground: #7f8c8d;
+  --accent: #e8f8f5;
+  --accent-foreground: #0e6655;
+  --destructive: #d64545;
+  --border: #e3ecea;
+  --input: #e3ecea;
+  --ring: #2faf96;
+  --chart-1: #117a65;
+  --chart-2: #2faf96;
+  --chart-3: #1e9e6a;
+  --chart-4: #f1c40f;
+  --chart-5: #7f8c8d;
+  --radius: 1rem;
+  --sidebar: #f7faf9;
+  --sidebar-foreground: #1c2833;
+  --sidebar-primary: #117a65;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e8f8f5;
+  --sidebar-accent-foreground: #0e6655;
+  --sidebar-border: #e3ecea;
+  --sidebar-ring: #2faf96;
+  --medos-navy: #1c2833;
+  --medos-navy-deep: #0b1f1b;
+  --medos-teal: #117a65;
+  --medos-teal-dark: #0e6655;
+  --medos-cyan: #2faf96;
+  --medos-mist: #f7faf9;
+  --medos-frost: #e8f8f5;
+  --medos-ink: #1c2833;
+  --medos-slate: #7f8c8d;
+  --medos-line: #e3ecea;
   --medos-panel: #ffffff;
-  --medos-emerald: #0d5c53;
-  --medos-emerald-deep: #094a42;
-  --medos-emerald-soft: #e6f4f1;
-  --medos-mint: #22c55e;
+  --medos-emerald: #0e6655;
+  --medos-emerald-deep: #0b4f42;
+  --medos-emerald-soft: #e8f8f5;
+  --medos-mint: #1e9e6a;
+  --medos-indigo: #1e9e6a;
+  --medos-glow: rgba(17, 122, 101, 0.32);
   color-scheme: light;
 }
 
 .dark {
-  --background: oklch(0.07 0.008 210);
-  --foreground: oklch(0.96 0.01 200);
-  --card: oklch(0.1 0.01 210);
-  --card-foreground: oklch(0.96 0.01 200);
-  --popover: oklch(0.1 0.01 210);
-  --popover-foreground: oklch(0.96 0.01 200);
-  --primary: oklch(0.9 0.015 200);
-  --primary-foreground: oklch(0.12 0.012 210);
-  --secondary: oklch(0.16 0.012 210);
-  --secondary-foreground: oklch(0.9 0.015 200);
-  --muted: oklch(0.16 0.012 210);
-  --muted-foreground: oklch(0.65 0.01 205);
-  --accent: oklch(0.16 0.012 210);
-  --accent-foreground: oklch(0.9 0.015 200);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.09 0.01 210);
-  --sidebar-foreground: oklch(0.94 0.012 200);
-  --sidebar-primary: oklch(0.75 0.11 195);
-  --sidebar-primary-foreground: oklch(0.12 0.012 210);
-  --sidebar-accent: oklch(0.16 0.012 210);
-  --sidebar-accent-foreground: oklch(0.9 0.015 200);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.6 0.02 200);
-  --medos-navy: #d9ebf4;
-  --medos-navy-deep: #071321;
-  --medos-teal: #1bd6e4;
-  --medos-teal-dark: #55e2ee;
-  --medos-cyan: #37e2ee;
-  --medos-mist: #05090c;
-  --medos-frost: #0a1014;
-  --medos-ink: #e6f1f6;
-  --medos-slate: #8fa2b2;
-  --medos-line: #18242d;
-  --medos-panel: #0b1116;
-  --medos-emerald: #35c2b0;
-  --medos-emerald-deep: #0c2a26;
-  --medos-emerald-soft: #0e211e;
+  --background: #081714;
+  --foreground: #f4faf8;
+  --card: #0f2420;
+  --card-foreground: #f4faf8;
+  --popover: #0f2420;
+  --popover-foreground: #f4faf8;
+  --primary: #2faf96;
+  --primary-foreground: #041613;
+  --secondary: #0f2420;
+  --secondary-foreground: #f4faf8;
+  --muted: #0f2420;
+  --muted-foreground: #9bb3ac;
+  --accent: #15342d;
+  --accent-foreground: #f4faf8;
+  --destructive: #e06c6c;
+  --border: #1d3a33;
+  --input: #1d3a33;
+  --ring: #2faf96;
+  --chart-1: #2faf96;
+  --chart-2: #55cfb4;
+  --chart-3: #1e9e6a;
+  --chart-4: #f1c40f;
+  --chart-5: #9bb3ac;
+  --sidebar: #0b1f1b;
+  --sidebar-foreground: #f4faf8;
+  --sidebar-primary: #2faf96;
+  --sidebar-primary-foreground: #041613;
+  --sidebar-accent: #15342d;
+  --sidebar-accent-foreground: #f4faf8;
+  --sidebar-border: #1d3a33;
+  --sidebar-ring: #2faf96;
+  --medos-navy: #e7f6f2;
+  --medos-navy-deep: #061310;
+  --medos-teal: #2faf96;
+  --medos-teal-dark: #55cfb4;
+  --medos-cyan: #4ed3b7;
+  --medos-mist: #081714;
+  --medos-frost: #0f2420;
+  --medos-ink: #f4faf8;
+  --medos-slate: #9bb3ac;
+  --medos-line: #1d3a33;
+  --medos-panel: #0f2420;
+  --medos-emerald: #2faf96;
+  --medos-emerald-deep: #0b2b24;
+  --medos-emerald-soft: #15342d;
   --medos-mint: #34d399;
+  --medos-indigo: #4ed3b7;
+  --medos-glow: rgba(47, 175, 150, 0.38);
   color-scheme: dark;
 }
 
@@ -176,6 +180,7 @@
   --color-medos-emerald-deep: var(--medos-emerald-deep);
   --color-medos-emerald-soft: var(--medos-emerald-soft);
   --color-medos-mint: var(--medos-mint);
+  --color-medos-indigo: var(--medos-indigo);
 }
 
 /* En mode sombre, certaines classes utilitaires restent figees sur des couleurs
@@ -183,6 +188,15 @@
    regles non calquees pour qu'elles s'adaptent a la palette noire de MedOS. */
 .dark .bg-white {
   background-color: var(--medos-panel);
+}
+.dark .bg-white\/60 {
+  background-color: color-mix(in srgb, var(--medos-panel) 60%, transparent);
+}
+.dark .bg-white\/70 {
+  background-color: color-mix(in srgb, var(--medos-panel) 70%, transparent);
+}
+.dark .bg-white\/80 {
+  background-color: color-mix(in srgb, var(--medos-panel) 80%, transparent);
 }
 .dark .bg-white\/90 {
   background-color: color-mix(in srgb, var(--medos-panel) 90%, transparent);
@@ -200,7 +214,7 @@
   background-color: rgb(0 0 0 / 55%);
 }
 .dark .hover\:bg-medos-navy-deep:hover {
-  background-color: #050d16;
+  background-color: #04100d;
 }
 
 @layer base {
@@ -264,6 +278,148 @@
   .medos-page-loader-bar {
     animation: medos-page-loader-bar 1.05s cubic-bezier(0.33, 1, 0.68, 1)
       forwards;
+  }
+
+  /* --- Ambiance SaaS --- */
+  .medos-aurora {
+    animation: medos-aurora 18s ease-in-out infinite alternate;
+  }
+  .medos-aurora-slow {
+    animation: medos-aurora 26s ease-in-out 1.5s infinite alternate-reverse;
+  }
+  .medos-gradient-text {
+    background-image: linear-gradient(
+      100deg,
+      var(--medos-teal) 0%,
+      var(--medos-cyan) 32%,
+      var(--medos-indigo) 64%,
+      var(--medos-teal) 100%
+    );
+    background-size: 260% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: medos-gradient 9s linear infinite;
+  }
+  .medos-grid {
+    background-image: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--medos-line) 78%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--medos-line) 78%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 58px 58px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 72% 62% at 50% 36%,
+      #000 24%,
+      transparent 78%
+    );
+    mask-image: radial-gradient(
+      ellipse 72% 62% at 50% 36%,
+      #000 24%,
+      transparent 78%
+    );
+  }
+  .medos-dot-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--medos-line) 85%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 26px 26px;
+  }
+  .medos-spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .medos-spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      color-mix(in srgb, var(--medos-teal) 17%, transparent),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .medos-spotlight:hover::before {
+    opacity: 1;
+  }
+  .medos-rise {
+    animation: medos-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .medos-rise-1 {
+    animation-delay: 0.08s;
+  }
+  .medos-rise-2 {
+    animation-delay: 0.18s;
+  }
+  .medos-rise-3 {
+    animation-delay: 0.28s;
+  }
+  .medos-rise-4 {
+    animation-delay: 0.38s;
+  }
+  .medos-marquee {
+    animation: medos-marquee 38s linear infinite;
+  }
+  .medos-marquee:hover {
+    animation-play-state: paused;
+  }
+  .medos-tilt {
+    transform: perspective(1400px) rotateX(2.5deg) rotateY(-5deg)
+      rotateZ(-1deg);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .medos-tilt:hover {
+    transform: perspective(1400px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  .medos-scan {
+    animation: medos-scan 7s ease-in-out infinite;
+  }
+  .medos-bar {
+    transform-origin: bottom;
+    animation: medos-bar 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .medos-pulse-glow {
+    animation: medos-pulse-glow 4.5s ease-in-out infinite;
+  }
+  .medos-orbit {
+    animation: medos-spin 34s linear infinite;
+  }
+  .medos-orbit-reverse {
+    animation: medos-spin 24s linear infinite reverse;
+  }
+  .medos-shimmer {
+    animation: medos-shimmer 3.4s ease-in-out infinite;
+  }
+  .medos-fade-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 10%,
+      #000 90%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 10%,
+      #000 90%,
+      transparent
+    );
+  }
+  .medos-text-balance {
+    text-wrap: balance;
   }
 }
 
@@ -337,14 +493,123 @@
   }
 }
 
+@keyframes medos-aurora {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-2%, 5%, 0) scale(0.96);
+  }
+}
+
+@keyframes medos-gradient {
+  to {
+    background-position: 260% center;
+  }
+}
+
+@keyframes medos-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes medos-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes medos-scan {
+  0% {
+    transform: translateY(-8%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(460%);
+    opacity: 0;
+  }
+}
+
+@keyframes medos-bar {
+  0% {
+    transform: scaleY(0.06);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes medos-pulse-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes medos-shimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateX(-10%);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(10%);
+  }
+}
+
+@media (hover: none) {
+  .medos-tilt {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .medos-float,
   .medos-float-delay,
   .medos-pulse-ring,
   .medos-shine,
   .medos-spin-slow,
-  .medos-live-dot {
+  .medos-live-dot,
+  .medos-aurora,
+  .medos-aurora-slow,
+  .medos-gradient-text,
+  .medos-rise,
+  .medos-marquee,
+  .medos-scan,
+  .medos-bar,
+  .medos-pulse-glow,
+  .medos-orbit,
+  .medos-orbit-reverse,
+  .medos-shimmer {
     animation: none;
+  }
+  .medos-gradient-text {
+    color: var(--medos-teal);
   }
   .medos-page-loader {
     animation: none;

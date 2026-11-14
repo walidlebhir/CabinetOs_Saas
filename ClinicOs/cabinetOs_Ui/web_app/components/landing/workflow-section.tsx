@@ -48,8 +48,15 @@ const STEPS = [
 
 export function WorkflowSection() {
   return (
-    <section id="workflow" className="scroll-mt-24 bg-white py-20 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="workflow"
+      className="relative scroll-mt-24 overflow-hidden bg-background py-24 sm:py-28"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-0 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-medos-indigo/8 blur-[100px]"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Comment ça marche"
           title="De la prise de rendez-vous au"
@@ -60,10 +67,10 @@ export function WorkflowSection() {
         <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, index) => (
             <Reveal key={step.title} delay={(index % 4) * 90}>
-              <li className="group relative flex h-full flex-col rounded-2xl border border-medos-line bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-medos-teal/40 hover:shadow-md hover:shadow-medos-navy/5">
+              <li className="group relative flex h-full flex-col rounded-2xl border border-medos-line bg-medos-panel p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-medos-teal/40 hover:shadow-xl hover:shadow-medos-teal/5">
                 <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-medos-frost">
-                    <step.icon className="h-5 w-5 text-medos-teal" />
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-medos-teal/10 transition-colors group-hover:bg-medos-teal">
+                    <step.icon className="h-5 w-5 text-medos-teal transition-colors group-hover:text-white" />
                   </span>
                   <span className="text-2xl font-bold tabular-nums text-medos-line transition-colors group-hover:text-medos-teal">
                     {String(index + 1).padStart(2, "0")}

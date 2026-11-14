@@ -3,6 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { getMyRendezvous } from '@/services/rendezvous/rendezvous.api';
 import type { Rendezvous } from '@/types/rendezvous';
 
+const LOAD_ERROR = 'Impossible de charger vos rendez-vous.';
+
 export function useRendezvous() {
   const [rendezvous, setRendezvous] = useState<Rendezvous[]>([]);
   const [loading, setLoading] = useState(true);
@@ -20,9 +22,7 @@ export function useRendezvous() {
       const data = await getMyRendezvous();
       setRendezvous(data);
     } catch (e) {
-      setError(
-        (e as Error).message ?? 'Impossible de charger vos rendez-vous.'
-      );
+      setError((e as Error).message ?? LOAD_ERROR);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -30,8 +30,24 @@ export function useRendezvous() {
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    let active = true;
+
+    getMyRendezvous()
+      .then((data) => {
+        if (active) setRendezvous(data);
+      })
+      .catch((e: unknown) => {
+        if (!active) return;
+        setError(e instanceof Error ? e.message : LOAD_ERROR);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return { rendezvous, loading, refreshing, error, reload: load };
 }

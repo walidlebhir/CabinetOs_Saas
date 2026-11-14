@@ -25,7 +25,9 @@ public class JwtService {
         this.expiration = expiration;
     }
 
+    // --> methode pour generation de token :
     public String generateJwtToken(User user) {
+
         return Jwts.builder()
                 .subject(user.getEmail())
                 .claim("role", user.getRole().name())
@@ -35,7 +37,9 @@ public class JwtService {
                 .compact();
     }
 
+
     public String extractEmail(String token) {
+
         return extractAllClaims(token).getSubject();
     }
 
@@ -52,6 +56,7 @@ public class JwtService {
     }
 
     public Date extractExpiration(String token) {
+
         return extractClaim(token, Claims::getExpiration);
     }
 
@@ -60,6 +65,7 @@ public class JwtService {
     }
 
     private boolean isTokenExpired(String token) {
+
         return extractExpiration(token).before(new Date());
     }
 }

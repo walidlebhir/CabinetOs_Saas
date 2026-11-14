@@ -63,7 +63,7 @@ function StatusChip({ status }: { status: string }) {
         "rounded-full px-2 py-0.5 text-[9px] font-semibold",
         status === "Confirmé"
           ? "bg-medos-cyan/15 text-medos-teal-dark"
-          : "bg-amber-50 text-amber-700"
+          : "bg-amber-400/15 text-amber-500"
       )}
     >
       {status}
@@ -75,7 +75,7 @@ export function DashboardMockup({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-medos-line bg-white shadow-[0_24px_60px_-24px_rgba(6,59,92,0.35)]",
+        "relative overflow-hidden rounded-2xl border border-medos-line bg-white shadow-[0_24px_60px_-24px_rgba(11,31,27,0.35)]",
         className
       )}
     >

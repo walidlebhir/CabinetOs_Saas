@@ -4,6 +4,7 @@ package com.OS.ClinicOs.authentification.api.Controllers;
 import com.OS.ClinicOs.authentification.Dto.AdminRegisterRequest;
 import com.OS.ClinicOs.authentification.Dto.LoginRequest;
 import com.OS.ClinicOs.authentification.Dto.LoginResponse;
+import com.OS.ClinicOs.authentification.Dto.RefreshRequest;
 import com.OS.ClinicOs.authentification.Dto.RegisterRequest;
 import com.OS.ClinicOs.authentification.Services.AdminRegister;
 import com.OS.ClinicOs.authentification.Services.AuthentificationService;
@@ -42,6 +43,16 @@ public class AuthController {
     ){
         String ip_adress = request.getRemoteAddr();
         return  this.authservice.login(dataloginRequest , ip_adress) ;
+    }
+
+    // refresh access token
+    @PostMapping("/refresh")
+    public LoginResponse Refreshmethode(
+            @Valid @RequestBody RefreshRequest refreshRequest ,
+            HttpServletRequest request
+    ){
+        String ip_adress = request.getRemoteAddr();
+        return  this.authservice.refresh(refreshRequest , ip_adress) ;
     }
 
     // register Admin :

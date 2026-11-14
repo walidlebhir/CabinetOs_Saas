@@ -149,6 +149,8 @@ public class MedcinServiceImp implements MedecinService {
         }
     }
 
+
+
     @Override
     @Transactional
     @Audit(operation = Action.READ , description = "Consultation du profil du medecin connecte")
@@ -192,6 +194,8 @@ public class MedcinServiceImp implements MedecinService {
             throw new DatabaseConnexionException("data base conection problem ");
         }
     }
+
+
 
     @Override
     @Transactional

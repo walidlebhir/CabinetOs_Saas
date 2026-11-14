@@ -37,7 +37,7 @@ export function SidebarPreview() {
                 "flex items-center gap-2 rounded-lg px-2.5 py-2 text-[11px] font-medium",
                 active
                   ? "bg-white/10 text-white"
-                  : "text-cyan-100/55 transition-colors hover:bg-white/5 hover:text-white"
+                  : "text-[#C8E8DF]/55 transition-colors hover:bg-white/5 hover:text-white"
               )}
             >
               <Icon
@@ -49,7 +49,7 @@ export function SidebarPreview() {
         </nav>
       </div>
       <div className="space-y-1">
-        <span className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[11px] font-medium text-cyan-100/55 transition-colors hover:bg-white/5 hover:text-white">
+        <span className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[11px] font-medium text-[#C8E8DF]/55 transition-colors hover:bg-white/5 hover:text-white">
           <Settings className="h-3.5 w-3.5" />
           Paramètres
         </span>
@@ -59,7 +59,7 @@ export function SidebarPreview() {
           </span>
           <div className="leading-tight">
             <p className="text-[10px] font-semibold text-white">Dr. Amine B.</p>
-            <p className="text-[9px] text-cyan-100/50">Cabinet Nord</p>
+            <p className="text-[9px] text-[#C8E8DF]/50">Cabinet Nord</p>
           </div>
         </div>
       </div>

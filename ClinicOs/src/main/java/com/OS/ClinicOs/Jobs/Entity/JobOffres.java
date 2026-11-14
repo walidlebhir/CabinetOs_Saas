@@ -3,17 +3,25 @@ package com.OS.ClinicOs.Jobs.Entity;
 
 import com.OS.ClinicOs.Jobs.Entity.Enum.ContraType;
 import com.OS.ClinicOs.Jobs.Entity.Enum.Status;
+import com.OS.ClinicOs.cabinet.Entity.Cabinet;
+import com.OS.ClinicOs.user.Entity.User;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UuidGenerator;
 
-import java.time.DateTimeException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -27,15 +35,32 @@ public class JobOffres {
     @UuidGenerator
     @GeneratedValue
     private UUID id ;
-    private  UUID cabinetId ;
-    private UUID createdBy ;
+
+    @ManyToOne
+    @JoinColumn(name = "cabinet_id")
+    private Cabinet cabinet;
+
+    @ManyToOne
+    @JoinColumn(name = "created_by")
+    private User createdBy;
+
     private  String titre ;
     private  String description ;
     private String specialite ;
+
+    @Enumerated(EnumType.STRING)
     private ContraType contrattype ;
+
     private String city ;
+
+    @Enumerated(EnumType.STRING)
     private Status status ;
+
     private Date deadline ;
+
+    @OneToMany(mappedBy = "jobOffre")
+    @Builder.Default
+    private List<Applications> applications = new ArrayList<>();
 
     @CreationTimestamp
     private LocalDateTime CreatedAt ;

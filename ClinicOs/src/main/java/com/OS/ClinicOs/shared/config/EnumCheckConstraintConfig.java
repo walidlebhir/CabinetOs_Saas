@@ -13,6 +13,8 @@ public class EnumCheckConstraintConfig {
     // ddl-auto=update, ces contraintes ne sont jamais mises a jour lorsque de nouvelles
     // valeurs d'enum sont ajoutees (ex : TypeCanal.IN_APP, TypeNotification.PUBLICATION).
     // On supprime ici les contraintes perimees de la table notification a chaque demarrage.
+
+
     @Bean
     public CommandLineRunner dropNotificationEnumCheckConstraints(JdbcTemplate jdbcTemplate) {
         return args -> {

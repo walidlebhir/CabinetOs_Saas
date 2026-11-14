@@ -15,7 +15,9 @@ public class CurrentMedecinProvider {
 
     private final UserRepository userRepository ;
 
-    public CurrentMedecinProvider(UserRepository userRepository){
+    public CurrentMedecinProvider(
+            UserRepository userRepository
+    ){
         this.userRepository = userRepository ;
     }
 

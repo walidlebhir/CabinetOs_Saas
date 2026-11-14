@@ -8,7 +8,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-medos-teal text-white shadow-sm shadow-medos-teal/25 hover:bg-medos-teal-dark hover:shadow-md hover:shadow-medos-teal/30 hover:-translate-y-0.5 active:translate-y-0",
+          "bg-medos-teal text-white shadow-sm shadow-medos-teal/25 hover:bg-medos-teal-dark hover:shadow-md hover:shadow-medos-teal/30 hover:-translate-y-0.5 active:translate-y-0 dark:text-[#041613]",
         secondary:
           "border border-medos-line bg-white text-medos-navy hover:border-medos-teal/40 hover:bg-medos-frost hover:shadow-sm",
         navy: "bg-medos-navy text-white shadow-sm shadow-medos-navy/20 hover:bg-medos-navy-deep hover:shadow-md hover:-translate-y-0.5 active:translate-y-0",

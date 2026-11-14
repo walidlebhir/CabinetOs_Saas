@@ -48,8 +48,8 @@ function ActivityTooltip({
         <span className="h-2 w-2 rounded-full bg-medos-emerald" />
         {consultations} consultation{consultations > 1 ? "s" : ""}
       </p>
-      <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-[#c9971c]">
-        <span className="h-2 w-2 rounded-full bg-[#e8b931]" />
+      <p className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-[#B7791F]">
+        <span className="h-2 w-2 rounded-full bg-[#F1C40F]" />
         {revenue.toLocaleString("fr-FR")} DH
       </p>
     </div>
@@ -86,7 +86,7 @@ export function ActivityTrendChart({
             Consultations
           </span>
           <span className="flex items-center gap-1.5 text-xs font-medium text-medos-slate">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#e8b931]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#F1C40F]" />
             Revenus
           </span>
         </div>
@@ -107,8 +107,8 @@ export function ActivityTrendChart({
                   x2="0"
                   y2="1"
                 >
-                  <stop offset="0%" stopColor="#0d5c53" stopOpacity={0.22} />
-                  <stop offset="100%" stopColor="#0d5c53" stopOpacity={0} />
+                  <stop offset="0%" stopColor="#0E6655" stopOpacity={0.22} />
+                  <stop offset="100%" stopColor="#0E6655" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient
                   id="overview-revenue"
@@ -117,22 +117,22 @@ export function ActivityTrendChart({
                   x2="0"
                   y2="1"
                 >
-                  <stop offset="0%" stopColor="#e8b931" stopOpacity={0.18} />
-                  <stop offset="100%" stopColor="#e8b931" stopOpacity={0} />
+                  <stop offset="0%" stopColor="#F1C40F" stopOpacity={0.18} />
+                  <stop offset="100%" stopColor="#F1C40F" stopOpacity={0} />
                 </linearGradient>
               </defs>
 
               <CartesianGrid
                 vertical={false}
                 strokeDasharray="3 4"
-                stroke="#e2e8f0"
+                stroke="#E3ECEA"
               />
               <XAxis
                 dataKey="time"
                 tickLine={false}
                 axisLine={false}
                 minTickGap={24}
-                tick={{ fontSize: 11, fill: "#64748b" }}
+                tick={{ fontSize: 11, fill: "#7F8C8D" }}
               />
               <YAxis yAxisId="consultations" hide domain={[0, "dataMax + 2"]} />
               <YAxis yAxisId="revenue" hide orientation="right" />
@@ -142,7 +142,7 @@ export function ActivityTrendChart({
                 yAxisId="consultations"
                 type="monotone"
                 dataKey="consultations"
-                stroke="#0d5c53"
+                stroke="#0E6655"
                 strokeWidth={2.5}
                 fill="url(#overview-consultations)"
                 dot={false}
@@ -152,7 +152,7 @@ export function ActivityTrendChart({
                 yAxisId="revenue"
                 type="monotone"
                 dataKey="revenue"
-                stroke="#e8b931"
+                stroke="#F1C40F"
                 strokeWidth={2.5}
                 fill="url(#overview-revenue)"
                 dot={false}

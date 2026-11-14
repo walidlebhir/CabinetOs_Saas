@@ -111,9 +111,9 @@ export const dailyActivity: ActivityPoint[] = [
 export const peakWindow = "16h00 – 18h00";
 
 export const specialtyShares: SpecialtyShare[] = [
-  { label: "Médecine générale", count: 92, percent: 55, color: "#0d5c53" },
-  { label: "Consultation de suivi", count: 67, percent: 40, color: "#22c55e" },
-  { label: "Urgences", count: 9, percent: 5, color: "#e8b931" },
+  { label: "Médecine générale", count: 92, percent: 55, color: "#117A65" },
+  { label: "Consultation de suivi", count: 67, percent: 40, color: "#1E9E6A" },
+  { label: "Urgences", count: 9, percent: 5, color: "#F1C40F" },
 ];
 
 export const topDoctors: TopDoctor[] = [
@@ -152,9 +152,9 @@ export const topDoctors: TopDoctor[] = [
 ];
 
 export const appointmentStatuses: AppointmentStatusShare[] = [
-  { id: "honored", label: "Honorés", percent: 94, color: "#22c55e" },
-  { id: "late", label: "En retard", percent: 4, color: "#f59e0b" },
-  { id: "cancelled", label: "Annulés", percent: 2, color: "#ef4444" },
+  { id: "honored", label: "Honorés", percent: 94, color: "#1E9E6A" },
+  { id: "late", label: "En retard", percent: 4, color: "#F1C40F" },
+  { id: "cancelled", label: "Annulés", percent: 2, color: "#D64545" },
 ];
 
 export const cabinetInsights: CabinetInsight[] = [

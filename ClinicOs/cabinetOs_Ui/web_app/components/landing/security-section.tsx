@@ -66,7 +66,7 @@ export function SecuritySection() {
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {SECURITY_ITEMS.map((item, index) => (
             <Reveal key={item.title} delay={(index % 4) * 80}>
-              <article className="group h-full rounded-2xl border border-medos-line bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-medos-teal/40 hover:shadow-md hover:shadow-medos-navy/5">
+              <article className="group h-full rounded-2xl border border-medos-line bg-medos-panel p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-medos-teal/40 hover:shadow-xl hover:shadow-medos-teal/5">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-medos-frost transition-colors group-hover:bg-medos-teal">
                   <item.icon className="h-5 w-5 text-medos-teal transition-colors group-hover:text-white" />
                 </span>

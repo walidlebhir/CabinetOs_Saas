@@ -28,8 +28,24 @@ export function useCabinets() {
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load]);
+    let active = true;
+
+    getCabinets()
+      .then((data) => {
+        if (active) setCabinets(data);
+      })
+      .catch((e: unknown) => {
+        if (!active) return;
+        setError(e instanceof Error ? e.message : 'Impossible de charger les cabinets.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return { cabinets, loading, refreshing, error, reload: load };
 }

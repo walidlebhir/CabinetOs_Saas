@@ -114,7 +114,7 @@ function StatusChip({ status }: { status: string }) {
       className={
         status === "Confirmé"
           ? "whitespace-nowrap rounded-full bg-medos-cyan/15 px-2 py-0.5 text-[10px] font-bold text-medos-teal-dark"
-          : "whitespace-nowrap rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700"
+          : "whitespace-nowrap rounded-full bg-amber-400/15 px-2 py-0.5 text-[10px] font-bold text-amber-500"
       }
     >
       {status}
@@ -125,9 +125,12 @@ function StatusChip({ status }: { status: string }) {
 export default function CabinetPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-medos-frost via-medos-mist to-white pb-20 pt-32 sm:pt-40">
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-medos-cyan/10 blur-3xl" />
-        <div className="pointer-events-none absolute -left-52 top-1/3 h-[420px] w-[420px] rounded-full bg-medos-teal/8 blur-3xl" />
+      <section className="relative isolate overflow-hidden bg-background pb-20 pt-32 sm:pt-40">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="medos-grid absolute inset-0 opacity-60" />
+          <div className="medos-aurora pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-medos-cyan/12 blur-[100px]" />
+          <div className="medos-aurora-slow pointer-events-none absolute -left-52 top-1/3 h-[420px] w-[420px] rounded-full bg-medos-indigo/12 blur-[100px]" />
+        </div>
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:px-8">
           <div>
@@ -139,7 +142,9 @@ export default function CabinetPage() {
 
               <h1 className="mt-6 text-4xl font-bold leading-[1.12] tracking-tight text-medos-navy sm:text-5xl">
                 Tous les services de votre cabinet,{" "}
-                <span className="text-medos-teal">réunis dans un seul outil.</span>
+                <span className="medos-gradient-text">
+                  réunis dans un seul outil.
+                </span>
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-medos-slate sm:text-lg">
@@ -183,7 +188,7 @@ export default function CabinetPage() {
               <span className="medos-pulse-ring medos-pulse-ring-delay absolute flex h-64 w-64 rounded-full border-2 border-medos-teal/30" />
             </div>
 
-            <div className="medos-float relative rounded-3xl border border-medos-line bg-white p-2 shadow-[0_32px_70px_-28px_rgba(6,59,92,0.4)]">
+            <div className="medos-float relative rounded-3xl border border-medos-line bg-medos-panel p-2 shadow-[0_32px_90px_-38px_var(--medos-glow)]">
               <div className="relative overflow-hidden rounded-2xl">
                 <DashboardMockup />
                 <div
@@ -192,7 +197,7 @@ export default function CabinetPage() {
                 />
               </div>
 
-              <div className="absolute -left-4 top-12 hidden items-center gap-2.5 rounded-xl border border-medos-line bg-white px-3.5 py-2.5 shadow-lg shadow-medos-navy/10 sm:flex lg:-left-6">
+              <div className="absolute -left-4 top-12 hidden items-center gap-2.5 rounded-xl border border-medos-line bg-medos-panel/90 px-3.5 py-2.5 shadow-lg shadow-black/10 backdrop-blur-xl sm:flex lg:-left-6">
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-medos-frost">
                   <CalendarDays className="h-4 w-4 text-medos-teal" />
                 </span>
@@ -204,7 +209,7 @@ export default function CabinetPage() {
                 </div>
               </div>
 
-              <div className="absolute -right-4 bottom-24 hidden items-center gap-2.5 rounded-xl border border-medos-line bg-white px-3.5 py-2.5 shadow-lg shadow-medos-navy/10 sm:flex lg:-right-6">
+              <div className="absolute -right-4 bottom-24 hidden items-center gap-2.5 rounded-xl border border-medos-line bg-medos-panel/90 px-3.5 py-2.5 shadow-lg shadow-black/10 backdrop-blur-xl sm:flex lg:-right-6">
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-medos-frost">
                   <Activity className="h-4 w-4 text-medos-teal" />
                 </span>
@@ -227,8 +232,15 @@ export default function CabinetPage() {
         </div>
       </section>
 
-      <section id="pilotage" className="scroll-mt-24 bg-white py-20 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section
+        id="pilotage"
+        className="relative scroll-mt-24 overflow-hidden bg-background py-24 sm:py-28"
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute right-0 top-24 h-80 w-80 rounded-full bg-medos-cyan/8 blur-[100px]"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Console de pilotage"
             title="Le tableau de bord de votre cabinet,"
@@ -237,15 +249,15 @@ export default function CabinetPage() {
           />
 
           <Reveal delay={120}>
-            <div className="mt-14 rounded-3xl border border-medos-line bg-white p-5 shadow-[0_24px_60px_-28px_rgba(6,59,92,0.25)] sm:p-8">
+            <div className="mt-14 rounded-3xl border border-medos-line bg-medos-panel p-5 shadow-[0_32px_90px_-42px_var(--medos-glow)] sm:p-8">
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {KPIS.map((kpi) => (
                   <div
                     key={kpi.label}
-                    className="group rounded-2xl border border-medos-line bg-medos-mist p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-medos-teal/40 hover:bg-white hover:shadow-md hover:shadow-medos-navy/5"
+                    className="group rounded-2xl border border-medos-line bg-medos-mist p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-medos-teal/40 hover:bg-medos-panel hover:shadow-md hover:shadow-medos-teal/5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white shadow-sm transition-colors group-hover:bg-medos-teal">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-medos-panel shadow-sm transition-colors group-hover:bg-medos-teal">
                         <kpi.icon className="h-4 w-4 text-medos-teal transition-colors group-hover:text-white" />
                       </span>
                       <span className="flex items-center gap-0.5 text-xs font-semibold text-medos-teal-dark">
@@ -321,8 +333,15 @@ export default function CabinetPage() {
         </div>
       </section>
 
-      <section id="services" className="scroll-mt-24 bg-medos-mist py-20 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section
+        id="services"
+        className="relative scroll-mt-24 overflow-hidden bg-medos-mist py-24 sm:py-28"
+      >
+        <div
+          aria-hidden
+          className="medos-dot-grid pointer-events-none absolute inset-0 opacity-30"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Services"
             title="Les services inclus dans"
@@ -333,7 +352,7 @@ export default function CabinetPage() {
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {SERVICES.map((service, index) => (
               <Reveal key={service.title} delay={(index % 4) * 80}>
-                <article className="group relative h-full overflow-hidden rounded-2xl border border-medos-line bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-medos-teal/40 hover:shadow-lg hover:shadow-medos-navy/10">
+                <article className="group relative h-full overflow-hidden rounded-2xl border border-medos-line bg-medos-panel p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-medos-teal/40 hover:shadow-xl hover:shadow-medos-teal/5">
                   <span
                     aria-hidden
                     className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-medos-teal to-medos-cyan transition-transform duration-300 group-hover:scale-x-100"

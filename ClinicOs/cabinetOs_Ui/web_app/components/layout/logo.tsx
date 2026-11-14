@@ -24,7 +24,7 @@ export function Logo({ dark = false, className }: LogoProps) {
         <span
           className={cn(
             "mt-1 text-[10px] font-medium uppercase tracking-[0.14em]",
-            dark ? "text-cyan-100/70" : "text-medos-slate"
+            dark ? "text-[#C8E8DF]/70" : "text-medos-slate"
           )}
         >
           Medical Operating System

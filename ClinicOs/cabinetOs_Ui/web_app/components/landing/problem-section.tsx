@@ -44,8 +44,15 @@ const PROBLEMS = [
 
 export function ProblemSection() {
   return (
-    <section id="probleme" className="scroll-mt-24 bg-white py-20 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="probleme"
+      className="relative scroll-mt-24 overflow-hidden bg-background py-24 sm:py-28"
+    >
+      <div
+        aria-hidden
+        className="medos-dot-grid pointer-events-none absolute inset-0 opacity-30"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Le constat"
           title="Votre cabinet ne devrait pas fonctionner avec des"
@@ -56,8 +63,8 @@ export function ProblemSection() {
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PROBLEMS.map((problem, index) => (
             <Reveal key={problem.title} delay={index * 80}>
-              <article className="group h-full rounded-2xl border border-medos-line bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-medos-teal/40 hover:shadow-md hover:shadow-medos-navy/5">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-100 bg-red-50 transition-colors group-hover:border-red-100">
+              <article className="group h-full rounded-2xl border border-medos-line bg-medos-panel p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-red-400/30 hover:shadow-lg hover:shadow-red-500/5">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-red-500/15 bg-red-500/10 transition-colors group-hover:border-red-400/30">
                   <problem.icon className="h-5 w-5 text-red-400" />
                 </span>
                 <h3 className="mt-4 text-base font-bold text-medos-navy">

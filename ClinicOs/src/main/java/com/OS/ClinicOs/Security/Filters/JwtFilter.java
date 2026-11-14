@@ -29,6 +29,8 @@ public class JwtFilter extends OncePerRequestFilter {
     /**
      * Filtre JWT pour valider les requêtes envoyées par l'utilisateur.
      */
+
+
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,

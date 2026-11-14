@@ -49,8 +49,8 @@ export function AreaChart({ data, labels, id = "medos-area" }: AreaChartProps) {
     >
       <defs>
         <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#19b8c5" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#19b8c5" stopOpacity="0" />
+          <stop offset="0%" stopColor="#2FAF96" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#2FAF96" stopOpacity="0" />
         </linearGradient>
       </defs>
       {[0.25, 0.5, 0.75, 1].map((t) => (
@@ -60,7 +60,7 @@ export function AreaChart({ data, labels, id = "medos-area" }: AreaChartProps) {
           x2={width - paddingX}
           y1={paddingTop + t * (height - paddingTop - paddingBottom)}
           y2={paddingTop + t * (height - paddingTop - paddingBottom)}
-          stroke="#dcecef"
+          stroke="var(--medos-line)"
           strokeWidth="1"
           strokeDasharray="4 6"
         />
@@ -69,7 +69,7 @@ export function AreaChart({ data, labels, id = "medos-area" }: AreaChartProps) {
       <path
         d={line}
         fill="none"
-        stroke="#08a6b5"
+        stroke="var(--medos-teal)"
         strokeWidth="2.5"
         strokeLinecap="round"
       />
@@ -79,8 +79,8 @@ export function AreaChart({ data, labels, id = "medos-area" }: AreaChartProps) {
           cx={point.x}
           cy={point.y}
           r={i === points.length - 1 ? 5 : 3.5}
-          fill="#ffffff"
-          stroke="#08a6b5"
+          fill="var(--medos-panel)"
+          stroke="var(--medos-teal)"
           strokeWidth="2.5"
         />
       ))}
@@ -91,7 +91,7 @@ export function AreaChart({ data, labels, id = "medos-area" }: AreaChartProps) {
           y={height - 8}
           textAnchor="middle"
           fontSize="11"
-          fill="#667085"
+          fill="var(--medos-slate)"
         >
           {label}
         </text>
@@ -131,7 +131,8 @@ export function BarChart({ data, labels }: BarChartProps) {
             width={barWidth}
             height={h}
             rx={4}
-            fill={i === data.length - 1 ? "#08a6b5" : "#c9ecf0"}
+            fill="var(--medos-teal)"
+            fillOpacity={i === data.length - 1 ? 1 : 0.22}
           />
         );
       })}
@@ -142,7 +143,7 @@ export function BarChart({ data, labels }: BarChartProps) {
           y={height - 8}
           textAnchor="middle"
           fontSize="10"
-          fill="#667085"
+          fill="var(--medos-slate)"
         >
           {label}
         </text>
@@ -169,7 +170,7 @@ export function DonutChart({ value, label }: DonutChartProps) {
           cy="50"
           r={radius}
           fill="none"
-          stroke="#dcecef"
+          stroke="var(--medos-line)"
           strokeWidth="11"
         />
         <circle
@@ -177,7 +178,7 @@ export function DonutChart({ value, label }: DonutChartProps) {
           cy="50"
           r={radius}
           fill="none"
-          stroke="#08a6b5"
+          stroke="var(--medos-teal)"
           strokeWidth="11"
           strokeLinecap="round"
           strokeDasharray={circumference}
@@ -190,7 +191,7 @@ export function DonutChart({ value, label }: DonutChartProps) {
           textAnchor="middle"
           fontSize="17"
           fontWeight="700"
-          fill="#063b5c"
+          fill="var(--medos-navy)"
         >
           {value}%
         </text>

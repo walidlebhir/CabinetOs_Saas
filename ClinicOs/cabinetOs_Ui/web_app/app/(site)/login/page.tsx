@@ -55,10 +55,15 @@ export default function LoginPage() {
   };
 
   return (
-    <section className="flex min-h-screen items-center justify-center bg-medos-mist px-4 py-32">
-      <div className="w-full max-w-xl rounded-2xl border border-medos-line bg-white p-8 shadow-[0_8px_40px_-16px_rgba(6,59,92,0.25)] sm:p-12">
+    <section className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-background px-4 py-32">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="medos-grid absolute inset-0 opacity-60" />
+        <div className="medos-aurora pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-medos-teal/12 blur-[100px]" />
+        <div className="medos-aurora-slow pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-medos-indigo/12 blur-[100px]" />
+      </div>
+      <div className="relative w-full max-w-xl rounded-3xl border border-medos-line bg-medos-panel/80 p-8 shadow-[0_32px_90px_-42px_var(--medos-glow)] backdrop-blur-xl sm:p-12">
         <div className="text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-medos-frost">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-medos-teal/20 bg-medos-teal/10">
             <LogIn className="h-5 w-5 text-medos-teal" />
           </span>
           <h1 className="mt-5 text-2xl font-bold tracking-tight text-medos-navy sm:text-3xl">

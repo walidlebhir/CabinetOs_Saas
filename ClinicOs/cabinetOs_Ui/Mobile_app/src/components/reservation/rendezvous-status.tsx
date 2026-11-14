@@ -12,12 +12,12 @@ const LABELS: Record<RendezvousStatus, string> = {
   ABSENT: 'Absent',
 };
 
-const COLORS: Record<RendezvousStatus, { bg: string; text: string }> = {
-  EN_ATTENTE: { bg: '#fef3c7', text: '#92400e' },
-  CONFIRME: { bg: MedosColors.frost, text: MedosColors.tealDark },
-  TERMINE: { bg: '#dcfce7', text: '#166534' },
-  ANNULE: { bg: '#fee2e2', text: '#991b1b' },
-  ABSENT: { bg: '#e2e8f0', text: '#475569' },
+const COLORS: Record<RendezvousStatus, { bg: string; text: string; dot: string }> = {
+  EN_ATTENTE: { bg: '#FFF6DC', text: '#8A5A00', dot: '#D69E00' },
+  CONFIRME: { bg: MedosColors.mint, text: MedosColors.tealDark, dot: MedosColors.teal },
+  TERMINE: { bg: '#E7F7EC', text: '#176B3A', dot: '#2E9B5B' },
+  ANNULE: { bg: '#FDECEC', text: '#9B2C2C', dot: '#D14343' },
+  ABSENT: { bg: '#EEF2F4', text: '#52616B', dot: '#7F8C8D' },
 };
 
 export function RendezvousStatusBadge({
@@ -28,6 +28,7 @@ export function RendezvousStatusBadge({
   const palette = COLORS[status] ?? COLORS.EN_ATTENTE;
   return (
     <View style={[styles.badge, { backgroundColor: palette.bg }]}>
+      <View style={[styles.dot, { backgroundColor: palette.dot }]} />
       <ThemedText style={[styles.text, { color: palette.text }]}>
         {LABELS[status] ?? status}
       </ThemedText>
@@ -47,12 +48,20 @@ export function formatDate(value: string): string {
 
 const styles = StyleSheet.create({
   badge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
     borderRadius: 999,
-    paddingHorizontal: 10,
+    paddingHorizontal: 9,
     paddingVertical: 4,
   },
+  dot: {
+    width: 5,
+    height: 5,
+    borderRadius: 3,
+  },
   text: {
-    fontSize: 11,
-    fontWeight: '700',
+    fontSize: 9.5,
+    fontWeight: '800',
   },
 });

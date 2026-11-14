@@ -8,13 +8,13 @@ import { MapPin } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import type { CabinetHome } from "@/modules/home/schema/types";
 
-const TEAL = "#08a6b5";
-const NAVY = "#063b5c";
+const TEAL = "#117A65";
+const NAVY = "#1C2833";
 
 function createPinIcon(color: string): L.DivIcon {
   return L.divIcon({
     className: "",
-    html: `<svg width="30" height="42" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 3px rgba(6,59,92,0.35));">
+    html: `<svg width="30" height="42" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 3px rgba(11,31,27,0.35));">
       <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24s12-15 12-24C24 5.4 18.6 0 12 0z" fill="${color}"/>
       <circle cx="12" cy="12" r="4.5" fill="#ffffff"/>
     </svg>`,
@@ -104,10 +104,10 @@ export default function CabinetsMap({
           >
             <Popup>
               <div className="min-w-44 space-y-1">
-                <p className="text-sm font-bold text-[#063b5c]">
+                <p className="text-sm font-bold text-[#1C2833]">
                   {cabinet.nom}
                 </p>
-                <p className="text-xs font-medium text-[#067f8b]">
+                <p className="text-xs font-medium text-[#0E6655]">
                   {cabinet.specialite}
                 </p>
                 {(cabinet.ville || cabinet.localisation) && (
@@ -124,7 +124,7 @@ export default function CabinetsMap({
                 </p>
                 <Link
                   href={`/espace-patient/cabinets/${cabinet.id}`}
-                  className="mt-1 block text-xs font-semibold text-[#08a6b5] hover:text-[#067f8b]"
+                  className="mt-1 block text-xs font-semibold text-[#117A65] hover:text-[#0E6655]"
                 >
                   Voir les médecins →
                 </Link>

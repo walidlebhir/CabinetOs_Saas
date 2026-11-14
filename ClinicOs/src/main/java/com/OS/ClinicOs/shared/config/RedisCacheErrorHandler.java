@@ -5,6 +5,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.cache.Cache;
 import org.springframework.cache.interceptor.CacheErrorHandler;
 
+
+/**
+ * EXception Handler for redic cache
+ *
+ */
+
 public class RedisCacheErrorHandler implements CacheErrorHandler {
 
     private static final Logger log = LoggerFactory.getLogger(RedisCacheErrorHandler.class);

@@ -26,7 +26,8 @@ public class Refresh_Token {
     private User user;
 
     private String token_hash;
-    private LocalDateTime date_expiration;
+    @Column(name = "date_expiration")
+    private LocalDateTime dateExpiration;
     private boolean revoked;
 
     @CreationTimestamp

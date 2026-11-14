@@ -20,7 +20,7 @@ export function ThemeToggle() {
       type="button"
       aria-label={isDark ? "Activer le thème clair" : "Activer le thème sombre"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="flex h-10 w-10 items-center justify-center rounded-lg border border-medos-line bg-white text-medos-navy transition-colors hover:border-medos-teal/40 hover:bg-medos-frost"
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-medos-line bg-medos-panel/70 text-medos-navy backdrop-blur transition-colors hover:border-medos-teal/40 hover:bg-medos-frost hover:text-medos-teal"
     >
       {!mounted ? (
         <span className="h-4 w-4 rounded-full bg-medos-line" />

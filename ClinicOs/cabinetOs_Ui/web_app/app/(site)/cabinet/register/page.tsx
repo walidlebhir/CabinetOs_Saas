@@ -176,15 +176,12 @@ export default function CabinetAdminRegisterPage() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-medos-frost via-white to-medos-mist px-4 pb-16 pt-32 sm:pt-36">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-32 top-24 h-80 w-80 rounded-full bg-medos-cyan/10 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-medos-teal/8 blur-3xl"
-      />
+    <section className="relative isolate overflow-hidden bg-background px-4 pb-16 pt-32 sm:pt-36">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="medos-grid absolute inset-0 opacity-60" />
+        <div className="medos-aurora pointer-events-none absolute -left-32 top-24 h-80 w-80 rounded-full bg-medos-cyan/12 blur-[100px]" />
+        <div className="medos-aurora-slow pointer-events-none absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-medos-indigo/12 blur-[100px]" />
+      </div>
 
       <div className="relative mx-auto w-full max-w-4xl">
         <div className="flex flex-col items-center text-center">

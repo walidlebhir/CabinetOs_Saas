@@ -7,6 +7,7 @@ type SectionHeadingProps = {
   highlight?: string;
   description?: string;
   align?: "center" | "left";
+  reveal?: boolean;
 };
 
 export function SectionHeading({
@@ -15,22 +16,23 @@ export function SectionHeading({
   highlight,
   description,
   align = "center",
+  reveal = true,
 }: SectionHeadingProps) {
-  return (
-    <Reveal
-      className={cn(
-        "max-w-3xl",
-        align === "center" ? "mx-auto text-center" : "text-left"
-      )}
-    >
+  const content = (
+    <>
       {eyebrow && (
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-medos-teal">
+        <span className="inline-flex items-center gap-2 rounded-full border border-medos-line bg-medos-panel/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-medos-teal-dark shadow-sm backdrop-blur dark:text-medos-teal">
+          <span className="medos-live-dot h-1.5 w-1.5 rounded-full bg-medos-teal" />
           {eyebrow}
-        </p>
+        </span>
       )}
-      <h2 className="mt-3 text-3xl font-bold tracking-tight text-medos-navy sm:text-4xl">
+      <h2 className="mt-4 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-medos-navy sm:text-4xl lg:text-[2.65rem]">
         {title}{" "}
-        {highlight && <span className="text-medos-teal">{highlight}</span>}
+        {highlight && (
+          <span className="bg-gradient-to-r from-medos-teal via-medos-cyan to-medos-indigo bg-clip-text text-transparent">
+            {highlight}
+          </span>
+        )}
       </h2>
       {description && (
         <p
@@ -42,6 +44,17 @@ export function SectionHeading({
           {description}
         </p>
       )}
-    </Reveal>
+    </>
   );
+
+  const className = cn(
+    "max-w-3xl",
+    align === "center" ? "mx-auto text-center" : "text-left"
+  );
+
+  if (!reveal) {
+    return <div className={className}>{content}</div>;
+  }
+
+  return <Reveal className={className}>{content}</Reveal>;
 }

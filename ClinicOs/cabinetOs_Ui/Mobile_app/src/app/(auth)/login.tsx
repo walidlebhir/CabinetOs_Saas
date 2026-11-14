@@ -1,13 +1,21 @@
 import { useRouter } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { Eye, EyeOff, Lock, Mail } from 'lucide-react-native';
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import {
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AuthTopPanel } from '@/components/auth/auth-top-panel';
 import { MedosButton } from '@/components/medos-button';
-import { MedosLogo } from '@/components/medos-logo';
 import { MedosTextInput } from '@/components/medos-text-input';
-import { ThemedText } from '@/components/themed-text';
-import { MedosColors } from '@/constants/theme';
+import { MedosColors, Radius } from '@/constants/theme';
 import { getApiErrorMessage } from '@/lib/api';
 import { useAuthStore } from '@/store/auth-store';
 
@@ -16,6 +24,7 @@ export default function LoginScreen() {
   const login = useAuthStore((state) => state.login);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleLogin = async () => {
@@ -34,58 +43,90 @@ export default function LoginScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
+      <StatusBar style="dark" />
       <ScrollView
+        style={styles.flex}
         contentContainerStyle={styles.content}
-        keyboardShouldPersistTaps="handled"
+        keyboardShouldPersistTaps="always"
+        keyboardDismissMode="on-drag"
+        automaticallyAdjustKeyboardInsets
         showsVerticalScrollIndicator={false}>
-        <Pressable onPress={() => router.back()} style={styles.back}>
-          <ThemedText style={styles.backText}>← Retour</ThemedText>
-        </Pressable>
-
-        <View style={styles.header}>
-          <MedosLogo />
-          <ThemedText style={styles.title}>Bon retour parmi nous</ThemedText>
-          <ThemedText style={styles.subtitle}>
-            Connectez-vous pour accéder à votre espace patient
-          </ThemedText>
-        </View>
-
-        <View style={styles.form}>
-          <MedosTextInput
-            label="Adresse e-mail"
-            placeholder="vous@exemple.com"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoComplete="email"
-            value={email}
-            onChangeText={setEmail}
-          />
-          <MedosTextInput
-            label="Mot de passe"
-            placeholder="••••••••"
-            secureTextEntry
-            value={password}
-            onChangeText={setPassword}
+          <AuthTopPanel
+            title="Heureux de vous revoir."
+            subtitle="Retrouvez vos rendez-vous, votre dossier et vos échanges avec votre cabinet."
+            onBack={() => router.back()}
           />
 
-          <Pressable style={styles.forgot}>
-            <ThemedText style={styles.forgotText}>Mot de passe oublié ?</ThemedText>
-          </Pressable>
+          <View style={styles.sheet}>
+            <View style={styles.sheetHeader}>
+              <Text style={styles.sheetTitle}>Se connecter</Text>
+              <Text style={styles.sheetSubtitle}>Accédez à votre espace patient MedOS.</Text>
+            </View>
 
-          <MedosButton
-            title="Se connecter"
-            onPress={handleLogin}
-            loading={loading}
-          />
-        </View>
+            <View style={styles.form}>
+              <MedosTextInput
+                label="Adresse e-mail"
+                placeholder="vous@exemple.com"
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoComplete="email"
+                value={email}
+                onChangeText={setEmail}
+                rightAccessory={<Mail size={17} color={MedosColors.slate} strokeWidth={1.9} />}
+              />
 
-        <View style={styles.footer}>
-          <ThemedText style={styles.footerText}>Pas encore de compte ?</ThemedText>
-          <Pressable onPress={() => router.push('/register')}>
-            <ThemedText style={styles.footerLink}>Créer un compte</ThemedText>
-          </Pressable>
-        </View>
+              <MedosTextInput
+                label="Mot de passe"
+                placeholder="Votre mot de passe"
+                secureTextEntry={!showPassword}
+                autoComplete="password"
+                value={password}
+                onChangeText={setPassword}
+                rightAccessory={
+                  <Pressable
+                    onPress={() => setShowPassword((value) => !value)}
+                    hitSlop={10}
+                    style={styles.eyeButton}>
+                    {showPassword ? (
+                      <EyeOff size={18} color={MedosColors.slate} strokeWidth={1.9} />
+                    ) : (
+                      <Eye size={18} color={MedosColors.slate} strokeWidth={1.9} />
+                    )}
+                  </Pressable>
+                }
+              />
+
+              <Pressable
+                onPress={() =>
+                  Alert.alert(
+                    'Mot de passe oublié',
+                    'Contactez votre cabinet médical pour réinitialiser votre accès en toute sécurité.'
+                  )
+                }
+                style={styles.forgot}>
+                <Text style={styles.forgotText}>Mot de passe oublié ?</Text>
+              </Pressable>
+
+              <MedosButton title="Accéder à mon espace" onPress={handleLogin} loading={loading} />
+            </View>
+
+            <View style={styles.securityNote}>
+              <View style={styles.securityIcon}>
+                <Lock size={13} color={MedosColors.tealDark} strokeWidth={2} />
+              </View>
+              <Text style={styles.securityText}>
+                Connexion protégée. Vos données de santé restent confidentielles.
+              </Text>
+            </View>
+
+            <View style={styles.footer}>
+              <Text style={styles.footerText}>Pas encore de compte ?</Text>
+              <Pressable onPress={() => router.replace('/register')} hitSlop={8}>
+                <Text style={styles.footerLink}>Créer mon compte</Text>
+              </Pressable>
+            </View>
+          </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -94,66 +135,101 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#FFFFFF',
+  },
+  flex: {
+    flex: 1,
   },
   content: {
     flexGrow: 1,
-    paddingHorizontal: 24,
-    paddingTop: 16,
-    paddingBottom: 32,
+    backgroundColor: '#FFFFFF',
+    paddingBottom: 30,
   },
-  back: {
-    alignSelf: 'flex-start',
-    marginBottom: 24,
+  sheet: {
+    marginTop: -38,
+    marginHorizontal: 14,
+    borderRadius: Radius.xxl,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 20,
+    paddingTop: 24,
+    paddingBottom: 24,
+    gap: 20,
+    shadowColor: MedosColors.tealDark,
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 12 },
+    shadowRadius: 28,
+    elevation: 6,
   },
-  backText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: MedosColors.tealDark,
+  sheetHeader: {
+    gap: 4,
   },
-  header: {
-    alignItems: 'center',
-    gap: 12,
-    marginBottom: 40,
-  },
-  title: {
-    fontSize: 28,
+  sheetTitle: {
+    color: MedosColors.ink,
+    fontSize: 23,
     fontWeight: '800',
-    color: MedosColors.navy,
+    letterSpacing: -0.5,
   },
-  subtitle: {
-    fontSize: 15,
-    lineHeight: 22,
+  sheetSubtitle: {
     color: MedosColors.slate,
-    textAlign: 'center',
+    fontSize: 13,
+    lineHeight: 19,
+    fontWeight: '500',
   },
   form: {
-    gap: 16,
+    gap: 14,
+  },
+  eyeButton: {
+    padding: 2,
   },
   forgot: {
     alignSelf: 'flex-end',
-    marginBottom: 8,
+    marginTop: -2,
   },
   forgotText: {
-    fontSize: 14,
-    fontWeight: '600',
     color: MedosColors.tealDark,
+    fontSize: 12.5,
+    fontWeight: '700',
+  },
+  securityNote: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: MedosColors.mist,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: MedosColors.line,
+    padding: 12,
+  },
+  securityIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 10,
+    backgroundColor: MedosColors.mint,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  securityText: {
+    flex: 1,
+    color: MedosColors.slate,
+    fontSize: 11,
+    lineHeight: 16,
+    fontWeight: '500',
   },
   footer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 6,
-    marginTop: 'auto',
-    paddingTop: 40,
+    gap: 5,
+    paddingTop: 2,
   },
   footerText: {
-    fontSize: 14,
     color: MedosColors.slate,
+    fontSize: 13,
+    fontWeight: '500',
   },
   footerLink: {
-    fontSize: 14,
-    fontWeight: '700',
     color: MedosColors.tealDark,
+    fontSize: 13,
+    fontWeight: '800',
   },
 });

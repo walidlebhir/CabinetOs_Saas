@@ -8,32 +8,85 @@ import '@/global.css';
 import { Platform } from 'react-native';
 
 export const MedosColors = {
-  navy: '#063b5c',
-  navyDeep: '#04293f',
-  teal: '#08a6b5',
-  tealDark: '#067f8b',
-  cyan: '#19b8c5',
-  mist: '#f5fafc',
-  frost: '#eef8fa',
-  ink: '#123047',
-  slate: '#667085',
-  line: '#dcecef',
+  navy: '#1C2833',
+  navyDeep: '#0B1F1B',
+  teal: '#117A65',
+  tealDark: '#0E6655',
+  cyan: '#2FAF96',
+  mint: '#E8F8F5',
+  cloud: '#F2F4F4',
+  mist: '#F7FAF9',
+  frost: '#E8F8F5',
+  ink: '#1C2833',
+  slate: '#7F8C8D',
+  line: '#E3ECEA',
+  star: '#F1C40F',
+  danger: '#D64545',
+  success: '#1E9E6A',
+  white: '#FFFFFF',
 } as const;
 
-export const Colors = {
+export type ThemePalette = {
+  text: string;
+  background: string;
+  backgroundElement: string;
+  backgroundSelected: string;
+  textSecondary: string;
+  border: string;
+  card: string;
+};
+
+export const Colors: { light: ThemePalette; dark: ThemePalette } = {
   light: {
     text: MedosColors.ink,
-    background: '#ffffff',
-    backgroundElement: MedosColors.mist,
-    backgroundSelected: MedosColors.frost,
+    background: '#FFFFFF',
+    backgroundElement: MedosColors.cloud,
+    backgroundSelected: MedosColors.mint,
     textSecondary: MedosColors.slate,
+    border: MedosColors.line,
+    card: '#FFFFFF',
   },
   dark: {
-    text: '#ffffff',
-    background: MedosColors.navyDeep,
-    backgroundElement: MedosColors.navy,
-    backgroundSelected: '#0a4a6b',
-    textSecondary: '#B0C4CE',
+    text: '#F4FAF8',
+    background: '#081714',
+    backgroundElement: '#0F2420',
+    backgroundSelected: '#15342D',
+    textSecondary: '#9BB3AC',
+    border: '#1D3A33',
+    card: '#0F2420',
+  },
+};
+
+export const Radius = {
+  sm: 12,
+  md: 16,
+  lg: 20,
+  xl: 24,
+  xxl: 32,
+  pill: 999,
+} as const;
+
+export const Shadows = {
+  card: {
+    shadowColor: '#0E6655',
+    shadowOpacity: 0.07,
+    shadowOffset: { width: 0, height: 8 },
+    shadowRadius: 20,
+    elevation: 3,
+  },
+  floating: {
+    shadowColor: '#0E6655',
+    shadowOpacity: 0.22,
+    shadowOffset: { width: 0, height: 12 },
+    shadowRadius: 24,
+    elevation: 8,
+  },
+  button: {
+    shadowColor: '#117A65',
+    shadowOpacity: 0.28,
+    shadowOffset: { width: 0, height: 8 },
+    shadowRadius: 16,
+    elevation: 6,
   },
 } as const;
 

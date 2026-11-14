@@ -1,185 +1,214 @@
 import { useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { ArrowRight, CalendarCheck2, FileHeart, Lock, Sparkles, Stethoscope } from 'lucide-react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AuthHeroScene } from '@/components/auth/auth-hero-scene';
 import { MedosButton } from '@/components/medos-button';
-import { MedosHealthHero } from '@/components/medos-health-hero';
 import { MedosLogo } from '@/components/medos-logo';
-import { ThemedText } from '@/components/themed-text';
-import { MedosColors } from '@/constants/theme';
+import { MedosColors, Radius } from '@/constants/theme';
+
+const FEATURES = [
+  {
+    icon: CalendarCheck2,
+    label: 'RDV en 2 min',
+  },
+  {
+    icon: FileHeart,
+    label: 'Dossier sécurisé',
+  },
+  {
+    icon: Stethoscope,
+    label: 'Suivi médecin',
+  },
+];
 
 export default function WelcomeScreen() {
   const router = useRouter();
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}>
+    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom']}>
+      <StatusBar style="dark" />
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <MedosLogo />
+          <View style={styles.patientPill}>
+            <View style={styles.patientDot} />
+            <Text style={styles.patientPillText}>Espace patient</Text>
+          </View>
         </View>
 
-        <View style={styles.heroVisual}>
-          <MedosHealthHero />
+        <View style={styles.sceneWrap}>
+          <AuthHeroScene />
         </View>
 
-        <View style={styles.hero}>
-          <ThemedText style={styles.title}>Votre santé,{'\n'}simplifiée</ThemedText>
-          <ThemedText style={styles.subtitle}>
-            MedOS Patient, la plateforme sanitaire qui connecte votre dossier
-            médical à votre cabinet.
-          </ThemedText>
+        <View style={styles.copy}>
+          <View style={styles.eyebrowRow}>
+            <Sparkles size={13} color={MedosColors.tealDark} strokeWidth={2.2} />
+            <Text style={styles.eyebrow}>LA SANTÉ, PLUS PROCHE DE VOUS</Text>
+          </View>
+
+          <Text style={styles.title}>
+            Votre santé,{'\n'}
+            <Text style={styles.titleAccent}>simplement connectée.</Text>
+          </Text>
+
+          <Text style={styles.description}>
+            MedOS est la plateforme qui relie patients, médecins et cabinets médicaux.
+            Prenez rendez-vous, échangez avec votre praticien et gardez votre parcours de
+            soin réuni au même endroit.
+          </Text>
         </View>
 
         <View style={styles.features}>
-          <View style={styles.featureRow}>
-            <View style={styles.featureIcon}>
-              <TextSymbol>RDV</TextSymbol>
+          {FEATURES.map(({ icon: Icon, label }) => (
+            <View key={label} style={styles.feature}>
+              <View style={styles.featureIcon}>
+                <Icon size={17} color={MedosColors.tealDark} strokeWidth={2} />
+              </View>
+              <Text style={styles.featureLabel}>{label}</Text>
             </View>
-            <View style={styles.featureText}>
-              <ThemedText style={styles.featureTitle}>Prise de rendez-vous</ThemedText>
-              <ThemedText style={styles.featureDesc}>
-                Réservez ou annulez vos consultations en quelques secondes.
-              </ThemedText>
-            </View>
-          </View>
-
-          <View style={styles.featureRow}>
-            <View style={styles.featureIcon}>
-              <TextSymbol>DOS</TextSymbol>
-            </View>
-            <View style={styles.featureText}>
-              <ThemedText style={styles.featureTitle}>Dossier médical</ThemedText>
-              <ThemedText style={styles.featureDesc}>
-                Accédez à vos documents, ordonnances et résultats en toute confidentialité.
-              </ThemedText>
-            </View>
-          </View>
-
-          <View style={styles.featureRow}>
-            <View style={styles.featureIcon}>
-              <TextSymbol>MSG</TextSymbol>
-            </View>
-            <View style={styles.featureText}>
-              <ThemedText style={styles.featureTitle}>Notifications & rappels</ThemedText>
-              <ThemedText style={styles.featureDesc}>
-                Recevez des rappels de rendez-vous et les messages de votre médecin.
-              </ThemedText>
-            </View>
-          </View>
+          ))}
         </View>
 
         <View style={styles.actions}>
           <MedosButton
             title="Se connecter"
-            variant="primary"
             onPress={() => router.push('/login')}
+            icon={<ArrowRight size={18} color="#FFFFFF" strokeWidth={2.4} />}
           />
           <MedosButton
-            title="Créer un compte"
+            title="Créer mon compte patient"
             variant="outline"
             onPress={() => router.push('/register')}
           />
         </View>
 
-        <ThemedText style={styles.footer}>
-          Application dédiée aux patients de votre cabinet médical
-        </ThemedText>
+        <Pressable style={styles.trust} onPress={() => router.push('/login')}>
+          <Lock size={13} color={MedosColors.slate} strokeWidth={2.1} />
+          <Text style={styles.trustText}>
+            Données de santé chiffrées · Accès sécurisé
+          </Text>
+        </Pressable>
       </ScrollView>
     </SafeAreaView>
   );
 }
 
-function TextSymbol({ children }: { children: string }) {
-  return <ThemedText style={styles.featureSymbol}>{children}</ThemedText>;
-}
-
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#FFFFFF',
   },
   content: {
-    flexGrow: 1,
-    paddingHorizontal: 24,
-    paddingTop: 16,
-    paddingBottom: 32,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 28,
   },
   header: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
+    justifyContent: 'space-between',
+    marginBottom: 22,
   },
-  heroVisual: {
+  patientPill: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    marginVertical: 8,
+    gap: 6,
+    backgroundColor: MedosColors.mint,
+    borderRadius: Radius.pill,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
   },
-  hero: {
+  patientDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: MedosColors.teal,
+  },
+  patientPillText: {
+    color: MedosColors.tealDark,
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  sceneWrap: {
+    marginBottom: 28,
+  },
+  copy: {
+    gap: 12,
+    marginBottom: 22,
+  },
+  eyebrowRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    gap: 16,
-    marginBottom: 32,
+    gap: 7,
+  },
+  eyebrow: {
+    color: MedosColors.tealDark,
+    fontSize: 10.5,
+    fontWeight: '800',
+    letterSpacing: 1.1,
   },
   title: {
+    color: MedosColors.ink,
     fontSize: 34,
-    lineHeight: 42,
+    lineHeight: 40,
     fontWeight: '800',
-    color: MedosColors.navy,
-    textAlign: 'center',
+    letterSpacing: -1.1,
   },
-  subtitle: {
-    fontSize: 16,
-    lineHeight: 24,
+  titleAccent: {
+    color: MedosColors.teal,
+  },
+  description: {
     color: MedosColors.slate,
-    textAlign: 'center',
+    fontSize: 14,
+    lineHeight: 22,
+    fontWeight: '500',
   },
   features: {
-    gap: 20,
-    marginBottom: 40,
-  },
-  featureRow: {
     flexDirection: 'row',
-    gap: 16,
-    backgroundColor: MedosColors.mist,
-    borderRadius: 16,
+    gap: 8,
+    marginBottom: 24,
+  },
+  feature: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 8,
     borderWidth: 1,
     borderColor: MedosColors.line,
-    padding: 16,
+    backgroundColor: MedosColors.mist,
+    borderRadius: Radius.md,
+    paddingHorizontal: 6,
+    paddingVertical: 12,
   },
   featureIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 12,
-    backgroundColor: MedosColors.frost,
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    backgroundColor: MedosColors.mint,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  featureSymbol: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: MedosColors.tealDark,
-  },
-  featureText: {
-    flex: 1,
-    gap: 4,
-  },
-  featureTitle: {
-    fontSize: 16,
-    fontWeight: '700',
+  featureLabel: {
     color: MedosColors.ink,
-  },
-  featureDesc: {
-    fontSize: 13,
-    lineHeight: 19,
-    color: MedosColors.slate,
+    fontSize: 10.5,
+    fontWeight: '700',
+    textAlign: 'center',
   },
   actions: {
-    gap: 12,
+    gap: 10,
   },
-  footer: {
-    marginTop: 40,
-    textAlign: 'center',
-    fontSize: 12,
+  trust: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingTop: 20,
+  },
+  trustText: {
     color: MedosColors.slate,
+    fontSize: 11,
+    fontWeight: '600',
   },
 });

@@ -27,8 +27,15 @@ const DOCTORS = [
 
 export function AnalyticsSection() {
   return (
-    <section id="pilotage" className="scroll-mt-24 bg-white py-20 md:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="pilotage"
+      className="relative scroll-mt-24 overflow-hidden bg-background py-24 sm:py-28"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-0 top-24 h-80 w-80 rounded-full bg-medos-cyan/8 blur-[100px]"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Pilotage"
           title="Pilotez votre cabinet avec des données,"
@@ -37,7 +44,7 @@ export function AnalyticsSection() {
         />
 
         <Reveal delay={120}>
-          <div className="mt-14 rounded-3xl border border-medos-line bg-white p-5 shadow-[0_24px_60px_-28px_rgba(6,59,92,0.25)] sm:p-8">
+          <div className="mt-14 rounded-3xl border border-medos-line bg-medos-panel p-5 shadow-[0_32px_90px_-42px_var(--medos-glow)] sm:p-8">
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {KPIS.map((kpi) => (
                 <div
@@ -45,7 +52,7 @@ export function AnalyticsSection() {
                   className="rounded-2xl border border-medos-line bg-medos-mist p-4"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white shadow-sm">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-medos-panel shadow-sm">
                       <kpi.icon className="h-4 w-4 text-medos-teal" />
                     </span>
                     <span
