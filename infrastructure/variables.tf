@@ -159,3 +159,16 @@ variable "s3_bucket_name" {
   type        = string
   default     = ""
 }
+
+# Immutable IDs observed in the GitHub OIDC subject (CloudTrail).
+variable "github_repository_owner_id" {
+  description = "Immutable GitHub repository owner ID used in the OIDC subject"
+  type        = string
+  default     = "177080456"
+}
+
+variable "github_repository_id" {
+  description = "Immutable GitHub repository ID used in the OIDC subject"
+  type        = string
+  default     = "1333645033"
+}

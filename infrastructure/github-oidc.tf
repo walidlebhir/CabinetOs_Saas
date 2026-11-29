@@ -17,6 +17,12 @@ resource "aws_iam_openid_connect_provider" "github" {
   })
 }
 
+# GitHub's OIDC subject includes immutable owner/repository IDs for this repo.
+# Match the subject actually issued, without widening access to other repos.
+locals {
+  github_oidc_repository_subject = "repo:${split("/", var.github_repository)[0]}@${var.github_repository_owner_id}/${split("/", var.github_repository)[1]}@${var.github_repository_id}"
+}
+
 resource "aws_iam_role" "github_deploy" {
   name        = "${var.project_name}-${var.environment}-github-deploy"
   description = "Role assumed by GitHub Actions to deploy ${var.project_name}"
@@ -36,8 +42,8 @@ resource "aws_iam_role" "github_deploy" {
           }
           StringLike = {
             "token.actions.githubusercontent.com:sub" = [
-              "repo:${var.github_repository}:ref:refs/heads/${var.github_branch}",
-              "repo:${var.github_repository}:environment:*",
+              "${local.github_oidc_repository_subject}:ref:refs/heads/${var.github_branch}",
+              "${local.github_oidc_repository_subject}:environment:*",
             ]
           }
         }
