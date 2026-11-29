@@ -4,7 +4,7 @@ import com.OS.ClinicOs.admin.dto.AdminUserResponse;
 import com.OS.ClinicOs.admin.dto.AdminUsersStatsResponse;
 import com.OS.ClinicOs.admin.services.AdminUserService;
 import com.OS.ClinicOs.shared.dto.PageResponse;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
+import com.OS.ClinicOs.user.entity.Enum.Role;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;

@@ -55,8 +55,12 @@ public class CachingConfig implements CachingConfigurer {
     }
 
     @Bean
-    public CacheManager cacheManager(RedisConnectionFactory connectionFactory,
-                                     RedisCacheConfiguration redisCacheConfiguration) {
+    public CacheManager cacheManager(
+
+            // objet qui permet a springboot de communiquer avec redis
+            RedisConnectionFactory connectionFactory,
+            RedisCacheConfiguration redisCacheConfiguration
+    ) {
         return RedisCacheManager.builder(connectionFactory)
                 .cacheDefaults(redisCacheConfiguration)
                 .build();

@@ -1,6 +1,6 @@
 package com.OS.ClinicOs.renezvous.dto;
 
-import com.OS.ClinicOs.renezvous.Entity.Enum.Status_RendezVous;
+import com.OS.ClinicOs.renezvous.entity.Enum.Status_RendezVous;
 
 import java.time.LocalDate;
 import java.time.LocalTime;

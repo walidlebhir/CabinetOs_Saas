@@ -1,6 +1,6 @@
 package com.OS.ClinicOs.admin;
 
-import com.OS.ClinicOs.abonnement.Entity.Enum.StatusAbonnement;
+import com.OS.ClinicOs.abonnement.entity.Enum.StatusAbonnement;
 import com.OS.ClinicOs.admin.api.AdminAbonnementApi;
 import com.OS.ClinicOs.admin.api.AdminCabinetApi;
 import com.OS.ClinicOs.admin.api.AdminUserApi;
@@ -15,9 +15,9 @@ import com.OS.ClinicOs.admin.services.AdminAbonnementService;
 import com.OS.ClinicOs.admin.services.AdminCabinetService;
 import com.OS.ClinicOs.admin.services.AdminDashboardService;
 import com.OS.ClinicOs.admin.services.AdminUserService;
-import com.OS.ClinicOs.cabinet.Entity.Enum.Status;
+import com.OS.ClinicOs.cabinet.entity.Enum.Status;
 import com.OS.ClinicOs.shared.dto.PageResponse;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
+import com.OS.ClinicOs.user.entity.Enum.Role;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

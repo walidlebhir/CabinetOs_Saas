@@ -1,10 +1,10 @@
 package com.OS.ClinicOs.admin.services;
 
-import com.OS.ClinicOs.abonnement.Entity.Abonnement;
-import com.OS.ClinicOs.abonnement.Entity.Enum.StatusAbonnement;
-import com.OS.ClinicOs.abonnement.Repository.AbonnementRepository;
-import com.OS.ClinicOs.abonnement.Repository.PaiementRepository;
-import com.OS.ClinicOs.abonnement.Repository.PlanAbonnementRepository;
+import com.OS.ClinicOs.abonnement.entity.Abonnement;
+import com.OS.ClinicOs.abonnement.entity.Enum.StatusAbonnement;
+import com.OS.ClinicOs.abonnement.repository.AbonnementRepository;
+import com.OS.ClinicOs.abonnement.repository.PaiementRepository;
+import com.OS.ClinicOs.abonnement.repository.PlanAbonnementRepository;
 import com.OS.ClinicOs.admin.dto.AdminAbonnementResponse;
 import com.OS.ClinicOs.admin.dto.AdminPlanResponse;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;

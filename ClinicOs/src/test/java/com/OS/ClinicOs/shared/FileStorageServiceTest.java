@@ -12,6 +12,8 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -72,6 +74,42 @@ class FileStorageServiceTest {
     void storeProfilePhoto_fichierNull_lanceException() {
         assertThrows(IllegalArgumentException.class,
                 () -> fileStorageService.storeProfilePhoto(null));
+    }
+
+    @Test
+    void storeDossierFolder_stockeTousLesFichiers() throws IOException {
+        UUID dossierId = UUID.randomUUID();
+        List<MultipartFile> files = List.of(
+                new MockMultipartFile("files", "analyse.pdf", "application/pdf", "pdf".getBytes()),
+                new MockMultipartFile("files", "ordonnnance.docx",
+                        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        "docx".getBytes()));
+
+        List<String> chemins = fileStorageService.storeDossierFolder(dossierId, files);
+
+        assertEquals(2, chemins.size());
+        assertTrue(chemins.get(0).startsWith("dossiers/" + dossierId + "/"));
+        assertTrue(chemins.get(0).endsWith(".pdf"));
+        assertTrue(chemins.get(1).endsWith(".docx"));
+        for (String chemin : chemins) {
+            assertTrue(Files.exists(tempDir.resolve(chemin)));
+            assertEquals("/uploads/" + chemin, fileStorageService.getUrlFor(chemin));
+        }
+    }
+
+    @Test
+    void storeDossierFolder_listeVide_lanceException() {
+        assertThrows(IllegalArgumentException.class,
+                () -> fileStorageService.storeDossierFolder(UUID.randomUUID(), List.of()));
+    }
+
+    @Test
+    void storeDossierFolder_nomDeFichierInvalide_lanceException() {
+        MultipartFile file = new MockMultipartFile(
+                "files", "sous-dossier/fichier.pdf", "application/pdf", "contenu".getBytes());
+
+        assertThrows(IllegalArgumentException.class,
+                () -> fileStorageService.storeDossierFolder(UUID.randomUUID(), List.of(file)));
     }
 
     @Test

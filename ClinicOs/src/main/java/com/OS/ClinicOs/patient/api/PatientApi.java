@@ -1,7 +1,8 @@
 package com.OS.ClinicOs.patient.Api;
 
-import com.OS.ClinicOs.patient.Dto.PatientInfoRequest;
-import com.OS.ClinicOs.patient.Dto.PatientResponse;
+import org.springframework.security.access.prepost.PreAuthorize;
+import com.OS.ClinicOs.patient.dto.PatientInfoRequest;
+import com.OS.ClinicOs.patient.dto.PatientResponse;
 import com.OS.ClinicOs.patient.Services.PatientService;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
@@ -13,6 +14,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping({"/api/patient", "/patient"})
+@PreAuthorize("hasRole('PATIENT')")
 public class PatientApi {
 
     private final PatientService patientservice ;

@@ -1,11 +1,11 @@
 package com.OS.ClinicOs.patient;
 
 import com.OS.ClinicOs.patient.Api.PatientApi;
-import com.OS.ClinicOs.patient.Dto.PatientAccountRequest;
-import com.OS.ClinicOs.patient.Dto.PatientAccountResponse;
-import com.OS.ClinicOs.patient.Dto.PatientInfoRequest;
-import com.OS.ClinicOs.patient.Dto.PatientResponse;
-import com.OS.ClinicOs.patient.Entity.Enum.SEX;
+import com.OS.ClinicOs.patient.dto.PatientAccountRequest;
+import com.OS.ClinicOs.patient.dto.PatientAccountResponse;
+import com.OS.ClinicOs.patient.dto.PatientInfoRequest;
+import com.OS.ClinicOs.patient.dto.PatientResponse;
+import com.OS.ClinicOs.patient.entity.Enum.SEX;
 import com.OS.ClinicOs.patient.Services.PatientService;
 import com.OS.ClinicOs.patient.Api.Patient_AdminController;
 import org.junit.jupiter.api.BeforeEach;

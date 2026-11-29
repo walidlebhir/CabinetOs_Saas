@@ -1,9 +1,9 @@
 package com.OS.ClinicOs.admin.dto;
 
-import com.OS.ClinicOs.abonnement.Dto.PaiementResponse;
-import com.OS.ClinicOs.abonnement.Dto.PlanAbonnementResponse;
-import com.OS.ClinicOs.abonnement.Dto.QuotaUsageResponse;
-import com.OS.ClinicOs.cabinet.Entity.Enum.Status;
+import com.OS.ClinicOs.abonnement.dto.PaiementResponse;
+import com.OS.ClinicOs.abonnement.dto.PlanAbonnementResponse;
+import com.OS.ClinicOs.abonnement.dto.QuotaUsageResponse;
+import com.OS.ClinicOs.cabinet.entity.Enum.Status;
 
 import java.util.List;
 import java.util.UUID;

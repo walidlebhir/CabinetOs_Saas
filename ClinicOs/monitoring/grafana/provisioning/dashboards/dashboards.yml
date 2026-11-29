@@ -1,0 +1,23 @@
+# Provisioning des dashboards Grafana :
+# tous les fichiers .json de ce dossier sont charges automatiquement.
+
+apiVersion: 1
+
+providers:
+
+  - name: ClinicOs
+
+    orgId: 1
+
+    folder: ClinicOs
+
+    type: file
+
+    disableDeletion: false
+
+    updateIntervalSeconds: 30
+
+    allowUiUpdates: true
+
+    options:
+      path: /etc/grafana/provisioning/dashboards

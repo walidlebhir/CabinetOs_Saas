@@ -1,0 +1,7 @@
+# État et secrets Terraform — ne jamais committer
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.auto.tfvars
+crash.log

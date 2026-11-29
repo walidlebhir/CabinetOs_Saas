@@ -1,9 +1,11 @@
 package com.OS.ClinicOs.shared.config;
 
-import com.OS.ClinicOs.Security.Filters.JwtFilter;
-import com.OS.ClinicOs.user.Services.CustomUserDetailsService;
+import com.OS.ClinicOs.Security.filters.JwtFilter;
+import com.OS.ClinicOs.user.services.CustomUserDetailsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -31,12 +33,34 @@ public class SecurityConfiguration {
         this.jwtFilter = jwtFilter;
     }
 
+    /**
+     * filter authentification de spring security
+     *
+      */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.POST,
+                                "/authentification/register",
+                                "/authentification/register/admin",
+                                "/authentification/login",
+                                "/authentification/refresh"
+                        ).permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/home/**",
+                                "/api/home/**",
+                                "/abonnements/plans",
+                                "/api/abonnements/plans",
+                                "/api/rendezvous/medecin/*/creneaux",
+                                "/rendezvous/medecin/*/creneaux",
+                                "/api/rendezvous/available",
+                                "/rendezvous/available",
+                                "/uploads/**"
+                        ).permitAll()
                         .requestMatchers(
                                 "/api/auth/**",
                                 "/h2-console/**",
@@ -47,7 +71,14 @@ public class SecurityConfiguration {
                                 "/v3/api-docs.yaml",
                                 "/api-docs/**"
                         )                        .permitAll()
-                        .anyRequest().permitAll())
+                        // endpoints de supervision : accessibles sans JWT
+                        .requestMatchers(
+                                "/actuator/health",
+                                "/actuator/health/**",
+                                "/actuator/prometheus"
+                        ).permitAll()
+
+                        .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(new HttpStatusEntryPoint(org.springframework.http.HttpStatus.UNAUTHORIZED)))
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
@@ -70,5 +101,7 @@ public class SecurityConfiguration {
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
     }
+
+
 
 }

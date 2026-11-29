@@ -3,11 +3,11 @@ package com.OS.ClinicOs.planning.services;
 
 import com.OS.ClinicOs.audit.Infra.Entity.Enum.Action;
 import com.OS.ClinicOs.audit.annotation.Audit;
-import com.OS.ClinicOs.medecin.Entity.Medecin;
-import com.OS.ClinicOs.medecin.Repository.MedecinRepository;
-import com.OS.ClinicOs.planning.Entity.Disponibilite_Medcin;
-import com.OS.ClinicOs.planning.Entity.Enum.Week_Day;
-import com.OS.ClinicOs.planning.Repository.DisponibiliteRepository;
+import com.OS.ClinicOs.medecin.entity.Medecin;
+import com.OS.ClinicOs.medecin.repository.MedecinRepository;
+import com.OS.ClinicOs.planning.entity.Disponibilite_Medcin;
+import com.OS.ClinicOs.planning.entity.Enum.Week_Day;
+import com.OS.ClinicOs.planning.repository.DisponibiliteRepository;
 import com.OS.ClinicOs.planning.dto.DisponibiliteRequest;
 import com.OS.ClinicOs.planning.dto.DisponibiliteResponse;
 import com.OS.ClinicOs.planning.dto.UpdateDisponibiliteRequest;

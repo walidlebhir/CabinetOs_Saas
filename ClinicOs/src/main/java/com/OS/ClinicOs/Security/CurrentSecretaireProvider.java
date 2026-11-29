@@ -1,16 +1,19 @@
 package com.OS.ClinicOs.Security;
 
-import com.OS.ClinicOs.secretaire.Entity.Secretaire;
-import com.OS.ClinicOs.secretaire.Repository.SecretaireRepository;
+import com.OS.ClinicOs.secretaire.entity.Secretaire;
+import com.OS.ClinicOs.secretaire.repository.SecretaireRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.PersonnelleException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.user.entity.Enum.Role;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
+/**
+ * recuperation de secrataire Conecter
+ */
 @Component
 public class CurrentSecretaireProvider {
 
@@ -27,6 +30,7 @@ public class CurrentSecretaireProvider {
 
     public Secretaire getCurrentSecretaire(){
 
+        // Spring security (User conecter )
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication() ;
 
         if (authentication == null || !authentication.isAuthenticated()){

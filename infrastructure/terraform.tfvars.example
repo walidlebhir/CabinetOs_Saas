@@ -1,0 +1,32 @@
+# Copier en terraform.tfvars pour unUsage local.
+# En CI, ces valeurs viennent des variables/secrets GitHub (voir README.md).
+
+aws_region   = "eu-west-3"
+environment  = "dev"
+project_name = "medical-saas"
+vpc_cidr     = "10.0.0.0/16"
+
+backend_image_tag  = "latest"
+frontend_image_tag = "latest"
+
+db_name     = "medical_saas"
+db_username = "medical_admin"
+# Le mot de passe RDS est genere par AWS (manage_master_user_password).
+
+# Secrets applicatifs : fournis par les secrets GitHub MAIL_USERNAME / MAIL_PASSWORD
+# en pipeline. Laisser vides en local si le mail n'est pas configure.
+mail_username = ""
+mail_password = ""
+
+# Passer a false apres la creation du premier compte super-admin.
+enable_superadmin_bootstrap = true
+superadmin_bootstrap_email  = "admin@gmail.com"
+
+github_repository = "walidlebhir/CabinetOs_Saas"
+github_branch     = "main"
+
+enable_multi_az            = false
+enable_deletion_protection = false
+
+# Laisser vide : Terraform generate un nom unique avec l'account id AWS.
+s3_bucket_name = ""

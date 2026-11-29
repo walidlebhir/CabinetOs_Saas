@@ -1,15 +1,15 @@
 package com.OS.ClinicOs.avis.services;
 
 
-import com.OS.ClinicOs.avis.Dto.AvisRequest;
-import com.OS.ClinicOs.avis.Dto.AvisResponse;
-import com.OS.ClinicOs.avis.Entity.Avis;
-import com.OS.ClinicOs.avis.Entity.Enum.StatusAvis;
-import com.OS.ClinicOs.avis.Repository.AvisRepository;
-import com.OS.ClinicOs.patient.Entity.Patient;
-import com.OS.ClinicOs.patient.Repository.PatientRepository;
-import com.OS.ClinicOs.renezvous.Entity.Rendezvous;
-import com.OS.ClinicOs.renezvous.Repository.RendezvousRepository;
+import com.OS.ClinicOs.avis.dto.AvisRequest;
+import com.OS.ClinicOs.avis.dto.AvisResponse;
+import com.OS.ClinicOs.avis.entity.Avis;
+import com.OS.ClinicOs.avis.entity.Enum.StatusAvis;
+import com.OS.ClinicOs.avis.repository.AvisRepository;
+import com.OS.ClinicOs.patient.entity.Patient;
+import com.OS.ClinicOs.patient.repository.PatientRepository;
+import com.OS.ClinicOs.renezvous.entity.Rendezvous;
+import com.OS.ClinicOs.renezvous.repository.RendezvousRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.DatabaseConnexionException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

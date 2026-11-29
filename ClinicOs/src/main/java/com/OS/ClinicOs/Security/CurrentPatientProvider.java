@@ -1,15 +1,20 @@
 package com.OS.ClinicOs.Security;
 
-import com.OS.ClinicOs.patient.Entity.Patient;
-import com.OS.ClinicOs.patient.Repository.PatientRepository;
+import com.OS.ClinicOs.patient.entity.Patient;
+import com.OS.ClinicOs.patient.repository.PatientRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.PersonnelleException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.user.entity.Enum.Role;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
+
+/**
+ * Recuperation de patient conecter
+ *
+ */
 
 @Component
 public class CurrentPatientProvider {

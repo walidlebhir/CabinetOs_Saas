@@ -1,9 +1,9 @@
 package com.OS.ClinicOs.shared.email;
 
-import com.OS.ClinicOs.cabinet.Dto.CabinetEmailConfigRequest;
-import com.OS.ClinicOs.cabinet.Dto.CabinetEmailConfigResponse;
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
-import com.OS.ClinicOs.cabinet.Repository.CabinetRepository;
+import com.OS.ClinicOs.cabinet.dto.CabinetEmailConfigRequest;
+import com.OS.ClinicOs.cabinet.dto.CabinetEmailConfigResponse;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
+import com.OS.ClinicOs.cabinet.repository.CabinetRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.AutreException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
 import jakarta.mail.MessagingException;

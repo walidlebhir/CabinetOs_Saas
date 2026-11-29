@@ -1,12 +1,13 @@
 package com.OS.ClinicOs.abonnement.controllers;
 
 
-import com.OS.ClinicOs.abonnement.Dto.AbonnementMessageResponse;
-import com.OS.ClinicOs.abonnement.Dto.AbonnementResponse;
-import com.OS.ClinicOs.abonnement.Dto.ChangerPlanRequest;
-import com.OS.ClinicOs.abonnement.Dto.PaiementResponse;
-import com.OS.ClinicOs.abonnement.Dto.PlanAbonnementResponse;
-import com.OS.ClinicOs.abonnement.Dto.QuotaUsageResponse;
+import org.springframework.security.access.prepost.PreAuthorize;
+import com.OS.ClinicOs.abonnement.dto.AbonnementMessageResponse;
+import com.OS.ClinicOs.abonnement.dto.AbonnementResponse;
+import com.OS.ClinicOs.abonnement.dto.ChangerPlanRequest;
+import com.OS.ClinicOs.abonnement.dto.PaiementResponse;
+import com.OS.ClinicOs.abonnement.dto.PlanAbonnementResponse;
+import com.OS.ClinicOs.abonnement.dto.QuotaUsageResponse;
 import com.OS.ClinicOs.abonnement.services.AbonementService;
 import jakarta.validation.Valid;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,6 +19,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping({"/abonnements", "/api/abonnements"})
+@PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
 public class AbonementController {
 
     private final AbonementService abonementService ;
@@ -27,6 +29,7 @@ public class AbonementController {
     }
 
     @GetMapping("/plans")
+    @PreAuthorize("permitAll()")
     public List<PlanAbonnementResponse> getPlansActifs(){
         return this.abonementService.getPlansActifs() ;
     }

@@ -1,0 +1,20 @@
+# Provisioning de la source de donnees Grafana :
+# Grafana interroge Prometheus via le nom du service Docker.
+
+apiVersion: 1
+
+datasources:
+
+  - name: Prometheus
+
+    uid: prometheus
+
+    type: prometheus
+
+    access: proxy
+
+    url: http://prometheus:9090
+
+    isDefault: true
+
+    editable: false

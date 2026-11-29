@@ -1,8 +1,8 @@
 package com.OS.ClinicOs.audit.Infra.Entity;
 
 import com.OS.ClinicOs.audit.Infra.Entity.Enum.Action;
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
-import com.OS.ClinicOs.user.Entity.User;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
+import com.OS.ClinicOs.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;

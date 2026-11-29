@@ -1,8 +1,8 @@
 package com.OS.ClinicOs.Security;
 
-import com.OS.ClinicOs.Security.Jwt.JwtService;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
-import com.OS.ClinicOs.user.Entity.User;
+import com.OS.ClinicOs.Security.jwt.JwtService;
+import com.OS.ClinicOs.user.entity.Enum.Role;
+import com.OS.ClinicOs.user.entity.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import org.junit.jupiter.api.BeforeEach;

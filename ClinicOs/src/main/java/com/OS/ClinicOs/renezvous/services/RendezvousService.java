@@ -3,34 +3,36 @@ package com.OS.ClinicOs.renezvous.services;
 
 import com.OS.ClinicOs.audit.Infra.Entity.Enum.Action;
 import com.OS.ClinicOs.audit.annotation.Audit;
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
-import com.OS.ClinicOs.cabinet.Repository.CabinetRepository;
-import com.OS.ClinicOs.medecin.Entity.Medecin;
-import com.OS.ClinicOs.medecin.Repository.MedecinRepository;
-import com.OS.ClinicOs.notification.Entity.Enum.TypeNotification;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
+import com.OS.ClinicOs.cabinet.repository.CabinetRepository;
+import com.OS.ClinicOs.medecin.entity.Medecin;
+import com.OS.ClinicOs.medecin.repository.MedecinRepository;
+import com.OS.ClinicOs.notification.entity.Enum.TypeNotification;
 import com.OS.ClinicOs.notification.services.NotificationService;
-import com.OS.ClinicOs.patient.Entity.Patient;
-import com.OS.ClinicOs.patient.Repository.PatientRepository;
-import com.OS.ClinicOs.planning.Entity.Disponibilite_Medcin;
-import com.OS.ClinicOs.planning.Entity.Enum.Week_Day;
-import com.OS.ClinicOs.planning.Entity.Indisponibilite;
-import com.OS.ClinicOs.planning.Repository.DisponibiliteRepository;
-import com.OS.ClinicOs.planning.Repository.Indesponibilitrepository;
-import com.OS.ClinicOs.renezvous.Entity.Enum.Status_RendezVous;
-import com.OS.ClinicOs.renezvous.Entity.Rendezvous;
-import com.OS.ClinicOs.renezvous.Repository.RendezvousRepository;
+import com.OS.ClinicOs.patient.entity.Patient;
+import com.OS.ClinicOs.patient.repository.PatientRepository;
+import com.OS.ClinicOs.planning.entity.Disponibilite_Medcin;
+import com.OS.ClinicOs.planning.entity.Enum.Week_Day;
+import com.OS.ClinicOs.planning.entity.Indisponibilite;
+import com.OS.ClinicOs.planning.repository.DisponibiliteRepository;
+import com.OS.ClinicOs.planning.repository.Indesponibilitrepository;
+import com.OS.ClinicOs.renezvous.entity.Enum.Status_RendezVous;
+import com.OS.ClinicOs.renezvous.entity.Rendezvous;
+import com.OS.ClinicOs.renezvous.repository.RendezvousRepository;
 import com.OS.ClinicOs.renezvous.dto.CreneauDisponibiliteResponse;
 import com.OS.ClinicOs.renezvous.dto.RendezvousRequest;
 import com.OS.ClinicOs.renezvous.dto.RendezvousResponse;
 import com.OS.ClinicOs.renezvous.dto.RendezvousUpdateRequest;
-import com.OS.ClinicOs.secretaire.Repository.SecretaireRepository;
+import com.OS.ClinicOs.secretaire.repository.SecretaireRepository;
+import com.OS.ClinicOs.shared.dto.PageResponse;
 import com.OS.ClinicOs.shared.exception.exception_per.PersonnelleException;
 import com.OS.ClinicOs.shared.exception.exception_per.RendezvousDansLePasseException;
 import com.OS.ClinicOs.shared.exception.exception_per.RendezvousDejaReserveException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.shared.pagination.PageResponseFactory;
+import com.OS.ClinicOs.user.entity.Enum.Role;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -90,6 +92,8 @@ public class RendezvousService {
      * @param request identifiants patient/medecin + creneau souhaite
      * @return le rendez-vous cree, au statut EN_ATTENTE
      */
+
+
     @Transactional
     @Audit(operation = Action.CREATE, description = "Creation d'un rendezvous par la secretaire")
     public RendezvousResponse createRendezvousParSecretaire(User creePar, RendezvousRequest request) {
@@ -236,6 +240,7 @@ public class RendezvousService {
      * @param id          identifiant du rendez-vous a annuler
      * @return le rendez-vous passe au statut ANNULE
      */
+
     @Transactional
     @Audit(operation = Action.UPDATE, description = "Annulation d'un rendezvous par le patient")
     public RendezvousResponse annulerRdvParPatient(User patientUser, UUID id) {
@@ -279,6 +284,7 @@ public class RendezvousService {
      * @param request     nouvelle date, heures et motif optionnel
      * @return le rendez-vous mis a jour
      */
+
     @Transactional
     @Audit(operation = Action.UPDATE, description = "Report d'un rendezvous par le patient")
     public RendezvousResponse modifierRdvParPatient(User patientUser, UUID id, RendezvousUpdateRequest request) {
@@ -446,6 +452,30 @@ public class RendezvousService {
     @Audit(operation = Action.READ, description = "Listing des rendezvous du patient connecte")
     public List<RendezvousResponse> getRdvParPatient(Patient patient) {
         return mapToListe(rendezvousrepository.findAllByPatient(patient));
+    }
+
+    @Audit(operation = Action.READ, description = "Listing pagine des rendezvous du cabinet par l'admin")
+    public PageResponse<RendezvousResponse> getRdvDuCabinetParAdminPage(
+            User adminUser, UUID cabinetId, int page, int size) {
+        return PageResponseFactory.fromList(getRdvDuCabinetParAdmin(adminUser, cabinetId), page, size);
+    }
+
+    @Audit(operation = Action.READ, description = "Listing pagine des rendezvous du cabinet par la secretaire")
+    public PageResponse<RendezvousResponse> getRdvDuCabinetParSecretairePage(
+            User secretaireUser, int page, int size) {
+        return PageResponseFactory.fromList(getRdvDuCabinetParSecretaire(secretaireUser), page, size);
+    }
+
+    @Audit(operation = Action.READ, description = "Listing pagine des rendezvous du medecin connecte")
+    public PageResponse<RendezvousResponse> getRdvDeMonCabinetParMedecinPage(
+            Medecin medecin, int page, int size) {
+        return PageResponseFactory.fromList(getRdvDeMonCabinetParMedecin(medecin), page, size);
+    }
+
+    @Audit(operation = Action.READ, description = "Listing pagine des rendezvous du patient connecte")
+    public PageResponse<RendezvousResponse> getRdvParPatientPage(
+            Patient patient, int page, int size) {
+        return PageResponseFactory.fromList(getRdvParPatient(patient), page, size);
     }
 
     // =====================================================================

@@ -1,9 +1,9 @@
 package com.OS.ClinicOs.admin.services;
 
 import com.OS.ClinicOs.shared.exception.exception_per.AccesInterditException;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.entity.Enum.Role;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 

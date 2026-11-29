@@ -3,16 +3,17 @@ package com.OS.ClinicOs.renezvous.api;
 import com.OS.ClinicOs.Security.CurrentMedecinProvider;
 import com.OS.ClinicOs.Security.CurrentPatientProvider;
 import com.OS.ClinicOs.Security.CurrentSecretaireProvider;
-import com.OS.ClinicOs.medecin.Entity.Medecin;
-import com.OS.ClinicOs.patient.Entity.Patient;
+import com.OS.ClinicOs.medecin.entity.Medecin;
+import com.OS.ClinicOs.patient.entity.Patient;
 import com.OS.ClinicOs.renezvous.dto.CreneauDisponibiliteResponse;
 import com.OS.ClinicOs.renezvous.dto.RendezvousRequest;
 import com.OS.ClinicOs.renezvous.dto.RendezvousResponse;
 import com.OS.ClinicOs.renezvous.dto.RendezvousUpdateRequest;
 import com.OS.ClinicOs.renezvous.services.RendezvousService;
+import com.OS.ClinicOs.shared.dto.PageResponse;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -107,6 +108,49 @@ public class RendezvousController {
         );
     }
 
+    @GetMapping("/cabinet/list/page")
+    @PreAuthorize("hasRole('ADMIN')")
+    public PageResponse<RendezvousResponse> getRdvDuCabinetPage(
+            @RequestParam UUID cabinetId,
+            @AuthenticationPrincipal UserDetails userConect,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return rendezvousService.getRdvDuCabinetParAdminPage(
+                getCurrentUser(userConect), cabinetId, page, size);
+    }
+
+    @GetMapping("/secretaire/list/page")
+    @PreAuthorize("hasRole('SECRETAIRE')")
+    public PageResponse<RendezvousResponse> getRdvDeMonCabinetPage(
+            @AuthenticationPrincipal UserDetails userConect,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return rendezvousService.getRdvDuCabinetParSecretairePage(
+                getCurrentUser(userConect), page, size);
+    }
+
+    @GetMapping("/medecin/me/page")
+    @PreAuthorize("hasAnyRole('MEDECIN' , 'ADMIN')")
+    public PageResponse<RendezvousResponse> getMesRdvPage(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        Medecin medecin = currentMedecinProvider.getCurrentMedecin();
+        return rendezvousService.getRdvDeMonCabinetParMedecinPage(medecin, page, size);
+    }
+
+    @GetMapping("/patient/me/page")
+    @PreAuthorize("hasRole('PATIENT')")
+    public PageResponse<RendezvousResponse> getMesRdvPatientPage(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size
+    ) {
+        return rendezvousService.getRdvParPatientPage(
+                currentPatientProvider.getCurrentPatient(), page, size);
+    }
+
     // =====================================================================
     // Actions sur un rendez-vous
     // =====================================================================
@@ -192,6 +236,7 @@ public class RendezvousController {
     // =====================================================================
 
     @GetMapping("/medecin/{medecinId}/creneaux")
+    @PreAuthorize("permitAll()")
     public List<CreneauDisponibiliteResponse> getCreneaux(
             @PathVariable UUID medecinId,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
@@ -200,6 +245,7 @@ public class RendezvousController {
     }
 
     @GetMapping("/available")
+    @PreAuthorize("permitAll()")
     public boolean estLibre(
             @RequestParam UUID medecinId,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,

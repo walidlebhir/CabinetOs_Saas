@@ -1,6 +1,6 @@
 package com.OS.ClinicOs.planning.dto;
 
-import com.OS.ClinicOs.planning.Entity.Enum.Week_Day;
+import com.OS.ClinicOs.planning.entity.Enum.Week_Day;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;

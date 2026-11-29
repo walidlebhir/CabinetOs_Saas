@@ -1,6 +1,6 @@
 package com.OS.ClinicOs.chat.Dto;
 
-import com.OS.ClinicOs.user.Entity.Enum.Role;
+import com.OS.ClinicOs.user.entity.Enum.Role;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

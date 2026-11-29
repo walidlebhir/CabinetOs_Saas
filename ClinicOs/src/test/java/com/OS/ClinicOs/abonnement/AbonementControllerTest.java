@@ -1,12 +1,12 @@
 package com.OS.ClinicOs.abonnement;
 
-import com.OS.ClinicOs.abonnement.Dto.AbonnementMessageResponse;
-import com.OS.ClinicOs.abonnement.Dto.AbonnementResponse;
-import com.OS.ClinicOs.abonnement.Dto.ChangerPlanRequest;
-import com.OS.ClinicOs.abonnement.Dto.PaiementResponse;
-import com.OS.ClinicOs.abonnement.Dto.PlanAbonnementResponse;
-import com.OS.ClinicOs.abonnement.Dto.QuotaUsageResponse;
-import com.OS.ClinicOs.abonnement.Entity.Enum.Periode;
+import com.OS.ClinicOs.abonnement.dto.AbonnementMessageResponse;
+import com.OS.ClinicOs.abonnement.dto.AbonnementResponse;
+import com.OS.ClinicOs.abonnement.dto.ChangerPlanRequest;
+import com.OS.ClinicOs.abonnement.dto.PaiementResponse;
+import com.OS.ClinicOs.abonnement.dto.PlanAbonnementResponse;
+import com.OS.ClinicOs.abonnement.dto.QuotaUsageResponse;
+import com.OS.ClinicOs.abonnement.entity.Enum.Periode;
 import com.OS.ClinicOs.abonnement.controllers.AbonementController;
 import com.OS.ClinicOs.abonnement.services.AbonementService;
 import org.junit.jupiter.api.BeforeEach;

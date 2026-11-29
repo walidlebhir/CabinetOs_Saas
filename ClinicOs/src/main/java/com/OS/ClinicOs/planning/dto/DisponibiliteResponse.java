@@ -1,6 +1,6 @@
 package com.OS.ClinicOs.planning.dto;
 
-import com.OS.ClinicOs.planning.Entity.Enum.Week_Day;
+import com.OS.ClinicOs.planning.entity.Enum.Week_Day;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;

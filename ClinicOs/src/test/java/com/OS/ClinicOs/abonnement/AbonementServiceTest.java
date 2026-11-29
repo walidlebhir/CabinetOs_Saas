@@ -1,28 +1,29 @@
 package com.OS.ClinicOs.abonnement;
 
-import com.OS.ClinicOs.abonnement.Dto.AbonnementMessageResponse;
-import com.OS.ClinicOs.abonnement.Dto.AbonnementResponse;
-import com.OS.ClinicOs.abonnement.Dto.ChangerPlanRequest;
-import com.OS.ClinicOs.abonnement.Dto.PlanAbonnementResponse;
-import com.OS.ClinicOs.abonnement.Dto.QuotaUsageResponse;
-import com.OS.ClinicOs.abonnement.Entity.Abonnement;
-import com.OS.ClinicOs.abonnement.Entity.Paiement;
-import com.OS.ClinicOs.abonnement.Entity.Plan_Abonnement;
-import com.OS.ClinicOs.abonnement.Entity.Enum.Periode;
-import com.OS.ClinicOs.abonnement.Entity.Enum.StatusAbonnement;
-import com.OS.ClinicOs.abonnement.Repository.AbonnementRepository;
-import com.OS.ClinicOs.abonnement.Repository.PaiementRepository;
-import com.OS.ClinicOs.abonnement.Repository.PlanAbonnementRepository;
+import com.OS.ClinicOs.abonnement.dto.AbonnementMessageResponse;
+import com.OS.ClinicOs.abonnement.dto.AbonnementResponse;
+import com.OS.ClinicOs.abonnement.dto.ChangerPlanRequest;
+import com.OS.ClinicOs.abonnement.dto.PlanAbonnementResponse;
+import com.OS.ClinicOs.abonnement.dto.QuotaUsageResponse;
+import com.OS.ClinicOs.abonnement.entity.Abonnement;
+import com.OS.ClinicOs.abonnement.entity.Paiement;
+import com.OS.ClinicOs.abonnement.entity.Plan_Abonnement;
+import com.OS.ClinicOs.abonnement.entity.Enum.Periode;
+import com.OS.ClinicOs.abonnement.entity.Enum.StatusAbonnement;
+import com.OS.ClinicOs.abonnement.repository.AbonnementRepository;
+import com.OS.ClinicOs.abonnement.repository.PaiementRepository;
+import com.OS.ClinicOs.abonnement.repository.PlanAbonnementRepository;
 import com.OS.ClinicOs.abonnement.services.AbonementService;
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
-import com.OS.ClinicOs.cabinet.Repository.CabinetRepository;
-import com.OS.ClinicOs.renezvous.Repository.RendezvousRepository;
-import com.OS.ClinicOs.secretaire.Repository.SecretaireRepository;
+import com.OS.ClinicOs.abonnement.tool.Mapper;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
+import com.OS.ClinicOs.cabinet.repository.CabinetRepository;
+import com.OS.ClinicOs.renezvous.repository.RendezvousRepository;
+import com.OS.ClinicOs.secretaire.repository.SecretaireRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.RegleMetierException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.entity.Enum.Role;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -42,7 +43,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -75,7 +75,8 @@ class AbonementServiceTest {
                 cabinetRepository,
                 userRepository,
                 secretaireRepository,
-                rendezvousRepository
+                rendezvousRepository,
+                new Mapper()
         );
         userConnecte = mock(UserDetails.class);
         when(userConnecte.getUsername()).thenReturn("admin@test.com");
@@ -302,7 +303,7 @@ class AbonementServiceTest {
         when(userRepository.findByEmailAndDeletedAtIsNull("admin@test.com")).thenReturn(user);
         when(cabinetRepository.findById(cabinetId)).thenReturn(Optional.of(cabinet));
 
-        com.OS.ClinicOs.medecin.Entity.Medecin medecin = mock(com.OS.ClinicOs.medecin.Entity.Medecin.class);
+        com.OS.ClinicOs.medecin.entity.Medecin medecin = mock(com.OS.ClinicOs.medecin.entity.Medecin.class);
         when(medecin.getCabinet()).thenReturn(cabinet);
         when(user.getMedecin()).thenReturn(medecin);
 

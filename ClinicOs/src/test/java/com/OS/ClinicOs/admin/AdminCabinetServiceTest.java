@@ -1,18 +1,18 @@
 package com.OS.ClinicOs.admin;
 
-import com.OS.ClinicOs.abonnement.Repository.AbonnementRepository;
-import com.OS.ClinicOs.abonnement.Repository.PaiementRepository;
-import com.OS.ClinicOs.abonnement.Repository.PlanAbonnementRepository;
+import com.OS.ClinicOs.abonnement.repository.AbonnementRepository;
+import com.OS.ClinicOs.abonnement.repository.PaiementRepository;
+import com.OS.ClinicOs.abonnement.repository.PlanAbonnementRepository;
 import com.OS.ClinicOs.admin.dto.AdminCabinetDetailResponse;
 import com.OS.ClinicOs.admin.dto.AdminCabinetResponse;
 import com.OS.ClinicOs.admin.services.AdminCabinetService;
 import com.OS.ClinicOs.admin.services.SuperAdminGuard;
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
-import com.OS.ClinicOs.cabinet.Entity.Enum.Status;
-import com.OS.ClinicOs.cabinet.Repository.CabinetRepository;
-import com.OS.ClinicOs.medecin.Repository.MedecinRepository;
-import com.OS.ClinicOs.renezvous.Repository.RendezvousRepository;
-import com.OS.ClinicOs.secretaire.Repository.SecretaireRepository;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
+import com.OS.ClinicOs.cabinet.entity.Enum.Status;
+import com.OS.ClinicOs.cabinet.repository.CabinetRepository;
+import com.OS.ClinicOs.medecin.repository.MedecinRepository;
+import com.OS.ClinicOs.renezvous.repository.RendezvousRepository;
+import com.OS.ClinicOs.secretaire.repository.SecretaireRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

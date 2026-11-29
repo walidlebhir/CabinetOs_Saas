@@ -1,7 +1,7 @@
 package com.OS.ClinicOs.planning;
 
 import com.OS.ClinicOs.Security.CurrentMedecinProvider;
-import com.OS.ClinicOs.medecin.Entity.Medecin;
+import com.OS.ClinicOs.medecin.entity.Medecin;
 import com.OS.ClinicOs.planning.api.DisponibiliteController;
 import com.OS.ClinicOs.planning.api.IndisponibiliteController;
 import com.OS.ClinicOs.planning.api.PlanningController;

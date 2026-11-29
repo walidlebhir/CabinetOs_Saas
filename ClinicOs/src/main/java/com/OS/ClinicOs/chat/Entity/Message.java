@@ -1,7 +1,7 @@
 package com.OS.ClinicOs.chat.Entity;
 
 import com.OS.ClinicOs.shared.entity.SoftDeletableEntity;
-import com.OS.ClinicOs.user.Entity.User;
+import com.OS.ClinicOs.user.entity.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

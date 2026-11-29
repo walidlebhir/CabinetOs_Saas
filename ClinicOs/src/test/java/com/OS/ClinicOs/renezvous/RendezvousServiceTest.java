@@ -1,32 +1,32 @@
 package com.OS.ClinicOs.renezvous;
 
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
-import com.OS.ClinicOs.cabinet.Repository.CabinetRepository;
-import com.OS.ClinicOs.medecin.Entity.Medecin;
-import com.OS.ClinicOs.medecin.Repository.MedecinRepository;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
+import com.OS.ClinicOs.cabinet.repository.CabinetRepository;
+import com.OS.ClinicOs.medecin.entity.Medecin;
+import com.OS.ClinicOs.medecin.repository.MedecinRepository;
 import com.OS.ClinicOs.notification.services.NotificationService;
-import com.OS.ClinicOs.patient.Entity.Patient;
-import com.OS.ClinicOs.patient.Repository.PatientRepository;
-import com.OS.ClinicOs.planning.Entity.Disponibilite_Medcin;
-import com.OS.ClinicOs.planning.Repository.DisponibiliteRepository;
-import com.OS.ClinicOs.planning.Repository.Indesponibilitrepository;
-import com.OS.ClinicOs.renezvous.Entity.Enum.Status_RendezVous;
-import com.OS.ClinicOs.renezvous.Entity.Rendezvous;
-import com.OS.ClinicOs.renezvous.Repository.RendezvousRepository;
+import com.OS.ClinicOs.patient.entity.Patient;
+import com.OS.ClinicOs.patient.repository.PatientRepository;
+import com.OS.ClinicOs.planning.entity.Disponibilite_Medcin;
+import com.OS.ClinicOs.planning.repository.DisponibiliteRepository;
+import com.OS.ClinicOs.planning.repository.Indesponibilitrepository;
+import com.OS.ClinicOs.renezvous.entity.Enum.Status_RendezVous;
+import com.OS.ClinicOs.renezvous.entity.Rendezvous;
+import com.OS.ClinicOs.renezvous.repository.RendezvousRepository;
 import com.OS.ClinicOs.renezvous.dto.CreneauDisponibiliteResponse;
 import com.OS.ClinicOs.renezvous.dto.RendezvousRequest;
 import com.OS.ClinicOs.renezvous.dto.RendezvousResponse;
 import com.OS.ClinicOs.renezvous.dto.RendezvousUpdateRequest;
 import com.OS.ClinicOs.renezvous.services.RendezvousService;
-import com.OS.ClinicOs.secretaire.Entity.Secretaire;
-import com.OS.ClinicOs.secretaire.Repository.SecretaireRepository;
+import com.OS.ClinicOs.secretaire.entity.Secretaire;
+import com.OS.ClinicOs.secretaire.repository.SecretaireRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.PersonnelleException;
 import com.OS.ClinicOs.shared.exception.exception_per.RendezvousDansLePasseException;
 import com.OS.ClinicOs.shared.exception.exception_per.RendezvousDejaReserveException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.user.entity.Enum.Role;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -373,8 +373,8 @@ class RendezvousServiceTest {
     void estCreneauLibre_retourneFauxSiIndisponible() {
         Medecin medecin = medecin(mock(User.class), mock(Cabinet.class));
         when(medecinRepository.findById(medecinId)).thenReturn(Optional.of(medecin));
-        com.OS.ClinicOs.planning.Entity.Indisponibilite ind = mock(
-                com.OS.ClinicOs.planning.Entity.Indisponibilite.class);
+        com.OS.ClinicOs.planning.entity.Indisponibilite ind = mock(
+                com.OS.ClinicOs.planning.entity.Indisponibilite.class);
         when(ind.getDate_debut()).thenReturn(LocalDate.now().plusDays(7).atStartOfDay());
         when(ind.getDate_fin()).thenReturn(LocalDate.now().plusDays(8).atStartOfDay());
         when(indisponibiliteRepository.findByMedecin_Id(medecinId)).thenReturn(List.of(ind));

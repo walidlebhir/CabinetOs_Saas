@@ -1,25 +1,27 @@
 package com.OS.ClinicOs.admin.services;
 
-import com.OS.ClinicOs.abonnement.Dto.PaiementResponse;
-import com.OS.ClinicOs.abonnement.Dto.PlanAbonnementResponse;
-import com.OS.ClinicOs.abonnement.Dto.QuotaUsageResponse;
-import com.OS.ClinicOs.abonnement.Entity.Abonnement;
-import com.OS.ClinicOs.abonnement.Entity.Paiement;
-import com.OS.ClinicOs.abonnement.Entity.Plan_Abonnement;
-import com.OS.ClinicOs.abonnement.Repository.AbonnementRepository;
-import com.OS.ClinicOs.abonnement.Repository.PaiementRepository;
-import com.OS.ClinicOs.abonnement.Repository.PlanAbonnementRepository;
+import com.OS.ClinicOs.abonnement.dto.PaiementResponse;
+import com.OS.ClinicOs.abonnement.dto.PlanAbonnementResponse;
+import com.OS.ClinicOs.abonnement.dto.QuotaUsageResponse;
+import com.OS.ClinicOs.abonnement.entity.Abonnement;
+import com.OS.ClinicOs.abonnement.entity.Paiement;
+import com.OS.ClinicOs.abonnement.entity.Plan_Abonnement;
+import com.OS.ClinicOs.abonnement.repository.AbonnementRepository;
+import com.OS.ClinicOs.abonnement.repository.PaiementRepository;
+import com.OS.ClinicOs.abonnement.repository.PlanAbonnementRepository;
 import com.OS.ClinicOs.admin.dto.AdminCabinetDetailResponse;
 import com.OS.ClinicOs.admin.dto.AdminCabinetResponse;
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
-import com.OS.ClinicOs.cabinet.Entity.Enum.Status;
-import com.OS.ClinicOs.cabinet.Repository.CabinetRepository;
-import com.OS.ClinicOs.medecin.Entity.Medecin;
-import com.OS.ClinicOs.medecin.Repository.MedecinRepository;
-import com.OS.ClinicOs.renezvous.Repository.RendezvousRepository;
-import com.OS.ClinicOs.secretaire.Entity.Secretaire;
-import com.OS.ClinicOs.secretaire.Repository.SecretaireRepository;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
+import com.OS.ClinicOs.cabinet.entity.Enum.Status;
+import com.OS.ClinicOs.cabinet.repository.CabinetRepository;
+import com.OS.ClinicOs.medecin.entity.Medecin;
+import com.OS.ClinicOs.medecin.repository.MedecinRepository;
+import com.OS.ClinicOs.renezvous.repository.RendezvousRepository;
+import com.OS.ClinicOs.secretaire.entity.Secretaire;
+import com.OS.ClinicOs.secretaire.repository.SecretaireRepository;
+import com.OS.ClinicOs.shared.dto.PageResponse;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
+import com.OS.ClinicOs.shared.pagination.PageResponseFactory;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -90,6 +92,26 @@ public class AdminCabinetService {
                 .stream()
                 .map(this::toResponse)
                 .toList() ;
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<AdminCabinetResponse> searchCabinetsPage(
+            Status statut,
+            String ville,
+            String specialite,
+            String recherche,
+            int page,
+            int size,
+            UserDetails userConnecte
+    ) {
+        boolean hasFiltre = statut != null
+                || this.normaliser(ville) != null
+                || this.normaliser(specialite) != null
+                || this.normaliser(recherche) != null;
+        List<AdminCabinetResponse> cabinets = hasFiltre
+                ? searchCabinets(statut, ville, specialite, recherche, userConnecte)
+                : getTousLesCabinets(userConnecte);
+        return PageResponseFactory.fromList(cabinets, page, size);
     }
 
     // consulter la fiche complete d'un cabinet :

@@ -1,7 +1,7 @@
 package com.OS.ClinicOs.admin.dto;
 
-import com.OS.ClinicOs.abonnement.Entity.Enum.StatusAbonnement;
-import com.OS.ClinicOs.cabinet.Entity.Enum.Status;
+import com.OS.ClinicOs.abonnement.entity.Enum.StatusAbonnement;
+import com.OS.ClinicOs.cabinet.entity.Enum.Status;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

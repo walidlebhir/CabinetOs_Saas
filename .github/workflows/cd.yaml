@@ -1,0 +1,125 @@
+name: CD — Deploy to AWS
+
+
+# open id conect protocole 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment
+        required: true
+        default: dev
+        type: choice
+        options: [dev, staging, prod]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: cd-${{ inputs.environment || 'dev' }}
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: eu-west-3
+  ENVIRONMENT: ${{ inputs.environment || 'dev' }}
+  IMAGE_TAG: ${{ github.sha }}
+
+jobs:
+  checks:
+    name: Validate before deployment
+    uses: ./.github/workflows/ci.yaml
+    permissions:
+      contents: read
+
+  deploy:
+    needs: checks
+    name: Build images, apply Terraform, refresh ECS
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || 'dev' }}
+
+    env:
+      TF_VAR_mail_username: ${{ secrets.MAIL_USERNAME }}
+      TF_VAR_mail_password: ${{ secrets.MAIL_PASSWORD }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '~> 1.6'
+
+      - name: Terraform init (state S3 chiffre + verrou DynamoDB)
+        working-directory: infrastructure
+        run: |
+          terraform init -input=false \
+            -backend-config="bucket=${{ vars.TF_STATE_BUCKET || 'medical-saas-tfstate-eu-west-3-20261122' }}" \
+            -backend-config="key=${{ vars.TF_STATE_KEY_PREFIX || 'medical-saas' }}/${ENVIRONMENT}/terraform.tfstate" \
+            -backend-config="region=${AWS_REGION}" \
+            -backend-config="dynamodb_table=${{ vars.TF_LOCK_TABLE || 'medical-saas-tfstate-lock' }}" \
+            -backend-config="encrypt=true"
+
+      # Existing infrastructure is required; never deploy a bootstrap image.
+
+      - name: Read infrastructure outputs
+        working-directory: infrastructure
+        run: |
+          echo "ALB_DNS=$(terraform output -raw alb_dns_name)" >> "$GITHUB_ENV"
+          echo "BACKEND_ECR=$(terraform output -raw backend_ecr_repository_url)" >> "$GITHUB_ENV"
+          echo "FRONTEND_ECR=$(terraform output -raw frontend_ecr_repository_url)" >> "$GITHUB_ENV"
+          echo "ECS_CLUSTER=$(terraform output -raw ecs_cluster_name)" >> "$GITHUB_ENV"
+          echo "BACKEND_SERVICE=$(terraform output -json ecs_service_names | jq -r '.backend')" >> "$GITHUB_ENV"
+          echo "FRONTEND_SERVICE=$(terraform output -json ecs_service_names | jq -r '.frontend')" >> "$GITHUB_ENV"
+
+      - name: Login to Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push backend image
+        run: |
+          docker build -t "${BACKEND_ECR}:${IMAGE_TAG}" ClinicOs
+          docker push "${BACKEND_ECR}:${IMAGE_TAG}"
+
+      - name: Build and push frontend image
+        run: |
+          docker build \
+            --build-arg "NEXT_PUBLIC_API_BASE_URL=http://${ALB_DNS}:8080" \
+            -t "${FRONTEND_ECR}:${IMAGE_TAG}" \
+            cabinetOs_Ui/web_app
+          docker push "${FRONTEND_ECR}:${IMAGE_TAG}"
+
+      - name: Plan deployment
+        working-directory: infrastructure
+        run: |
+          terraform plan -input=false -out=deployment.tfplan \
+            -var="environment=${ENVIRONMENT}" \
+            -var="backend_image_tag=${IMAGE_TAG}" \
+            -var="frontend_image_tag=${IMAGE_TAG}"
+
+      - name: Apply deployment
+        working-directory: infrastructure
+        run: terraform apply -input=false deployment.tfplan
+
+      - name: Wait for ECS stability
+        run: |
+          aws ecs wait services-stable \
+            --cluster "${ECS_CLUSTER}" \
+            --services "${BACKEND_SERVICE}" "${FRONTEND_SERVICE}"
+
+      - name: Deployment summary
+        run: |
+          echo "### Deployed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- environment: ${ENVIRONMENT}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- image tag: ${IMAGE_TAG}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- application URL: http://${ALB_DNS}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- backend origin (mobile): http://${ALB_DNS}:8080" >> "$GITHUB_STEP_SUMMARY"

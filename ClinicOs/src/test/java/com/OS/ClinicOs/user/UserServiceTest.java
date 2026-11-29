@@ -2,12 +2,12 @@ package com.OS.ClinicOs.user;
 
 import com.OS.ClinicOs.shared.exception.exception_per.PersonnelleException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
-import com.OS.ClinicOs.user.Dto.ChangePasswordRequest;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Repository.UserRepository;
-import com.OS.ClinicOs.user.Services.AcountService;
-import com.OS.ClinicOs.user.Services.CustomUserDetailsService;
+import com.OS.ClinicOs.user.dto.ChangePasswordRequest;
+import com.OS.ClinicOs.user.entity.Enum.Role;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.repository.UserRepository;
+import com.OS.ClinicOs.user.services.AcountService;
+import com.OS.ClinicOs.user.services.CustomUserDetailsService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

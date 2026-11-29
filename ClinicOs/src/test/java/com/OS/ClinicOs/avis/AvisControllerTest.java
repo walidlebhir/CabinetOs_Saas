@@ -1,9 +1,9 @@
 package com.OS.ClinicOs.avis;
 
-import com.OS.ClinicOs.avis.Controller.AvisController;
-import com.OS.ClinicOs.avis.Dto.AvisRequest;
-import com.OS.ClinicOs.avis.Dto.AvisResponse;
-import com.OS.ClinicOs.avis.Entity.Avis;
+import com.OS.ClinicOs.avis.controller.AvisController;
+import com.OS.ClinicOs.avis.dto.AvisRequest;
+import com.OS.ClinicOs.avis.dto.AvisResponse;
+import com.OS.ClinicOs.avis.entity.Avis;
 import com.OS.ClinicOs.avis.services.AvisService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

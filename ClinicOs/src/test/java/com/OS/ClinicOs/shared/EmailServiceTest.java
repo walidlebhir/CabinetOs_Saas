@@ -1,9 +1,9 @@
 package com.OS.ClinicOs.shared;
 
-import com.OS.ClinicOs.cabinet.Dto.CabinetEmailConfigRequest;
-import com.OS.ClinicOs.cabinet.Dto.CabinetEmailConfigResponse;
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
-import com.OS.ClinicOs.cabinet.Repository.CabinetRepository;
+import com.OS.ClinicOs.cabinet.dto.CabinetEmailConfigRequest;
+import com.OS.ClinicOs.cabinet.dto.CabinetEmailConfigResponse;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
+import com.OS.ClinicOs.cabinet.repository.CabinetRepository;
 import com.OS.ClinicOs.shared.email.EmailService;
 import com.OS.ClinicOs.shared.exception.exception_per.AutreException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
@@ -87,7 +87,7 @@ class EmailServiceTest {
         Cabinet cabinet = mock(Cabinet.class);
         UUID cabinetUuid = cabinetId;
         when(cabinet.getId()).thenReturn(cabinetUuid);
-        com.OS.ClinicOs.user.Entity.User adminUser = mock(com.OS.ClinicOs.user.Entity.User.class);
+        com.OS.ClinicOs.user.entity.User adminUser = mock(com.OS.ClinicOs.user.entity.User.class);
         when(adminUser.getEmail()).thenReturn("admin@test.com");
         when(cabinet.getAdmin()).thenReturn(adminUser);
         when(cabinet.getEmailSmtpPort()).thenReturn(587);
@@ -110,7 +110,7 @@ class EmailServiceTest {
         UserDetails admin = mock(UserDetails.class);
         when(admin.getUsername()).thenReturn("admin@test.com");
         Cabinet cabinet = mock(Cabinet.class);
-        com.OS.ClinicOs.user.Entity.User adminUser = mock(com.OS.ClinicOs.user.Entity.User.class);
+        com.OS.ClinicOs.user.entity.User adminUser = mock(com.OS.ClinicOs.user.entity.User.class);
         when(adminUser.getEmail()).thenReturn("admin@test.com");
         when(cabinet.getAdmin()).thenReturn(adminUser);
         when(cabinetRepository.findById(cabinetId)).thenReturn(Optional.of(cabinet));
@@ -136,7 +136,7 @@ class EmailServiceTest {
         UserDetails admin = mock(UserDetails.class);
         when(admin.getUsername()).thenReturn("autre@test.com");
         Cabinet cabinet = mock(Cabinet.class);
-        com.OS.ClinicOs.user.Entity.User adminUser = mock(com.OS.ClinicOs.user.Entity.User.class);
+        com.OS.ClinicOs.user.entity.User adminUser = mock(com.OS.ClinicOs.user.entity.User.class);
         when(adminUser.getEmail()).thenReturn("admin@test.com");
         when(cabinet.getAdmin()).thenReturn(adminUser);
         when(cabinetRepository.findById(cabinetId)).thenReturn(Optional.of(cabinet));
@@ -151,7 +151,7 @@ class EmailServiceTest {
         UserDetails admin = mock(UserDetails.class);
         when(admin.getUsername()).thenReturn("admin@test.com");
         Cabinet cabinet = mock(Cabinet.class);
-        com.OS.ClinicOs.user.Entity.User adminUser = mock(com.OS.ClinicOs.user.Entity.User.class);
+        com.OS.ClinicOs.user.entity.User adminUser = mock(com.OS.ClinicOs.user.entity.User.class);
         when(adminUser.getEmail()).thenReturn("admin@test.com");
         when(cabinet.getAdmin()).thenReturn(adminUser);
         when(cabinetRepository.findById(cabinetId)).thenReturn(Optional.of(cabinet));

@@ -1,6 +1,6 @@
 package com.OS.ClinicOs.admin.api;
 
-import com.OS.ClinicOs.abonnement.Entity.Enum.StatusAbonnement;
+import com.OS.ClinicOs.abonnement.entity.Enum.StatusAbonnement;
 import com.OS.ClinicOs.admin.dto.AdminAbonnementResponse;
 import com.OS.ClinicOs.admin.dto.AdminPlanResponse;
 import com.OS.ClinicOs.admin.services.AdminAbonnementService;

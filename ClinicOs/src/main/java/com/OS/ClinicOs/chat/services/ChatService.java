@@ -1,7 +1,7 @@
 package com.OS.ClinicOs.chat.services;
 
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
-import com.OS.ClinicOs.cabinet.Repository.CabinetRepository;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
+import com.OS.ClinicOs.cabinet.repository.CabinetRepository;
 import com.OS.ClinicOs.chat.Dto.ConversationResponse;
 import com.OS.ClinicOs.chat.Dto.MessagePageResponse;
 import com.OS.ClinicOs.chat.Dto.MessageResponse;
@@ -12,17 +12,17 @@ import com.OS.ClinicOs.chat.Entity.Message;
 import com.OS.ClinicOs.chat.Repository.ConversationLectureRepository;
 import com.OS.ClinicOs.chat.Repository.ConversationRepository;
 import com.OS.ClinicOs.chat.Repository.MessageRepository;
-import com.OS.ClinicOs.medecin.Repository.MedecinRepository;
-import com.OS.ClinicOs.patient.Entity.Patient;
-import com.OS.ClinicOs.patient.Repository.PatientRepository;
-import com.OS.ClinicOs.renezvous.Entity.Rendezvous;
-import com.OS.ClinicOs.renezvous.Repository.RendezvousRepository;
-import com.OS.ClinicOs.secretaire.Repository.SecretaireRepository;
+import com.OS.ClinicOs.medecin.repository.MedecinRepository;
+import com.OS.ClinicOs.patient.entity.Patient;
+import com.OS.ClinicOs.patient.repository.PatientRepository;
+import com.OS.ClinicOs.renezvous.entity.Rendezvous;
+import com.OS.ClinicOs.renezvous.repository.RendezvousRepository;
+import com.OS.ClinicOs.secretaire.repository.SecretaireRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.AccesInterditException;
 import com.OS.ClinicOs.shared.exception.exception_per.PersonnelleException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
-import com.OS.ClinicOs.user.Entity.User;
+import com.OS.ClinicOs.user.entity.Enum.Role;
+import com.OS.ClinicOs.user.entity.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -369,7 +369,8 @@ public class ChatService {
             List<Conversation> conversations,
             User user,
             Patient patient
-    ) {
+    ){
+
         List<Conversation> triees = new ArrayList<>(conversations);
         triees.sort(Comparator.comparing(
                 Conversation::getDernierMessageAt,
@@ -387,6 +388,8 @@ public class ChatService {
 
         String titre;
         String sousTitre;
+
+
         if (patient != null) {
             titre = switch (conversation.getType()) {
                 case PATIENT_MEDECIN -> "Equipe medicale";

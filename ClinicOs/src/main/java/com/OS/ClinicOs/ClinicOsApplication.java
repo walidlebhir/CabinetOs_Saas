@@ -11,6 +11,9 @@ import com.OS.ClinicOs.shared.config.FileStorageProperties;
 public class ClinicOsApplication {
 
 	public static void main(String[] args) {
+
 		SpringApplication.run(ClinicOsApplication.class, args);
 	}
+
+
 }

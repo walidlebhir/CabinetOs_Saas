@@ -1,13 +1,13 @@
 package com.OS.ClinicOs.authentification;
 
-import com.OS.ClinicOs.Security.Jwt.JwtService;
-import com.OS.ClinicOs.authentification.Dto.AdminRegisterRequest;
-import com.OS.ClinicOs.authentification.Services.AdminRegister;
-import com.OS.ClinicOs.medecin.Entity.Medecin;
-import com.OS.ClinicOs.medecin.Repository.MedecinRepository;
+import com.OS.ClinicOs.Security.jwt.JwtService;
+import com.OS.ClinicOs.authentification.dto.AdminRegisterRequest;
+import com.OS.ClinicOs.authentification.services.AdminRegister;
+import com.OS.ClinicOs.medecin.entity.Medecin;
+import com.OS.ClinicOs.medecin.repository.MedecinRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.AccountExisteException;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -56,6 +56,7 @@ class AdminRegisterTest {
         assertEquals("jwt-token", result);
         verify(medecinRepository).save(any(Medecin.class));
         verify(userRepository).save(any(User.class));
+
     }
 
     @Test

@@ -1,8 +1,8 @@
 package com.OS.ClinicOs.chat.Entity;
 
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
 import com.OS.ClinicOs.chat.Entity.Enum.TypeConversation;
-import com.OS.ClinicOs.patient.Entity.Patient;
+import com.OS.ClinicOs.patient.entity.Patient;
 import com.OS.ClinicOs.shared.entity.SoftDeletableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

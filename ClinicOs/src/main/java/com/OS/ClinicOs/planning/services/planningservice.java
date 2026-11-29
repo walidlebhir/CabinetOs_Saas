@@ -2,7 +2,7 @@ package com.OS.ClinicOs.planning.services;
 
 import com.OS.ClinicOs.audit.Infra.Entity.Enum.Action;
 import com.OS.ClinicOs.audit.annotation.Audit;
-import com.OS.ClinicOs.medecin.Entity.Medecin;
+import com.OS.ClinicOs.medecin.entity.Medecin;
 import com.OS.ClinicOs.planning.dto.IndisponibiliteResponse;
 import com.OS.ClinicOs.planning.dto.DisponibiliteResponse;
 import com.OS.ClinicOs.planning.dto.PlanningRequest;

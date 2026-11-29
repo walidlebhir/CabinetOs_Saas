@@ -1,6 +1,6 @@
 package com.OS.ClinicOs.admin.dto;
 
-import com.OS.ClinicOs.abonnement.Entity.Enum.StatusAbonnement;
+import com.OS.ClinicOs.abonnement.entity.Enum.StatusAbonnement;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

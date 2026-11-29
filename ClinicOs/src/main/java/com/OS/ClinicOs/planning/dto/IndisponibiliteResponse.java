@@ -1,6 +1,6 @@
 package com.OS.ClinicOs.planning.dto;
 
-import com.OS.ClinicOs.planning.Entity.Enum.TypeIndisponibility;
+import com.OS.ClinicOs.planning.entity.Enum.TypeIndisponibility;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

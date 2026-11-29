@@ -1,12 +1,12 @@
 package com.OS.ClinicOs.notification;
 
-import com.OS.ClinicOs.notification.Dto.NotificationCreateRequest;
-import com.OS.ClinicOs.notification.Dto.NotificationResponse;
+import com.OS.ClinicOs.notification.dto.NotificationCreateRequest;
+import com.OS.ClinicOs.notification.dto.NotificationResponse;
 import com.OS.ClinicOs.notification.api.NotificationController;
 import com.OS.ClinicOs.notification.services.NotificationService;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

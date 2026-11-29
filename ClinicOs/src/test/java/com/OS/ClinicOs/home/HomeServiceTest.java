@@ -1,15 +1,15 @@
 package com.OS.ClinicOs.home;
 
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
-import com.OS.ClinicOs.cabinet.Repository.CabinetRepository;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
+import com.OS.ClinicOs.cabinet.repository.CabinetRepository;
 import com.OS.ClinicOs.home.dto.CabinetDetailResponse;
 import com.OS.ClinicOs.home.dto.CabinetHomeResponse;
 import com.OS.ClinicOs.home.dto.MedecinProfilDetailResponse;
 import com.OS.ClinicOs.home.services.HomeService;
-import com.OS.ClinicOs.medecin.Entity.Medecin;
-import com.OS.ClinicOs.medecin.Repository.MedecinRepository;
-import com.OS.ClinicOs.planning.Entity.Disponibilite_Medcin;
-import com.OS.ClinicOs.planning.Repository.DisponibiliteRepository;
+import com.OS.ClinicOs.medecin.entity.Medecin;
+import com.OS.ClinicOs.medecin.repository.MedecinRepository;
+import com.OS.ClinicOs.planning.entity.Disponibilite_Medcin;
+import com.OS.ClinicOs.planning.repository.DisponibiliteRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

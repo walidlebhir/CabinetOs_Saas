@@ -1,7 +1,7 @@
 package com.OS.ClinicOs.patient.Api;
 
-import com.OS.ClinicOs.patient.Dto.PatientAccountRequest;
-import com.OS.ClinicOs.patient.Dto.PatientAccountResponse;
+import com.OS.ClinicOs.patient.dto.PatientAccountRequest;
+import com.OS.ClinicOs.patient.dto.PatientAccountResponse;
 import com.OS.ClinicOs.patient.Services.PatientService;
 import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;

@@ -1,10 +1,10 @@
 package com.OS.ClinicOs.user;
 
 import com.OS.ClinicOs.shared.exception.exception_per.PersonnelleException;
-import com.OS.ClinicOs.user.Api.AccountController;
-import com.OS.ClinicOs.user.Api.UserAdminController;
-import com.OS.ClinicOs.user.Dto.ChangePasswordRequest;
-import com.OS.ClinicOs.user.Services.AcountService;
+import com.OS.ClinicOs.user.api.AccountController;
+import com.OS.ClinicOs.user.api.UserAdminController;
+import com.OS.ClinicOs.user.dto.ChangePasswordRequest;
+import com.OS.ClinicOs.user.services.AcountService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

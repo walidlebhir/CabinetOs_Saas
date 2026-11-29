@@ -1,9 +1,9 @@
 package com.OS.ClinicOs.audit;
 
-import com.OS.ClinicOs.audit.Api.AuditApi;
+import com.OS.ClinicOs.audit.api.AuditApi;
 import com.OS.ClinicOs.audit.Infra.Entity.AuditLog;
 import com.OS.ClinicOs.audit.Infra.Entity.Enum.Action;
-import com.OS.ClinicOs.audit.Services.AuditService;
+import com.OS.ClinicOs.audit.services.AuditService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

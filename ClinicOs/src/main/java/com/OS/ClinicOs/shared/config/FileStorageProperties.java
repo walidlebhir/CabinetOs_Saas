@@ -9,5 +9,5 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "app.upload")
 public class FileStorageProperties {
     private String dir = "uploads";
-    private String baseUrl = "http://localhost:8081";
+    private String baseUrl = "http://localhost:8080";
 }

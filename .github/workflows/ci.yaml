@@ -1,16 +1,20 @@
-name: Backend CI
+name: CI
 
 on:
-  push:
-    branches: [main]
+  workflow_call:
   pull_request:
     branches: [main]
 
 permissions:
   contents: read
 
+# build + test + autocompile
+
+
 jobs:
-  build_and_test:
+
+  backend:
+    name: Backend — build & tests
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -30,3 +34,61 @@ jobs:
 
       - name: Build and test backend
         run: bash mvnw -B clean verify
+
+
+  frontend:
+    name: Frontend — lint & build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cabinetOs_Ui/web_app
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: cabinetOs_Ui/web_app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_API_BASE_URL: http://localhost:8081
+        run: npm run build
+
+  terraform:
+    name: Infrastructure — fmt & validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '~> 1.6'
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive infrastructure
+
+      - name: Validate root module
+        working-directory: infrastructure
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+
+      - name: Validate bootstrap module
+        working-directory: infrastructure/bootstrap
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate

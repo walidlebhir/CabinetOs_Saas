@@ -1,13 +1,13 @@
 package com.OS.ClinicOs.authentification.api.Controllers;
 
 
-import com.OS.ClinicOs.authentification.Dto.AdminRegisterRequest;
-import com.OS.ClinicOs.authentification.Dto.LoginRequest;
-import com.OS.ClinicOs.authentification.Dto.LoginResponse;
-import com.OS.ClinicOs.authentification.Dto.RefreshRequest;
-import com.OS.ClinicOs.authentification.Dto.RegisterRequest;
-import com.OS.ClinicOs.authentification.Services.AdminRegister;
-import com.OS.ClinicOs.authentification.Services.AuthentificationService;
+import com.OS.ClinicOs.authentification.dto.AdminRegisterRequest;
+import com.OS.ClinicOs.authentification.dto.LoginRequest;
+import com.OS.ClinicOs.authentification.dto.LoginResponse;
+import com.OS.ClinicOs.authentification.dto.RefreshRequest;
+import com.OS.ClinicOs.authentification.dto.RegisterRequest;
+import com.OS.ClinicOs.authentification.services.AdminRegister;
+import com.OS.ClinicOs.authentification.services.AuthentificationService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;

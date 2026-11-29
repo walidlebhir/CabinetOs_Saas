@@ -1,15 +1,15 @@
 package com.OS.ClinicOs.cabinet;
 
-import com.OS.ClinicOs.cabinet.Dto.CabinetRequestDto;
-import com.OS.ClinicOs.cabinet.Dto.CabinetResponse;
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
-import com.OS.ClinicOs.cabinet.Entity.Enum.Status;
-import com.OS.ClinicOs.cabinet.Repository.CabinetRepository;
-import com.OS.ClinicOs.cabinet.Services.CabinetConfigService;
-import com.OS.ClinicOs.medecin.Repository.MedecinRepository;
+import com.OS.ClinicOs.cabinet.dto.CabinetRequestDto;
+import com.OS.ClinicOs.cabinet.dto.CabinetResponse;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
+import com.OS.ClinicOs.cabinet.entity.Enum.Status;
+import com.OS.ClinicOs.cabinet.repository.CabinetRepository;
+import com.OS.ClinicOs.cabinet.service.CabinetConfigService;
+import com.OS.ClinicOs.medecin.repository.MedecinRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -175,7 +175,7 @@ class CabinetConfigServiceTest {
 
     @Test
     void createNewCabinet_rattacheLeMedecinSiAbsentDeCabinet() {
-        com.OS.ClinicOs.medecin.Entity.Medecin medecin = mock(com.OS.ClinicOs.medecin.Entity.Medecin.class);
+        com.OS.ClinicOs.medecin.entity.Medecin medecin = mock(com.OS.ClinicOs.medecin.entity.Medecin.class);
         UUID medecinId = UUID.randomUUID();
         when(medecin.getId()).thenReturn(medecinId);
         when(medecin.getCabinet()).thenReturn(null);

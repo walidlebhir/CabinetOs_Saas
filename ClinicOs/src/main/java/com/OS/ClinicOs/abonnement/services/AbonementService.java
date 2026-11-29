@@ -1,30 +1,31 @@
 package com.OS.ClinicOs.abonnement.services;
 
 
-import com.OS.ClinicOs.abonnement.Dto.AbonnementMessageResponse;
-import com.OS.ClinicOs.abonnement.Dto.AbonnementResponse;
-import com.OS.ClinicOs.abonnement.Dto.ChangerPlanRequest;
-import com.OS.ClinicOs.abonnement.Dto.PaiementResponse;
-import com.OS.ClinicOs.abonnement.Dto.PlanAbonnementResponse;
-import com.OS.ClinicOs.abonnement.Dto.QuotaUsageResponse;
-import com.OS.ClinicOs.abonnement.Entity.Abonnement;
-import com.OS.ClinicOs.abonnement.Entity.Paiement;
-import com.OS.ClinicOs.abonnement.Entity.Plan_Abonnement;
-import com.OS.ClinicOs.abonnement.Entity.Enum.Periode;
-import com.OS.ClinicOs.abonnement.Entity.Enum.StatusAbonnement;
-import com.OS.ClinicOs.abonnement.Entity.Enum.StatusPayement;
-import com.OS.ClinicOs.abonnement.Repository.AbonnementRepository;
-import com.OS.ClinicOs.abonnement.Repository.PaiementRepository;
-import com.OS.ClinicOs.abonnement.Repository.PlanAbonnementRepository;
-import com.OS.ClinicOs.cabinet.Entity.Cabinet;
-import com.OS.ClinicOs.cabinet.Repository.CabinetRepository;
-import com.OS.ClinicOs.renezvous.Repository.RendezvousRepository;
-import com.OS.ClinicOs.secretaire.Repository.SecretaireRepository;
+import com.OS.ClinicOs.abonnement.dto.AbonnementMessageResponse;
+import com.OS.ClinicOs.abonnement.dto.AbonnementResponse;
+import com.OS.ClinicOs.abonnement.dto.ChangerPlanRequest;
+import com.OS.ClinicOs.abonnement.dto.PaiementResponse;
+import com.OS.ClinicOs.abonnement.dto.PlanAbonnementResponse;
+import com.OS.ClinicOs.abonnement.dto.QuotaUsageResponse;
+import com.OS.ClinicOs.abonnement.entity.Abonnement;
+import com.OS.ClinicOs.abonnement.entity.Paiement;
+import com.OS.ClinicOs.abonnement.entity.Plan_Abonnement;
+import com.OS.ClinicOs.abonnement.entity.Enum.Periode;
+import com.OS.ClinicOs.abonnement.entity.Enum.StatusAbonnement;
+import com.OS.ClinicOs.abonnement.entity.Enum.StatusPayement;
+import com.OS.ClinicOs.abonnement.tool.Mapper;
+import com.OS.ClinicOs.abonnement.repository.AbonnementRepository;
+import com.OS.ClinicOs.abonnement.repository.PaiementRepository;
+import com.OS.ClinicOs.abonnement.repository.PlanAbonnementRepository;
+import com.OS.ClinicOs.cabinet.entity.Cabinet;
+import com.OS.ClinicOs.cabinet.repository.CabinetRepository;
+import com.OS.ClinicOs.renezvous.repository.RendezvousRepository;
+import com.OS.ClinicOs.secretaire.repository.SecretaireRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.RegleMetierException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.entity.Enum.Role;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,6 +37,14 @@ import java.util.List;
 import java.util.UUID;
 
 
+/**
+ * Manage metie abonement :
+ * --> plan
+ * --> abonement ca depent le cout de consomation des services
+ * --> quota de consomation des token et service
+
+ */
+
 @Service
 public class AbonementService {
 
@@ -46,6 +55,7 @@ public class AbonementService {
     private final UserRepository userRepository;
     private final SecretaireRepository secretaireRepository;
     private final RendezvousRepository rendezvousRepository;
+    private final Mapper mapper;
 
     private static final String DEVISE = "MAD";
     private static final String CODE_PLAN_GRATUIT = "GRATUIT";
@@ -57,7 +67,8 @@ public class AbonementService {
             CabinetRepository cabinetRepository,
             UserRepository userRepository,
             SecretaireRepository secretaireRepository,
-            RendezvousRepository rendezvousRepository
+            RendezvousRepository rendezvousRepository,
+            Mapper mapper
     ){
         this.abonnementRepository = abonnementRepository;
         this.planAbonnementRepository = planAbonnementRepository;
@@ -66,6 +77,7 @@ public class AbonementService {
         this.userRepository = userRepository;
         this.secretaireRepository = secretaireRepository;
         this.rendezvousRepository = rendezvousRepository;
+        this.mapper = mapper;
     }
 
     // lister les plans disponibles publiquement :
@@ -73,17 +85,19 @@ public class AbonementService {
     public List<PlanAbonnementResponse> getPlansActifs(){
         return this.planAbonnementRepository.findAllByActifTrueOrderByPrixMensuelAsc()
                 .stream()
-                .map(this::toPlanResponse)
+                .map(mapper::toPlanResponse)
                 .toList() ;
     }
 
     // consulter l'abonnement d'un cabinet :
     @Transactional(readOnly = true)
     public AbonnementResponse getAbonnementParCabinet(UUID cabinetId , UserDetails userConnecte){
+
         Cabinet cabinet = this.getCabinetAutorise(cabinetId , userConnecte) ;
         Abonnement abonnement = this.abonnementRepository.findByCabinet_Id(cabinet.getId())
                 .orElseThrow(() -> new RessourceNotFoundException("aucun abonnement pour ce cabinet ")) ;
-        return this.toResponse(abonnement) ;
+        return mapper.toResponse(abonnement) ;
+
     }
 
     // lister les factures d'un cabinet :
@@ -92,7 +106,7 @@ public class AbonementService {
         Cabinet cabinet = this.getCabinetAutorise(cabinetId , userConnecte) ;
         return this.paiementRepository.findAllByCabinet_IdOrderByDatePaiementDesc(cabinet.getId())
                 .stream()
-                .map(this::toPaiementResponse)
+                .map(mapper::toPaiementResponse)
                 .toList() ;
     }
 
@@ -119,7 +133,7 @@ public class AbonementService {
 
         this.abonnementRepository.save(abonnement) ;
 
-        return this.toResponse(abonnement) ;
+        return mapper.toResponse(abonnement) ;
     }
 
 
@@ -157,7 +171,7 @@ public class AbonementService {
             this.enregistrerPaiement(abonnement , cabinet , montant , now) ;
         }
 
-        return this.toResponse(abonnement) ;
+        return mapper.toResponse(abonnement) ;
     }
 
     // suspendre l'abonnement (impaye) :
@@ -167,7 +181,7 @@ public class AbonementService {
         this.verifierTransition(abonnement , StatusAbonnement.SUSPENDU) ;
         abonnement.setStatus(StatusAbonnement.SUSPENDU) ;
         this.abonnementRepository.save(abonnement) ;
-        return this.toResponse(abonnement) ;
+        return mapper.toResponse(abonnement) ;
     }
 
     // reactiver un abonnement suspendu :
@@ -181,7 +195,7 @@ public class AbonementService {
 
         abonnement.setStatus(StatusAbonnement.ACTIF) ;
         this.abonnementRepository.save(abonnement) ;
-        return this.toResponse(abonnement) ;
+        return mapper.toResponse(abonnement) ;
     }
 
     // resilier l'abonnement a la fin de la periode en cours :
@@ -207,7 +221,7 @@ public class AbonementService {
         abonnement.setStatus(StatusAbonnement.EXPIRE) ;
         abonnement.setProchainFacturation(null) ;
         this.abonnementRepository.save(abonnement) ;
-        return this.toResponse(abonnement) ;
+        return mapper.toResponse(abonnement) ;
     }
 
     // verifier que le cabinet respecte les quotas de son plan :
@@ -249,7 +263,7 @@ public class AbonementService {
         Cabinet cabinet = this.getCabinetAutorise(cabinetId , userConnecte) ;
         return this.abonnementRepository.findAllByCabinet_IdOrderByCreatedAtDesc(cabinet.getId())
                 .stream()
-                .map(this::toResponse)
+                .map(mapper::toResponse)
                 .toList() ;
     }
 
@@ -362,51 +376,4 @@ public class AbonementService {
         return cabinet ;
     }
 
-    private AbonnementResponse toResponse(Abonnement abonnement){
-        Plan_Abonnement plan = abonnement.getPlan() ;
-        BigDecimal montant = plan != null ? plan.getPrixMensuel() : null ;
-
-        return new AbonnementResponse(
-                abonnement.getId() ,
-                abonnement.getCabinet() != null ? abonnement.getCabinet().getId() : null ,
-                plan != null ? plan.getCode() : null ,
-                plan != null ? plan.getName() : null ,
-                abonnement.getStatus() ,
-                montant ,
-                DEVISE ,
-                abonnement.getDateDebut() ,
-                abonnement.getDateFin() ,
-                abonnement.getDateAnnulation() ,
-                abonnement.getProchainFacturation()
-        ) ;
-    }
-
-    private PlanAbonnementResponse toPlanResponse(Plan_Abonnement plan){
-        return new PlanAbonnementResponse(
-                plan.getId() ,
-                plan.getCode() ,
-                plan.getName() ,
-                plan.getDescription() ,
-                plan.getPrixMensuel() ,
-                plan.getPrixAnnuel() ,
-                plan.getMaxSecretaires() ,
-                plan.getMaxPatients() ,
-                plan.getMaxRdvMensuels() ,
-                plan.getFonctionnalites() ,
-                plan.isActif()
-        ) ;
-    }
-
-    private PaiementResponse toPaiementResponse(Paiement paiement){
-        return new PaiementResponse(
-                paiement.getId() ,
-                paiement.getAbonnement() != null ? paiement.getAbonnement().getId() : null ,
-                paiement.getCabinet() != null ? paiement.getCabinet().getId() : null ,
-                paiement.getStripePaymentId() ,
-                paiement.getMontant() ,
-                paiement.getDevis() ,
-                paiement.getStatus() ,
-                paiement.getDatePaiement()
-        ) ;
-    }
 }

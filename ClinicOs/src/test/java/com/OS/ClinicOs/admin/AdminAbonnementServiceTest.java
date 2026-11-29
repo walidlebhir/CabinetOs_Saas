@@ -1,15 +1,15 @@
 package com.OS.ClinicOs.admin;
 
-import com.OS.ClinicOs.abonnement.Entity.Abonnement;
-import com.OS.ClinicOs.abonnement.Entity.Enum.StatusAbonnement;
-import com.OS.ClinicOs.abonnement.Repository.AbonnementRepository;
-import com.OS.ClinicOs.abonnement.Repository.PaiementRepository;
-import com.OS.ClinicOs.abonnement.Repository.PlanAbonnementRepository;
+import com.OS.ClinicOs.abonnement.entity.Abonnement;
+import com.OS.ClinicOs.abonnement.entity.Enum.StatusAbonnement;
+import com.OS.ClinicOs.abonnement.repository.AbonnementRepository;
+import com.OS.ClinicOs.abonnement.repository.PaiementRepository;
+import com.OS.ClinicOs.abonnement.repository.PlanAbonnementRepository;
 import com.OS.ClinicOs.admin.dto.AdminAbonnementResponse;
 import com.OS.ClinicOs.admin.dto.AdminPlanResponse;
 import com.OS.ClinicOs.admin.services.AdminAbonnementService;
 import com.OS.ClinicOs.admin.services.SuperAdminGuard;
-import com.OS.ClinicOs.abonnement.Entity.Plan_Abonnement;
+import com.OS.ClinicOs.abonnement.entity.Plan_Abonnement;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -41,6 +41,8 @@ class AdminAbonnementServiceTest {
     @Mock private PaiementRepository paiementRepository;
     @Mock private PlanAbonnementRepository planAbonnementRepository;
     @Mock private SuperAdminGuard superAdminGuard;
+
+
 
     private AdminAbonnementService service;
     private UserDetails userConnecte;

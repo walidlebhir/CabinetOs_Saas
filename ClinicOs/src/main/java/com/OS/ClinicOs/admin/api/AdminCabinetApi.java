@@ -5,7 +5,8 @@ import com.OS.ClinicOs.admin.dto.AdminCabinetResponse;
 import com.OS.ClinicOs.admin.dto.AdminDashboardResponse;
 import com.OS.ClinicOs.admin.services.AdminCabinetService;
 import com.OS.ClinicOs.admin.services.AdminDashboardService;
-import com.OS.ClinicOs.cabinet.Entity.Enum.Status;
+import com.OS.ClinicOs.cabinet.entity.Enum.Status;
+import com.OS.ClinicOs.shared.dto.PageResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -64,6 +65,20 @@ public class AdminCabinetApi {
             @AuthenticationPrincipal UserDetails userConnecte
     ){
         return this.adminCabinetService.searchCabinets(statut , ville , specialite , recherche , userConnecte) ;
+    }
+
+    @GetMapping("/page")
+    public PageResponse<AdminCabinetResponse> searchCabinetsPage(
+            @RequestParam(required = false) Status statut ,
+            @RequestParam(required = false) String ville ,
+            @RequestParam(required = false) String specialite ,
+            @RequestParam(required = false) String recherche ,
+            @RequestParam(defaultValue = "0") int page ,
+            @RequestParam(defaultValue = "20") int size ,
+            @AuthenticationPrincipal UserDetails userConnecte
+    ){
+        return this.adminCabinetService.searchCabinetsPage(
+                statut , ville , specialite , recherche , page , size , userConnecte);
     }
 
     // fiche complete d'un cabinet :

@@ -1,11 +1,11 @@
 package com.OS.ClinicOs.authentification;
 
-import com.OS.ClinicOs.authentification.Dto.AdminRegisterRequest;
-import com.OS.ClinicOs.authentification.Dto.LoginRequest;
-import com.OS.ClinicOs.authentification.Dto.LoginResponse;
-import com.OS.ClinicOs.authentification.Dto.RegisterRequest;
-import com.OS.ClinicOs.authentification.Services.AdminRegister;
-import com.OS.ClinicOs.authentification.Services.AuthentificationService;
+import com.OS.ClinicOs.authentification.dto.AdminRegisterRequest;
+import com.OS.ClinicOs.authentification.dto.LoginRequest;
+import com.OS.ClinicOs.authentification.dto.LoginResponse;
+import com.OS.ClinicOs.authentification.dto.RegisterRequest;
+import com.OS.ClinicOs.authentification.services.AdminRegister;
+import com.OS.ClinicOs.authentification.services.AuthentificationService;
 import com.OS.ClinicOs.authentification.api.Controllers.AuthController;
 import jakarta.servlet.http.HttpServletRequest;
 import org.junit.jupiter.api.BeforeEach;

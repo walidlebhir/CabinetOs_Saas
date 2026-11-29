@@ -3,8 +3,8 @@ package com.OS.ClinicOs.audit;
 import com.OS.ClinicOs.audit.Infra.Entity.AuditLog;
 import com.OS.ClinicOs.audit.Infra.Entity.Enum.Action;
 import com.OS.ClinicOs.audit.Infra.Repository.AuditLogRepository;
-import com.OS.ClinicOs.audit.Services.AuditService;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.audit.services.AuditService;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -100,7 +100,7 @@ class AuditServiceTest {
         when(authentication.getPrincipal()).thenReturn("medecin@test.com");
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        com.OS.ClinicOs.user.Entity.User user = mock(com.OS.ClinicOs.user.Entity.User.class);
+        com.OS.ClinicOs.user.entity.User user = mock(com.OS.ClinicOs.user.entity.User.class);
         when(userRepository.findByEmailAndDeletedAtIsNull("medecin@test.com")).thenReturn(user);
         when(auditLogRepository.save(any(AuditLog.class))).thenAnswer(invocation -> invocation.getArgument(0));
 

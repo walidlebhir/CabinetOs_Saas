@@ -1,19 +1,22 @@
 package com.OS.ClinicOs.patient.Services;
 
-import com.OS.ClinicOs.patient.Dto.PatientAccountRequest;
-import com.OS.ClinicOs.patient.Dto.PatientAccountResponse;
-import com.OS.ClinicOs.patient.Dto.PatientInfoRequest;
-import com.OS.ClinicOs.patient.Dto.PatientResponse;
-import com.OS.ClinicOs.patient.Entity.Patient;
-import com.OS.ClinicOs.patient.Repository.PatientRepository;
+import com.OS.ClinicOs.patient.dto.PatientAccountRequest;
+import com.OS.ClinicOs.patient.dto.PatientAccountResponse;
+import com.OS.ClinicOs.patient.dto.PatientInfoRequest;
+import com.OS.ClinicOs.patient.dto.PatientResponse;
+import com.OS.ClinicOs.patient.entity.Patient;
+import com.OS.ClinicOs.patient.repository.PatientRepository;
+import com.OS.ClinicOs.shared.dto.PageResponse;
 import com.OS.ClinicOs.shared.email.EmailService;
 import com.OS.ClinicOs.shared.exception.exception_per.AccountExisteException;
 import com.OS.ClinicOs.shared.exception.exception_per.PersonnelleException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
+import com.OS.ClinicOs.shared.pagination.PageRequestFactory;
+import com.OS.ClinicOs.shared.pagination.PageResponseFactory;
 import com.OS.ClinicOs.shared.utils.PasswordGenerator;
-import com.OS.ClinicOs.user.Entity.Enum.Role;
-import com.OS.ClinicOs.user.Entity.User;
-import com.OS.ClinicOs.user.Repository.UserRepository;
+import com.OS.ClinicOs.user.entity.Enum.Role;
+import com.OS.ClinicOs.user.entity.User;
+import com.OS.ClinicOs.user.repository.UserRepository;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -174,6 +177,17 @@ public class PatientService {
                 .stream()
                 .map(this::mapToResponse)
                 .toList();
+    }
+
+    /** Variante paginee de la recherche patients (page en base 0). */
+    public PageResponse<PatientResponse> rechercherPatientsPage(String recherche, int page, int size) {
+        String terme = recherche == null ? "" : recherche.trim();
+        if (terme.length() < 2) {
+            return PageResponseFactory.empty(page, size);
+        }
+        return PageResponse.of(this.patientrepository
+                        .searchParNomOuEmailPage(terme, PageRequestFactory.of(page, size)))
+                .map(this::mapToResponse);
     }
 
     /**
