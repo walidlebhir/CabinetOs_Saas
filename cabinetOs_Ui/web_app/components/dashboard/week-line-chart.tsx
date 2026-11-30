@@ -74,13 +74,13 @@ export function WeekLineChart({
               <CartesianGrid
                 vertical={false}
                 strokeDasharray="3 4"
-                stroke="#E3ECEA"
+                stroke="#dce6f2"
               />
               <XAxis
                 dataKey="label"
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 11, fill: "#7F8C8D" }}
+                tick={{ fontSize: 11, fill: "#647a93" }}
               />
               <YAxis hide domain={[0, "dataMax + 2"]} />
               <Tooltip content={<PointTooltip />} cursor={false} />
@@ -88,9 +88,9 @@ export function WeekLineChart({
               <Line
                 type="monotone"
                 dataKey="value"
-                stroke="#117A65"
+                stroke="#0759c9"
                 strokeWidth={2.5}
-                dot={{ r: 3, fill: "#117A65", strokeWidth: 0 }}
+                dot={{ r: 3, fill: "#0759c9", strokeWidth: 0 }}
                 activeDot={{ r: 5, strokeWidth: 2, stroke: "#ffffff" }}
               />
             </LineChart>

@@ -19,12 +19,12 @@ export function Logo({ dark = false, className }: LogoProps) {
             dark ? "text-white" : "text-medos-navy"
           )}
         >
-          Med<span className="text-medos-teal">OS</span>
+          Med<span className={dark ? "text-[#65d9eb]" : "text-medos-teal"}>OS</span>
         </span>
         <span
           className={cn(
             "mt-1 text-[10px] font-medium uppercase tracking-[0.14em]",
-            dark ? "text-[#C8E8DF]/70" : "text-medos-slate"
+            dark ? "text-[#d4e9ff]/70" : "text-medos-slate"
           )}
         >
           Medical Operating System

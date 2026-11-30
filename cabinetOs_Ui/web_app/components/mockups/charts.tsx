@@ -49,8 +49,8 @@ export function AreaChart({ data, labels, id = "medos-area" }: AreaChartProps) {
     >
       <defs>
         <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2FAF96" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#2FAF96" stopOpacity="0" />
+          <stop offset="0%" stopColor="#20bfd3" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#20bfd3" stopOpacity="0" />
         </linearGradient>
       </defs>
       {[0.25, 0.5, 0.75, 1].map((t) => (
@@ -86,7 +86,7 @@ export function AreaChart({ data, labels, id = "medos-area" }: AreaChartProps) {
       ))}
       {labels.map((label, i) => (
         <text
-          key={label}
+          key={`${label}-${i}`}
           x={paddingX + i * stepX}
           y={height - 8}
           textAnchor="middle"
@@ -125,7 +125,7 @@ export function BarChart({ data, labels }: BarChartProps) {
         const x = gap + i * (barWidth + gap);
         return (
           <rect
-            key={labels[i]}
+            key={`${labels[i]}-${i}`}
             x={x}
             y={baseline - h}
             width={barWidth}
@@ -138,7 +138,7 @@ export function BarChart({ data, labels }: BarChartProps) {
       })}
       {labels.map((label, i) => (
         <text
-          key={label}
+          key={`${label}-${i}`}
           x={gap + i * (barWidth + gap) + barWidth / 2}
           y={height - 8}
           textAnchor="middle"

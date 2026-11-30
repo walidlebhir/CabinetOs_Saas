@@ -29,7 +29,7 @@ export function DashboardPageHeader({
   return (
     <header
       className={cn(
-        "flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between",
+        "medical-page-header flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between",
         className
       )}
     >

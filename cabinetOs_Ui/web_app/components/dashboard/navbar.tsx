@@ -124,7 +124,7 @@ export function DashboardNavbar({
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-medos-line bg-white/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+    <header className="medical-dashboard-navbar sticky top-0 z-30 flex h-20 items-center gap-3 border-b border-medos-line bg-card/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
       <button
         type="button"
         aria-label="Ouvrir le menu"

@@ -18,7 +18,7 @@ export function NewsletterForm() {
 
   if (subscribed) {
     return (
-      <div className="flex min-h-[3.75rem] items-center justify-center gap-2 rounded-xl bg-[#ffffff] px-4 py-3 text-sm font-semibold text-[#0E6655] shadow-lg shadow-black/10">
+      <div className="flex min-h-[3.75rem] items-center justify-center gap-2 rounded-xl bg-[#ffffff] px-4 py-3 text-sm font-semibold text-[#06449a] shadow-lg shadow-black/10">
         <CheckCircle2 className="h-4 w-4" />
         Merci, votre inscription est confirmée.
       </div>
@@ -46,7 +46,7 @@ export function NewsletterForm() {
       />
       <button
         type="submit"
-        className="h-11 shrink-0 rounded-lg bg-[#0B1F1B] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#15342D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="h-11 shrink-0 rounded-lg bg-[#062b65] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#103e78] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         S&rsquo;abonner
       </button>

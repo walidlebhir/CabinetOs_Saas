@@ -66,10 +66,10 @@ export function PlatformSection() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2 xl:gap-16">
           <div>
-            <div className="group relative overflow-hidden rounded-[2rem] border border-border bg-card p-2 shadow-[0_30px_80px_-40px_rgba(11,31,27,0.45)]">
+            <div className="group relative overflow-hidden rounded-[2rem] border border-border bg-card p-2 shadow-[0_30px_80px_-40px_rgba(6,43,101,0.45)]">
               <div className="relative max-h-[24rem] overflow-hidden rounded-[1.5rem] sm:max-h-[30rem] lg:max-h-none">
                 <DashboardMockup />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F1B]/85 via-[#0B1F1B]/15 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#062b65]/85 via-[#062b65]/15 to-transparent" />
 
                 <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-[10px] font-semibold text-white backdrop-blur-md">
                   Aperçu interactif
@@ -129,7 +129,7 @@ export function PlatformSection() {
                   key={kpi.label}
                   className="group rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-medos-teal/30 hover:shadow-md"
                 >
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-medos-teal/10 text-medos-teal-dark transition-colors group-hover:bg-medos-teal group-hover:text-white dark:text-medos-teal dark:group-hover:text-[#041613]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-medos-teal/10 text-medos-teal-dark transition-colors group-hover:bg-medos-teal group-hover:text-white dark:text-medos-teal dark:group-hover:text-[#06182e]">
                     <kpi.icon className="h-4 w-4" />
                   </span>
                   <p className="mt-4 text-3xl font-bold tracking-tight text-foreground">

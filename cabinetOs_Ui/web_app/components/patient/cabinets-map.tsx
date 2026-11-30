@@ -3,18 +3,18 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import L from "leaflet";
-import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
+import { MapContainer, Marker, Popup, TileLayer, CircleMarker, useMap } from "react-leaflet";
 import { MapPin } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import type { CabinetHome } from "@/modules/home/schema/types";
 
-const TEAL = "#117A65";
-const NAVY = "#1C2833";
+const TEAL = "#0759c9";
+const NAVY = "#173453";
 
 function createPinIcon(color: string): L.DivIcon {
   return L.divIcon({
     className: "",
-    html: `<svg width="30" height="42" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 3px rgba(11,31,27,0.35));">
+    html: `<svg width="30" height="42" viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 3px rgba(6,43,101,0.35));">
       <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 24 12 24s12-15 12-24C24 5.4 18.6 0 12 0z" fill="${color}"/>
       <circle cx="12" cy="12" r="4.5" fill="#ffffff"/>
     </svg>`,
@@ -62,12 +62,24 @@ function MapController({ points, selectedId, markerRefs }: MapControllerProps) {
   return null;
 }
 
+function UserLocation({position}: {position: [number,number] | null}) {
+ const map=useMap();
+ useEffect(()=>{if(position)map.flyTo(position,12,{animate:!window.matchMedia("(prefers-reduced-motion: reduce)").matches});},[map,position]);
+ return position?<CircleMarker center={position} radius={8} pathOptions={{color:"#ffffff",fillColor:"#2563eb",fillOpacity:1,weight:3}}><Popup>Votre position approximative</Popup></CircleMarker>:null;
+}
+
 export default function CabinetsMap({
   points,
   selectedId,
+  detailBaseHref = "/espace-patient/cabinets",
+  userPosition = null,
+  allowScrollZoom = true,
 }: {
   points: CabinetHome[];
   selectedId: string | null;
+  detailBaseHref?: string;
+  userPosition?: [number, number] | null;
+  allowScrollZoom?: boolean;
 }) {
   const markerRefs = useRef<Map<string, L.Marker>>(new Map());
 
@@ -76,7 +88,7 @@ export default function CabinetsMap({
       <MapContainer
         center={[31.7917, -7.0926]}
         zoom={6}
-        scrollWheelZoom
+        scrollWheelZoom={allowScrollZoom}
         className="h-full w-full"
         attributionControl
       >
@@ -89,9 +101,12 @@ export default function CabinetsMap({
           selectedId={selectedId}
           markerRefs={markerRefs}
         />
+        <UserLocation position={userPosition}/>
         {points.map((cabinet) => (
           <Marker
             key={cabinet.id}
+            title={cabinet.nom}
+            alt={`Cabinet ${cabinet.nom}`}
             position={[cabinet.latitude as number, cabinet.longitude as number]}
             icon={cabinet.id === selectedId ? selectedIcon : defaultIcon}
             ref={(instance) => {
@@ -104,10 +119,10 @@ export default function CabinetsMap({
           >
             <Popup>
               <div className="min-w-44 space-y-1">
-                <p className="text-sm font-bold text-[#1C2833]">
+                <p className="text-sm font-bold text-[#173453]">
                   {cabinet.nom}
                 </p>
-                <p className="text-xs font-medium text-[#0E6655]">
+                <p className="text-xs font-medium text-[#06449a]">
                   {cabinet.specialite}
                 </p>
                 {(cabinet.ville || cabinet.localisation) && (
@@ -123,8 +138,8 @@ export default function CabinetsMap({
                   {Number(cabinet.longitude).toFixed(5)}
                 </p>
                 <Link
-                  href={`/espace-patient/cabinets/${cabinet.id}`}
-                  className="mt-1 block text-xs font-semibold text-[#117A65] hover:text-[#0E6655]"
+                  href={`${detailBaseHref}/${cabinet.id}`}
+                  className="mt-1 block text-xs font-semibold text-[#0759c9] hover:text-[#06449a]"
                 >
                   Voir les médecins →
                 </Link>

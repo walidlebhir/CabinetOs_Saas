@@ -36,11 +36,11 @@ const OPTIONS: {
 function LightPreview() {
   return (
     <div className="grid h-20 grid-cols-[48px_1fr] gap-1.5 rounded-lg p-2.5">
-      <div className="h-full rounded-md bg-[#1C2833]" />
+      <div className="h-full rounded-md bg-[#173453]" />
       <div className="space-y-1.5">
-        <div className="h-3 w-3/4 rounded-full bg-[#E3ECEA]" />
+        <div className="h-3 w-3/4 rounded-full bg-[#dce6f2]" />
         <div className="h-8 rounded-md bg-white shadow-sm" />
-        <div className="h-3 w-1/2 rounded-full bg-[#E3ECEA]" />
+        <div className="h-3 w-1/2 rounded-full bg-[#dce6f2]" />
       </div>
     </div>
   );
@@ -49,7 +49,7 @@ function LightPreview() {
 function DarkPreview() {
   return (
     <div className="grid h-20 grid-cols-[48px_1fr] gap-1.5 rounded-lg bg-[#081714] p-2.5">
-      <div className="h-full rounded-md bg-[#0B1F1B]" />
+      <div className="h-full rounded-md bg-[#062b65]" />
       <div className="space-y-1.5">
         <div className="h-3 w-3/4 rounded-full bg-[#1D3A33]" />
         <div className="h-8 rounded-md bg-[#0F2420] shadow-sm ring-1 ring-[#1D3A33]" />

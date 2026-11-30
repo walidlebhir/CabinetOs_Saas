@@ -36,7 +36,7 @@ export function ActivityTrendChart({ data, peakWindow }: { data: ActivityPoint[]
               Aujourd’hui
             </span>
           </div>
-          <CardDescription>Évolution par heure · données du cabinet</CardDescription>
+          <CardDescription>Rendez-vous du jour · de 00 h à 23 h</CardDescription>
         </div>
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-medos-slate">
           <span className="inline-flex items-center gap-2 rounded-full border border-medos-line bg-medos-mist/60 px-2.5 py-1">
@@ -66,10 +66,10 @@ export function ActivityTrendChart({ data, peakWindow }: { data: ActivityPoint[]
           </p>
         </div>
 
-        {data.length === 0 ? (
+        {data.length === 0 || total === 0 ? (
           <div className="flex h-60 flex-col items-center justify-center gap-1.5 text-center">
-            <p className="text-sm font-medium text-medos-navy">Aucune activité enregistrée</p>
-            <p className="text-xs text-medos-slate">Les rendez-vous du jour apparaîtront ici.</p>
+            <p className="text-sm font-medium text-medos-navy">Aucun rendez-vous pour cette journée</p>
+            <p className="text-xs text-medos-slate">Les rendez-vous des autres dates ne figurent pas dans cette vue journalière.</p>
           </div>
         ) : (
           <div className="h-60 w-full">

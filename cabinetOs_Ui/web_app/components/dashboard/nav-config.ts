@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { LayoutDashboard, CalendarDays, Users, Stethoscope, UserCog, CalendarRange, FolderOpen, BarChart3, Settings, Home, Building2, UserRound, Bell, CreditCard } from "lucide-react";
+import { LayoutDashboard, CalendarDays, Users, Stethoscope, UserCog, CalendarRange, FolderOpen, Settings, Home, Building2, UserRound, Bell, CreditCard } from "lucide-react";
 
 export type SidebarNavItem = {
   title: string;
@@ -42,7 +42,6 @@ export const ADMIN_SIDEBAR_SECTIONS: SidebarSection[] = [
   {
     label: "Pilotage",
     items: [
-      { title: "Statistiques", href: "/admin-cabinet/statistiques", icon: BarChart3 },
       { title: "Paramètres", href: "/admin-cabinet/parametres", icon: Settings },
     ],
   },

@@ -688,10 +688,11 @@ export function MedecinsManager() {
           </Button>
         </div>
       ) : (
-        <section className="rounded-2xl border border-medos-line bg-white shadow-sm">
+        <section className="medical-directory rounded-2xl border border-medos-line bg-card shadow-sm">
           <header className="flex flex-wrap items-center justify-between gap-3 border-b border-medos-line px-5 py-4">
             <div>
               <h2 className="text-base font-bold text-medos-navy">
+                <span className="medical-directory-title-icon"><Stethoscope className="h-4 w-4" aria-hidden /></span>
                 Liste des médecins
               </h2>
               <p className="text-xs text-medos-slate">
@@ -714,7 +715,16 @@ export function MedecinsManager() {
             )}
           </header>
           <div className="overflow-x-auto">
-            <table className="medos-data-table w-full min-w-[820px] text-left text-sm">
+            <table className="medos-data-table medical-doctors-table w-full min-w-[900px] table-fixed text-left text-sm">
+              <colgroup>
+                <col style={{ width: "40px" }} />
+                <col style={{ width: "28%" }} />
+                <col style={{ width: "22%" }} />
+                <col style={{ width: "100px" }} />
+                <col style={{ width: "130px" }} />
+                <col style={{ width: "86px" }} />
+                <col style={{ width: "64px" }} />
+              </colgroup>
               <thead>
                 <tr className="bg-medos-mist/40 text-xs uppercase tracking-wide text-medos-slate">
                   <th className="w-12 px-4 py-3">
@@ -741,6 +751,7 @@ export function MedecinsManager() {
                   return (
                     <tr
                       key={medecin.id}
+                      aria-selected={isSelected}
                       className={`transition-colors ${
                         isSelected
                           ? "bg-medos-frost/70"

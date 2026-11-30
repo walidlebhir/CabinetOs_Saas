@@ -5,7 +5,7 @@ export function NewsletterSection() {
   return (
     <section id="newsletter" className="scroll-mt-28 bg-background pb-20 sm:pb-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(115deg,#0E6655_0%,#117A65_48%,#2FAF96_100%)] px-6 py-10 shadow-[0_30px_80px_-30px_rgba(17,122,101,0.5)] sm:px-10 sm:py-12 lg:px-14">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(115deg,#0E6655_0%,#117A65_48%,#2FAF96_100%)] px-6 py-10 shadow-[0_30px_80px_-30px_rgba(7,89,201,0.5)] sm:px-10 sm:py-12 lg:px-14">
           <div aria-hidden className="pointer-events-none absolute inset-0">
             <div className="medos-dot-grid absolute inset-0 opacity-20" />
             <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full border-[28px] border-white/10" />
@@ -22,7 +22,7 @@ export function NewsletterSection() {
               <h2 className="mt-4 max-w-xl text-balance text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl">
                 Restez informé de nos conseils santé &amp; actualités.
               </h2>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#E8F8F5]/80">
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#eaf3ff]/80">
                 Bonnes pratiques, nouveautés produit et retours d&rsquo;expérience
                 de cabinets comme le vôtre. Un email utile, une fois par mois.
               </p>
@@ -30,7 +30,7 @@ export function NewsletterSection() {
 
             <div>
               <NewsletterForm />
-              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#E8F8F5]/70">
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#eaf3ff]/70">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   Pas de spam, désinscription en 1 clic

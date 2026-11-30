@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
+import { PublicHeader, PublicFooter } from "@/components/public/public-shell";
 import { Toaster } from "@/components/ui/sonner";
 import { GlobalLoader } from "@/components/ui/global-loader";
 import { PageTransitionLoader } from "@/components/ui/page-transition-loader";
@@ -41,9 +40,9 @@ export default function SiteRootLayout({ children }: { children: React.ReactNode
           enableSystem={false}
           disableTransitionOnChange
         >
-          <Navbar />
+          <PublicHeader />
           <main className="flex-1">{children}</main>
-          <Footer />
+          <PublicFooter />
           <PageTransitionLoader />
           <GlobalLoader />
           <Toaster position="top-center" richColors />

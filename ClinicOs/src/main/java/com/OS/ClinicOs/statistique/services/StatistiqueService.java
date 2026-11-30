@@ -43,8 +43,8 @@ import java.util.UUID;
 @Service
 public class StatistiqueService {
 
-    private static final int PREMIERE_HEURE = 8;
-    private static final int DERNIERE_HEURE = 18;
+    private static final int PREMIERE_HEURE = 0;
+    private static final int DERNIERE_HEURE = 23;
 
     private final UserRepository userRepository;
     private final CabinetRepository cabinetRepository;

@@ -22,7 +22,7 @@ export function DashboardShell({
   const config = DASHBOARD_SPACES[space];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="medical-dashboard min-h-screen bg-card">
       <DashboardSidebar
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
@@ -31,7 +31,7 @@ export function DashboardShell({
         brandRole={config.brandRole}
         brandInitials={config.brandInitials}
       />
-      <div className="flex min-h-screen flex-col lg:pl-64">
+      <div className="flex min-h-screen flex-col lg:pl-68">
         <DashboardNavbar
           onOpenMobile={() => setMobileOpen(true)}
           displayName={config.displayName}
@@ -39,7 +39,7 @@ export function DashboardShell({
           profileHref={config.profileHref}
           paymentHref={config.paymentHref}
         />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="medical-dashboard-main flex-1 p-4 sm:p-6 lg:p-8">
           <div className="mx-auto w-full max-w-7xl">{children}</div>
         </main>
       </div>

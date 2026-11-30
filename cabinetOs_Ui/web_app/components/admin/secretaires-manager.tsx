@@ -451,7 +451,7 @@ export function SecretairesManager() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-medos-line bg-white p-4 shadow-sm">
+      <div className="medical-filter-bar flex flex-wrap items-center gap-3 rounded-2xl border border-medos-line bg-card p-4 shadow-sm">
         <div className="relative w-full max-w-md">
           <label htmlFor="sec-search-name" className="sr-only">
             Filtrer les secrétaires par nom
@@ -535,10 +535,11 @@ export function SecretairesManager() {
           )}
         </div>
       ) : (
-        <section className="rounded-2xl border border-medos-line bg-white shadow-sm">
+        <section className="medical-directory rounded-2xl border border-medos-line bg-card shadow-sm">
           <header className="flex items-center justify-between border-b border-medos-line px-5 py-4">
             <div>
               <h2 className="text-base font-bold text-medos-navy">
+                <span className="medical-directory-title-icon"><UserRound className="h-4 w-4" aria-hidden /></span>
                 {isFiltering
                   ? "Secrétaires filtrées"
                   : "Liste des secrétaires"}

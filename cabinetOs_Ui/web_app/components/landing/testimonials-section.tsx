@@ -7,7 +7,7 @@ const TESTIMONIALS = [
     role: "Médecin généraliste · Lyon",
     quote:
       "Toute l'équipe a adopté MedOS en une semaine. Les rendez-vous, les dossiers et la facturation sont enfin au même endroit, sans double saisie.",
-    tone: "from-[#117A65] to-[#2FAF96]",
+    tone: "from-[#0759c9] to-[#20bfd3]",
   },
   {
     initials: "KB",

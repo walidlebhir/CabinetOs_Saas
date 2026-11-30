@@ -33,21 +33,17 @@ export function KpiCard({ stat }: { stat: KpiStat }) {
   const up = stat.trend === "up";
 
   return (
-    <article className="medos-spotlight group relative overflow-hidden rounded-2xl border border-medos-line bg-gradient-to-b from-card to-medos-mist/30 p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-medos-teal/35 hover:shadow-md hover:shadow-medos-navy/5">
-      <span
-        aria-hidden
-        className="absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-medos-teal/45 to-transparent opacity-70"
-      />
+    <article data-kpi={stat.icon} className="medical-kpi group relative overflow-hidden rounded-2xl border border-medos-line bg-card p-5 shadow-sm transition-all duration-200 hover:border-medos-teal/35 hover:shadow-md hover:shadow-medos-navy/5">
       <div className="flex items-start justify-between gap-3">
         <p className="pt-0.5 text-[13px] font-medium leading-snug text-medos-slate">
           {stat.label}
         </p>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-medos-teal/10 bg-medos-frost text-medos-teal transition-colors group-hover:bg-medos-teal group-hover:text-white">
+        <span className="medical-kpi-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-medos-line bg-medos-mist text-medos-teal">
           <Icon className="h-[18px] w-[18px]" aria-hidden />
         </span>
       </div>
 
-      <p className="mt-4 text-[30px] font-semibold leading-none tabular-nums tracking-tight text-medos-navy">
+      <p className="mt-4 text-[32px] font-semibold leading-none tabular-nums tracking-tight text-medos-navy">
         {stat.value}
       </p>
 

@@ -65,11 +65,11 @@ export function DashboardSidebar({
 
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-medos-line bg-white shadow-xl transition-transform duration-300 lg:translate-x-0 lg:shadow-none",
+          "medical-sidebar fixed inset-y-0 left-0 z-50 flex w-68 flex-col border-r border-medos-line bg-white shadow-xl transition-transform duration-300 lg:translate-x-0 lg:shadow-none",
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-medos-line px-5">
+        <div className="medical-sidebar-brand flex h-20 shrink-0 items-center justify-between border-b border-medos-line px-5">
           <Link href={homeHref} aria-label={brandTitle} className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-medos-teal">
             <Logo />
           </Link>
@@ -77,19 +77,19 @@ export function DashboardSidebar({
             type="button"
             aria-label="Fermer le menu"
             onClick={onCloseMobile}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-medos-line text-medos-navy transition-colors hover:bg-medos-frost lg:hidden"
+            className="medical-sidebar-close flex h-9 w-9 items-center justify-center rounded-lg border border-medos-line text-medos-navy transition-colors hover:bg-medos-frost lg:hidden"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <nav className="medos-scroll flex-1 space-y-6 overflow-y-auto px-3 py-6" aria-label="Navigation principale">
+        <nav className="medos-scroll min-h-0 flex-1 space-y-5 overflow-y-auto px-3 py-5" aria-label="Navigation principale">
           {sections.map((section) => (
             <div key={section.label}>
-              <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-medos-slate/80">
+              <p className="medical-sidebar-label px-3 pb-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-medos-slate/80">
                 {section.label}
               </p>
-              <ul className="space-y-1">
+              <ul className="space-y-0.5">
                 {section.items.map((item) => (
                   <li key={item.href}>
                     <Link
@@ -97,7 +97,7 @@ export function DashboardSidebar({
                       onClick={onCloseMobile}
                       aria-current={isActive(item.href) ? "page" : undefined}
                       className={cn(
-                        "group flex items-center gap-3 rounded-full px-2.5 py-2 text-sm font-semibold tracking-[0.01em] transition-colors",
+                        "medical-nav-link group flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors",
                         isActive(item.href)
                           ? "bg-medos-frost text-medos-teal-dark"
                           : "text-medos-ink/70 hover:bg-medos-mist hover:text-medos-teal-dark"
@@ -105,7 +105,7 @@ export function DashboardSidebar({
                     >
                       <span
                         className={cn(
-                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors",
+                          "medical-nav-icon flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-colors",
                           isActive(item.href)
                             ? "border-medos-teal/30 bg-medos-teal/15 text-medos-teal"
                             : "border-transparent bg-medos-mist text-medos-slate/80 group-hover:border-medos-line group-hover:bg-medos-frost group-hover:text-medos-teal"
@@ -123,8 +123,8 @@ export function DashboardSidebar({
           ))}
         </nav>
 
-        <div className="shrink-0 border-t border-medos-line p-4">
-          <div className="flex items-center gap-3 rounded-2xl border border-medos-line bg-card p-3 shadow-sm">
+        <div className="medical-sidebar-footer shrink-0 border-t border-medos-line p-4">
+          <div className="medical-sidebar-account flex items-center gap-3 rounded-xl border border-medos-line bg-card p-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-medos-teal text-xs font-bold text-white shadow-sm shadow-medos-teal/25">
               {brandInitials}
             </span>

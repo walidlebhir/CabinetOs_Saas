@@ -50,7 +50,7 @@ export function CtaSection() {
                   className="rounded-full"
                 >
                   <PlayCircle className="h-5 w-5" />
-                  Voir la démonstration
+                  Découvrir les services
                 </Button>
               </div>
               <p className="mt-6 text-xs text-cyan-100/50">

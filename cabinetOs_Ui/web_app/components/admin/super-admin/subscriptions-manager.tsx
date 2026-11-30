@@ -430,7 +430,7 @@ export function SuperAdminSubscriptionsManager() {
             </p>
           </div>
         ) : (
-          <section className="rounded-2xl border border-medos-line bg-white shadow-sm">
+          <section className="medical-directory rounded-2xl border border-medos-line bg-card shadow-sm">
             <header className="flex items-center justify-between border-b border-medos-line px-5 py-4">
               <div>
                 <h3 className="text-base font-bold text-medos-navy">

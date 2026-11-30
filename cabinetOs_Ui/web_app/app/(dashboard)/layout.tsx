@@ -36,7 +36,7 @@ export default function DashboardRootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-medos-mist">
+      <body className="min-h-full bg-card">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           {children}
           <PageTransitionLoader />

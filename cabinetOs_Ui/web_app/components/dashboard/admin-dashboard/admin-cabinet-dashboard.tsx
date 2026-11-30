@@ -1,10 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { RefreshCw } from "lucide-react";
 import { ActivityTrendChart } from "@/components/dashboard/admin-dashboard/activity-trend-chart";
 import { CabinetInsights } from "@/components/dashboard/admin-dashboard/cabinet-insights";
-import { DashboardHeader } from "@/components/dashboard/admin-dashboard/dashboard-header";
 import { KpiGrid } from "@/components/dashboard/admin-dashboard/kpi-card";
 import { SpecialtyDonut } from "@/components/dashboard/admin-dashboard/specialty-donut";
 import { StatusRings } from "@/components/dashboard/admin-dashboard/status-rings";
@@ -16,9 +14,7 @@ import type {
   SpecialtyShare,
   TopDoctor,
 } from "@/components/dashboard/admin-dashboard/overview-data";
-import { Button } from "@/components/ui/button";
 import { DashboardPageContainer } from "@/components/dashboard/dashboard-shell";
-import { DashboardInfoStrip } from "@/components/dashboard/info-strip";
 import {
   DashboardErrorState,
   DashboardLoadingState,
@@ -27,7 +23,7 @@ import { extractApiErrorMessage } from "@/modules/auth/service/api-error";
 import type { StatistiqueCabinet } from "@/modules/statistique/schema/types";
 import { getStatistiqueCabinet } from "@/modules/statistique/service/statistique.api";
 
-const SPECIALITE_COULEURS = ["#117A65", "#1E9E6A", "#F1C40F", "#4A90E2", "#8E7CC3"];
+const SPECIALITE_COULEURS = ["#0759c9", "#1E9E6A", "#F1C40F", "#4A90E2", "#8E7CC3"];
 
 function initiales(nom: string): string {
   return nom
@@ -99,7 +95,7 @@ export function AdminCabinetDashboard() {
         id: "rendezvous",
         label: "Rendez-vous",
         value: rendezvous.total.toLocaleString("fr-FR"),
-        changeLabel: "enregistrés",
+        changeLabel: "toutes dates confondues",
         icon: "appointments",
       },
       {
@@ -215,18 +211,7 @@ export function AdminCabinetDashboard() {
 
   return (
     <DashboardPageContainer className="medos-dashboard-canvas">
-      <DashboardHeader />
-
-      <DashboardInfoStrip
-        action={
-          <Button variant="secondary" size="sm" onClick={() => void rafraichir()} disabled={chargement}>
-            <RefreshCw className={`h-3.5 w-3.5 ${chargement ? "animate-spin" : ""}`} aria-hidden />
-            Actualiser
-          </Button>
-        }
-      >
-        Statistiques calculées côté backend à partir des rendez-vous de votre cabinet.
-      </DashboardInfoStrip>
+      <h1 className="sr-only">Tableau de bord du cabinet</h1>
 
       {erreur && (
         <DashboardErrorState
