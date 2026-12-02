@@ -40,7 +40,12 @@ resource "aws_db_instance" "postgres" {
   storage_encrypted         = true
   deletion_protection       = var.enable_deletion_protection
   skip_final_snapshot       = false
-  final_snapshot_identifier = "${var.project_name}-${var.environment}-rds-final"
+  final_snapshot_identifier = "${var.project_name}-${var.environment}-rds-final-${formatdate("YYYYMMDDhhmmss", timestamp())}"
+
+  # Le nom unique est fixe a la creation, sans diff a chaque plan.
+  lifecycle {
+    ignore_changes = [final_snapshot_identifier]
+  }
 
   tags = merge(local.common_tags, {
     Name = "${var.project_name}-${var.environment}-rds"

@@ -28,6 +28,7 @@ env:
   IMAGE_TAG: ${{ github.sha }}
 
 jobs:
+
   checks:
     name: Validate before deployment
     uses: ./.github/workflows/ci.yaml
@@ -59,14 +60,14 @@ jobs:
         with:
           terraform_version: '~> 1.6'
 
-      - name: Terraform init (state S3 chiffre + verrou DynamoDB)
+      - name: Terraform init (state S3 chiffre + verrou natif S3)
         working-directory: infrastructure
         run: |
           terraform init -input=false \
             -backend-config="bucket=${{ vars.TF_STATE_BUCKET || 'medical-saas-tfstate-eu-west-3-20261122' }}" \
             -backend-config="key=${{ vars.TF_STATE_KEY_PREFIX || 'medical-saas' }}/${ENVIRONMENT}/terraform.tfstate" \
             -backend-config="region=${AWS_REGION}" \
-            -backend-config="dynamodb_table=${{ vars.TF_LOCK_TABLE || 'medical-saas-tfstate-lock' }}" \
+            -backend-config="use_lockfile=true" \
             -backend-config="encrypt=true"
 
       # Existing infrastructure is required; never deploy a bootstrap image.

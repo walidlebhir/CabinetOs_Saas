@@ -5,3 +5,10 @@
 terraform.tfvars
 *.auto.tfvars
 crash.log
+
+# Plans locaux : peuvent contenir des secrets
+*.tfplan
+destroy-reviewed.log
+
+prepare-destroy.log
+finish-destroy.log

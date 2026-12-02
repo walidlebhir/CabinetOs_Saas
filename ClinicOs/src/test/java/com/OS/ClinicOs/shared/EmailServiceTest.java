@@ -27,6 +27,7 @@ import java.util.Properties;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
@@ -66,10 +67,12 @@ class EmailServiceTest {
 
     @Test
     void sendSimpleEmail_echec_lanceAutreException() {
-        doThrow(new RuntimeException("SMTP down")).when(mailSender).send(any(SimpleMailMessage.class));
+        var smtpFailure = new RuntimeException("SMTP down");
+        doThrow(smtpFailure).when(mailSender).send(any(SimpleMailMessage.class));
 
-        assertThrows(AutreException.class,
+        var failure = assertThrows(AutreException.class,
                 () -> emailService.sendSimpleEmail("patient@test.com", "Sujet", "Message"));
+        assertSame(smtpFailure, failure.getCause());
     }
 
     @Test

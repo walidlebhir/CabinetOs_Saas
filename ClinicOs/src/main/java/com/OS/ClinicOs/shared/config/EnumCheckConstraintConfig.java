@@ -1,12 +1,16 @@
 package com.OS.ClinicOs.shared.config;
 
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.dao.DataAccessException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 @Configuration
 public class EnumCheckConstraintConfig {
+    private static final Logger log = LoggerFactory.getLogger(EnumCheckConstraintConfig.class);
 
     // Les contraintes CHECK generees par Hibernate pour les colonnes @Enumerated sont
     // creees uniquement a la creation de la table. Comme l'application tourne en
@@ -26,8 +30,8 @@ public class EnumCheckConstraintConfig {
             for (String constraint : constraints) {
                 try {
                     jdbcTemplate.execute("ALTER TABLE notification DROP CONSTRAINT IF EXISTS " + constraint);
-                } catch (Exception ignored) {
-                    // Table non existante ou contrainte deja absente : on continue.
+                } catch (DataAccessException ex) {
+                    log.warn("Impossible de mettre a jour la contrainte {}", constraint, ex);
                 }
             }
         };

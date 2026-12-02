@@ -6,10 +6,7 @@ import org.springframework.cache.Cache;
 import org.springframework.cache.interceptor.CacheErrorHandler;
 
 
-/**
- * EXception Handler for redic cache
- *
- */
+/** Les echecs du cache laissent le service acceder a sa source de donnees. */
 
 public class RedisCacheErrorHandler implements CacheErrorHandler {
 
@@ -17,21 +14,21 @@ public class RedisCacheErrorHandler implements CacheErrorHandler {
 
     @Override
     public void handleCacheGetError(RuntimeException exception, Cache cache, Object key) {
-        log.debug("Cache GET ignore (cache indisponible) cache={} key={} : {}", cache.getName(), key, exception.getMessage());
+        log.warn("Cache GET indisponible : cache={}, erreur={}", cache.getName(), exception.getClass().getSimpleName());
     }
 
     @Override
     public void handleCachePutError(RuntimeException exception, Cache cache, Object key, Object value) {
-        log.debug("Cache PUT ignore (cache indisponible) cache={} key={} : {}", cache.getName(), key, exception.getMessage());
+        log.warn("Cache PUT indisponible : cache={}, erreur={}", cache.getName(), exception.getClass().getSimpleName());
     }
 
     @Override
     public void handleCacheEvictError(RuntimeException exception, Cache cache, Object key) {
-        log.debug("Cache EVICT ignore (cache indisponible) cache={} key={} : {}", cache.getName(), key, exception.getMessage());
+        log.warn("Cache EVICT indisponible : cache={}, erreur={}", cache.getName(), exception.getClass().getSimpleName());
     }
 
     @Override
     public void handleCacheClearError(RuntimeException exception, Cache cache) {
-        log.debug("Cache CLEAR ignore (cache indisponible) cache={} : {}", cache.getName(), exception.getMessage());
+        log.warn("Cache CLEAR indisponible : cache={}, erreur={}", cache.getName(), exception.getClass().getSimpleName());
     }
 }

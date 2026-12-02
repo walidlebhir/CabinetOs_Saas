@@ -1,6 +1,5 @@
 package com.OS.ClinicOs.medecin.services;
 
-
 import com.OS.ClinicOs.audit.Infra.Entity.Enum.Action;
 import com.OS.ClinicOs.audit.annotation.Audit;
 import com.OS.ClinicOs.cabinet.entity.Cabinet;
@@ -21,7 +20,6 @@ import com.OS.ClinicOs.shared.dto.PageResponse;
 import com.OS.ClinicOs.shared.email.EmailService;
 import com.OS.ClinicOs.shared.exception.exception_per.AccountExisteException;
 import com.OS.ClinicOs.shared.exception.exception_per.AutreException;
-import com.OS.ClinicOs.shared.exception.exception_per.DatabaseConnexionException;
 import com.OS.ClinicOs.shared.exception.exception_per.PersonnelleException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
 import com.OS.ClinicOs.shared.pagination.PageRequestFactory;
@@ -29,7 +27,6 @@ import com.OS.ClinicOs.shared.utils.PasswordGenerator;
 import com.OS.ClinicOs.user.entity.Enum.Role;
 import com.OS.ClinicOs.user.entity.User;
 import com.OS.ClinicOs.user.repository.UserRepository;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVPrinter;
@@ -68,7 +65,6 @@ import java.util.Set;
 import java.util.UUID;
 
 @Service
-@Slf4j
 public class MedcinServiceImp implements MedecinService {
 
     private final MedecinRepository medcinrepository ;
@@ -78,7 +74,6 @@ public class MedcinServiceImp implements MedecinService {
     private final EmailService emailService ;
     private final PasswordGenerator passwordGenerator ;
     private final NotificationService notificationService ;
-
 
     public MedcinServiceImp(
             MedecinRepository medcinrepository ,
@@ -98,63 +93,47 @@ public class MedcinServiceImp implements MedecinService {
         this.notificationService = notificationService ;
     }
 
-
     @Override
     @Transactional
     @Audit(operation = Action.CREATE , description = "Creation d'un nouveau medecin")
-    @CacheEvict(cacheNames = "medecins", key = "#datamedecin.cabinetId()")
+    @CacheEvict(cacheNames = "medecins", allEntries = true)
     public MedecinResponse CreateMedecin(MedecinRequest datamedecin) {
-        try{
+        Cabinet cabinet = cabinetrepository.findById(datamedecin.cabinetId())
+                .orElseThrow(() -> new RessourceNotFoundException(
+                        "Cabinet not found with id : " + datamedecin.cabinetId()
+                ));
 
-            Cabinet cabinet = cabinetrepository.findById(datamedecin.cabinetId())
-                    .orElseThrow(() -> new RessourceNotFoundException(
-                            "Cabinet not found with id : " + datamedecin.cabinetId()
-                    ));
-
-            if (medcinrepository.existsByNumeroOrderAndDeletedAtIsNull(datamedecin.numeroOrder())){
-                throw new AccountExisteException(
-                        "Un medecin avec ce numero d'ordre existe deja : " + datamedecin.numeroOrder()
-                );
-            }
-
-            Medecin new_medecin = Medecin.builder()
-                    .nom(datamedecin.nom())
-                    .prenom(datamedecin.prenom())
-                    .specialite(datamedecin.specialite())
-                    .teliphone(datamedecin.teliphone())
-                    .numeroOrder(datamedecin.numeroOrder())
-                    .biographie(datamedecin.biographie())
-                    .anneesExperience(datamedecin.anneesExperience())
-                    .cabinet(cabinet)
-                    .user(null)
-                    .build();
-
-            Medecin saved_medecin = medcinrepository.save(new_medecin) ;
-            return mapToResponse(saved_medecin) ;
-
-        }catch (DatabaseConnexionException e){
-            System.out.println("Problemme dans database "+e.getMessage());
-            throw new DatabaseConnexionException("data base conection problem ");
+        if (medcinrepository.existsByNumeroOrderAndDeletedAtIsNull(datamedecin.numeroOrder())){
+            throw new AccountExisteException(
+                    "Un medecin avec ce numero d'ordre existe deja : " + datamedecin.numeroOrder()
+            );
         }
+
+        Medecin new_medecin = Medecin.builder()
+                .nom(datamedecin.nom())
+                .prenom(datamedecin.prenom())
+                .specialite(datamedecin.specialite())
+                .teliphone(datamedecin.teliphone())
+                .numeroOrder(datamedecin.numeroOrder())
+                .biographie(datamedecin.biographie())
+                .anneesExperience(datamedecin.anneesExperience())
+                .cabinet(cabinet)
+                .user(null)
+                .build();
+
+        Medecin saved_medecin = medcinrepository.save(new_medecin) ;
+        return mapToResponse(saved_medecin) ;
     }
 
     @Override
     @Audit(operation = Action.READ , description = "Consultation d'un medecin par son id")
     public MedecinResponse GetMedecinById(UUID id) {
-        try{
-            Medecin medecin = medcinrepository.findById(id)
-                    .orElseThrow(() -> new RessourceNotFoundException(
-                            "Medecin not found with id : " + id
-                    ));
-            return mapToResponse(medecin) ;
-
-        }catch (DatabaseConnexionException e){
-            System.out.println("Problemme dans database "+e.getMessage());
-            throw new DatabaseConnexionException("data base conection problem ");
-        }
+        Medecin medecin = medcinrepository.findById(id)
+                .orElseThrow(() -> new RessourceNotFoundException(
+                        "Medecin not found with id : " + id
+                ));
+        return mapToResponse(medecin) ;
     }
-
-
 
     @Override
     @Transactional
@@ -162,7 +141,6 @@ public class MedcinServiceImp implements MedecinService {
     public MedecinResponse GetMonProfil(Medecin medecin) {
         return mapToResponse(medecin) ;
     }
-
 
     @Override
     @Transactional
@@ -177,60 +155,44 @@ public class MedcinServiceImp implements MedecinService {
     @Override
     @Transactional
     @Audit(operation = Action.UPDATE , description = "Mise a jour des informations du profil du medecin connecte")
-    @CacheEvict(cacheNames = "medecins", key = "#id")
+    @CacheEvict(cacheNames = "medecins", allEntries = true)
     public MedecinResponse UpdateMonProfil(Medecin medecin, MedecinSelfUpdateRequest data) {
-        try{
-
-            if (data.specialite() != null && !data.specialite().isBlank()) {
-                medecin.setSpecialite(data.specialite().trim());
-            }
-            if (data.teliphone() != null) medecin.setTeliphone(data.teliphone().trim());
-            if (data.biographie() != null) medecin.setBiographie(data.biographie().trim());
-            if (data.anneesExperience() != null) {
-                if (data.anneesExperience() < 0 || data.anneesExperience() > 80) {
-                    throw new PersonnelleException("Le nombre d'annees d'experience est invalide.");
-                }
-                medecin.setAnneesExperience(data.anneesExperience());
-            }
-
-            Medecin saved = medcinrepository.save(medecin);
-            return mapToResponse(saved);
-
-        }catch (DatabaseConnexionException e){
-            System.out.println("Problemme dans database "+e.getMessage());
-            throw new DatabaseConnexionException("data base conection problem ");
+        if (data.specialite() != null && !data.specialite().isBlank()) {
+            medecin.setSpecialite(data.specialite().trim());
         }
+        if (data.teliphone() != null) medecin.setTeliphone(data.teliphone().trim());
+        if (data.biographie() != null) medecin.setBiographie(data.biographie().trim());
+        if (data.anneesExperience() != null) {
+            if (data.anneesExperience() < 0 || data.anneesExperience() > 80) {
+                throw new PersonnelleException("Le nombre d'annees d'experience est invalide.");
+            }
+            medecin.setAnneesExperience(data.anneesExperience());
+        }
+
+        Medecin saved = medcinrepository.save(medecin);
+        return mapToResponse(saved);
     }
-
-
 
     @Override
     @Transactional
     @Audit(operation = Action.UPDATE , description = "Modification des donnees d'un medecin")
     @CacheEvict(cacheNames = "medecins", allEntries = true)
     public ResponseEntity<String> UpdateMedecinData(UpdateMedecinRequest data) {
-        try{
+        Medecin medecin = medcinrepository.findById(data.id())
+                .orElseThrow(() -> new RessourceNotFoundException(
+                        "Medecin not found with id : " + data.id()
+                ));
 
-            Medecin medecin = medcinrepository.findById(data.id())
-                    .orElseThrow(() -> new RessourceNotFoundException(
-                            "Medecin not found with id : " + data.id()
-                    ));
+        if (data.nom() != null) medecin.setNom(data.nom());
+        if (data.prenom() != null) medecin.setPrenom(data.prenom());
+        if (data.specialite() != null) medecin.setSpecialite(data.specialite());
+        if (data.numeroOrder() != null) medecin.setNumeroOrder(data.numeroOrder());
+        if (data.teliphone() != null) medecin.setTeliphone(data.teliphone());
+        if (data.biographie() != null) medecin.setBiographie(data.biographie());
+        if (data.anneesExperience() >= 0) medecin.setAnneesExperience(data.anneesExperience());
 
-            if (data.nom() != null) medecin.setNom(data.nom());
-            if (data.prenom() != null) medecin.setPrenom(data.prenom());
-            if (data.specialite() != null) medecin.setSpecialite(data.specialite());
-            if (data.numeroOrder() != null) medecin.setNumeroOrder(data.numeroOrder());
-            if (data.teliphone() != null) medecin.setTeliphone(data.teliphone());
-            if (data.biographie() != null) medecin.setBiographie(data.biographie());
-            if (data.anneesExperience() >= 0) medecin.setAnneesExperience(data.anneesExperience());
-
-            medcinrepository.save(medecin) ;
-            return ResponseEntity.status(HttpStatus.OK).body("Medecin updated with succes ") ;
-
-        }catch (DatabaseConnexionException e){
-            log.info("exception");
-            throw new DatabaseConnexionException("data base conection problem ");
-        }
+        medcinrepository.save(medecin) ;
+        return ResponseEntity.status(HttpStatus.OK).body("Medecin updated with succes ") ;
     }
 
     @Override
@@ -238,22 +200,15 @@ public class MedcinServiceImp implements MedecinService {
     @Audit(operation = Action.DELETE , description = "Suppression logique d'un medecin")
     @CacheEvict(cacheNames = "medecins", allEntries = true)
     public ResponseEntity<String> deleteMedecin(UUID id) {
-        try{
+        Medecin medecin = medcinrepository.findById(id)
+                .orElseThrow(() -> new RessourceNotFoundException(
+                        "Medecin not found with id : " + id
+                ));
 
-            Medecin medecin = medcinrepository.findById(id)
-                    .orElseThrow(() -> new RessourceNotFoundException(
-                            "Medecin not found with id : " + id
-                    ));
+        medecin.setDeletedAt(LocalDateTime.now()) ;
+        medcinrepository.save(medecin) ;
 
-            medecin.setDeletedAt(LocalDateTime.now()) ;
-            medcinrepository.save(medecin) ;
-
-            return ResponseEntity.status(HttpStatus.OK).body("Medecin soft-deleted with succes ") ;
-
-        }catch (DatabaseConnexionException e){
-            System.out.println("Problemme dans database "+e.getMessage());
-            throw new DatabaseConnexionException("data base conection problem ");
-        }
+        return ResponseEntity.status(HttpStatus.OK).body("Medecin soft-deleted with succes ") ;
     }
 
     @Override
@@ -261,44 +216,30 @@ public class MedcinServiceImp implements MedecinService {
     @Audit(operation = Action.UPDATE , description = "Restauration d'un medecin supprime")
     @CacheEvict(cacheNames = "medecins", allEntries = true)
     public ResponseEntity<String> restoreMedecin(UUID id) {
-        try{
+        Medecin medecin = medcinrepository.findByIdIncludingDeleted(id)
+                .orElseThrow(() -> new RessourceNotFoundException(
+                        "Medecin not found with id : " + id
+                ));
 
-            Medecin medecin = medcinrepository.findByIdIncludingDeleted(id)
-                    .orElseThrow(() -> new RessourceNotFoundException(
-                            "Medecin not found with id : " + id
-                    ));
-
-            if (!medecin.isDeleted()){
-                return ResponseEntity.status(HttpStatus.OK).body("Medecin is not deleted ") ;
-            }
-
-            medecin.setDeletedAt(null) ;
-            medcinrepository.save(medecin) ;
-
-            return ResponseEntity.status(HttpStatus.OK).body("Medecin restored with succes ") ;
-
-        }catch (DatabaseConnexionException e){
-            System.out.println("Problemme dans database "+e.getMessage());
-            throw new DatabaseConnexionException("data base conection problem ");
+        if (!medecin.isDeleted()){
+            return ResponseEntity.status(HttpStatus.OK).body("Medecin is not deleted ") ;
         }
+
+        medecin.setDeletedAt(null) ;
+        medcinrepository.save(medecin) ;
+
+        return ResponseEntity.status(HttpStatus.OK).body("Medecin restored with succes ") ;
     }
 
     @Override
     @Audit(operation = Action.READ , description = "Liste des medecins d'un cabinet")
     @Cacheable(cacheNames = "medecins", key = "#cabinet_id")
     public List<MedecinResponse> getALlMedecinByCabinet(UUID cabinet_id) {
-        try{
-
-            return new ArrayList<>(
-                    medcinrepository.findByCabinet_Id(cabinet_id)
-                            .stream()
-                            .map(this::mapToResponse)
-                            .toList());
-
-        }catch (DatabaseConnexionException e){
-            System.out.println("Problemme dans database "+e.getMessage());
-            throw new DatabaseConnexionException("data base conection problem ");
-        }
+        return new ArrayList<>(
+                medcinrepository.findByCabinet_Id(cabinet_id)
+                        .stream()
+                        .map(this::mapToResponse)
+                        .toList());
     }
 
     @Override
@@ -314,65 +255,58 @@ public class MedcinServiceImp implements MedecinService {
     @Transactional
     @CacheEvict(cacheNames = "medecins", allEntries = true)
     public MedecinAccountResponse CreateMedecinAccount(MedecinAccountRequest data) {
-        try{
+        Medecin medecin = medcinrepository.findById(data.medecinId())
+                .orElseThrow(() -> new RessourceNotFoundException(
+                        "Medecin not found with id : " + data.medecinId()
+                ));
 
-            Medecin medecin = medcinrepository.findById(data.medecinId())
-                    .orElseThrow(() -> new RessourceNotFoundException(
-                            "Medecin not found with id : " + data.medecinId()
-                    ));
-
-            if (medecin.getUser() != null){
-                throw new AccountExisteException("Ce medecin a deja un compte utilisateur ") ;
-            }
-
-            if (userrepository.findByEmailAndDeletedAtIsNull(data.email()) != null){
-                throw new AccountExisteException("Un compte avec cet email existe deja : " + data.email()) ;
-            }
-
-            String generatedPassword = passwordGenerator.generateRandomPassword() ;
-
-            User new_user = User.builder()
-                    .name(medecin.getNom() + " " + medecin.getPrenom())
-                    .email(data.email())
-                    .password(passwordEncoder.encode(generatedPassword))
-                    .role(Role.MEDECIN)
-                    .build();
-
-            User saved_user = userrepository.save(new_user) ;
-            medecin.setUser(saved_user) ;
-            medcinrepository.save(medecin) ;
-
-            emailService.sendAccountCreatedEmail(
-                    saved_user.getEmail() ,
-                    saved_user.getName() ,
-                    saved_user.getEmail() ,
-                    generatedPassword
-            );
-
-            notificationService.createForRecipient(
-                    saved_user ,
-                    medecin.getCabinet() ,
-                    TypeNotification.COMPTE_CREE ,
-                    "Votre compte medecin a ete cree" ,
-                    "Votre compte d'acces au cabinet est pret. Vos identifiants ont ete envoyes par email."
-            );
-
-            return new MedecinAccountResponse(
-                    medecin.getId() ,
-                    saved_user.getEmail() ,
-                    generatedPassword
-            ) ;
-
-        }catch (DatabaseConnexionException e){
-            System.out.println("Problemme dans database "+e.getMessage());
-            throw new DatabaseConnexionException("data base conection problem ");
+        if (medecin.getUser() != null){
+            throw new AccountExisteException("Ce medecin a deja un compte utilisateur ") ;
         }
+
+        if (userrepository.findByEmailAndDeletedAtIsNull(data.email()) != null){
+            throw new AccountExisteException("Un compte avec cet email existe deja : " + data.email()) ;
+        }
+
+        String generatedPassword = passwordGenerator.generateRandomPassword() ;
+
+        User new_user = User.builder()
+                .name(medecin.getNom() + " " + medecin.getPrenom())
+                .email(data.email())
+                .password(passwordEncoder.encode(generatedPassword))
+                .role(Role.MEDECIN)
+                .build();
+
+        User saved_user = userrepository.save(new_user) ;
+        medecin.setUser(saved_user) ;
+        medcinrepository.save(medecin) ;
+
+        emailService.sendAccountCreatedEmail(
+                saved_user.getEmail() ,
+                saved_user.getName() ,
+                saved_user.getEmail() ,
+                generatedPassword
+        );
+
+        notificationService.createForRecipient(
+                saved_user ,
+                medecin.getCabinet() ,
+                TypeNotification.COMPTE_CREE ,
+                "Votre compte medecin a ete cree" ,
+                "Votre compte d'acces au cabinet est pret. Vos identifiants ont ete envoyes par email."
+        );
+
+        return new MedecinAccountResponse(
+                medecin.getId() ,
+                saved_user.getEmail() ,
+                generatedPassword
+        ) ;
     }
 
     @Override
     @Transactional
     @Audit(operation = Action.CREATE , description = "Import de medecins depuis un fichier CSV ou Excel")
-    @CacheEvict(cacheNames = "medecins", key = "#cabinetId")
+    @CacheEvict(cacheNames = "medecins", allEntries = true)
     public MedecinImportResult importMedecins(MultipartFile file , UUID cabinetId ) {
         Cabinet cabinet = cabinetrepository.findById(cabinetId)
                 .orElseThrow(() -> new RessourceNotFoundException(
@@ -398,10 +332,8 @@ public class MedcinServiceImp implements MedecinService {
             }else {
                 throw new PersonnelleException("Format non supporte. Utilisez un fichier .csv , .xlsx ou .xls.") ;
             }
-        }catch (PersonnelleException e){
-            throw e ;
-        }catch (Exception e){
-            throw new PersonnelleException("Impossible de lire le fichier : " + e.getMessage()) ;
+        }catch (IOException e){
+            throw new PersonnelleException("Impossible de lire le fichier importe.", e);
         }
 
         int importes = 0 ;
@@ -506,8 +438,8 @@ public class MedcinServiceImp implements MedecinService {
 
             return out.toByteArray() ;
 
-        }catch (Exception e){
-            throw new AutreException("Impossible d'exporter les medecins en CSV : " + e.getMessage()) ;
+        }catch (IOException e){
+            throw new AutreException("Impossible d'exporter les medecins en CSV.", e);
         }
     }
 
@@ -556,8 +488,8 @@ public class MedcinServiceImp implements MedecinService {
                 return out.toByteArray() ;
             }
 
-        }catch (Exception e){
-            throw new AutreException("Impossible d'exporter les medecins en Excel : " + e.getMessage()) ;
+        }catch (IOException e){
+            throw new AutreException("Impossible d'exporter les medecins en Excel.", e);
         }
     }
 
@@ -637,12 +569,8 @@ public class MedcinServiceImp implements MedecinService {
         }
     }
 
-    private String valeurCsv(CSVRecord record , String colonne ) {
-        try{
-            return record.isMapped(colonne) ? record.get(colonne) : "" ;
-        }catch (Exception e){
-            return "" ;
-        }
+    private String valeurCsv(CSVRecord record, String colonne) {
+        return record.isMapped(colonne) && record.isSet(colonne) ? record.get(colonne) : "";
     }
 
     private String valeurCellule(Row row , int index , DataFormatter formatter ) {

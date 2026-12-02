@@ -2,7 +2,12 @@ package com.OS.ClinicOs.shared.exception;
 
 import com.OS.ClinicOs.shared.exception.exception_per.AccountExisteException;
 import com.OS.ClinicOs.shared.exception.exception_per.AutreException;
-import com.OS.ClinicOs.shared.exception.exception_per.DatabaseConnexionException;
+import com.OS.ClinicOs.shared.exception.exception_per.AccountDesactiveException;
+import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.OS.ClinicOs.shared.exception.exception_per.Dto.ErrorResponse;
 import com.OS.ClinicOs.shared.exception.exception_per.PersonnelleException;
 import com.OS.ClinicOs.shared.exception.exception_per.RendezvousDansLePasseException;
@@ -23,6 +28,8 @@ import java.time.LocalDateTime;
 
 @RestControllerAdvice
 public class GlobalException {
+
+    private static final Logger log = LoggerFactory.getLogger(GlobalException.class);
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidationException(
@@ -46,12 +53,29 @@ public class GlobalException {
         return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request);
     }
 
-    @ExceptionHandler(DatabaseConnexionException.class)
-    public ResponseEntity<ErrorResponse> handleDatabaseConnexionException(
-            DatabaseConnexionException ex,
-            HttpServletRequest request
-    ) {
-        return buildResponse(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage(), request);
+    @ExceptionHandler(DataAccessResourceFailureException.class)
+    public ResponseEntity<ErrorResponse> handleDatabaseUnavailable(DataAccessResourceFailureException ex,
+            HttpServletRequest request) {
+        log.error("Base de donnees indisponible", ex);
+        return buildResponse(HttpStatus.SERVICE_UNAVAILABLE, "Le service est temporairement indisponible.", request);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrity(DataIntegrityViolationException ex,
+            HttpServletRequest request) {
+        log.error("Conflit d'integrite des donnees", ex);
+        return buildResponse(HttpStatus.CONFLICT, "Cette operation entre en conflit avec les donnees existantes.", request);
+    }
+
+    @ExceptionHandler(DataAccessException.class)
+    public ResponseEntity<ErrorResponse> handleDataAccess(DataAccessException ex, HttpServletRequest request) {
+        return handleException(ex, request);
+    }
+
+    @ExceptionHandler(AccountDesactiveException.class)
+    public ResponseEntity<ErrorResponse> handleAccountDisabled(AccountDesactiveException ex,
+            HttpServletRequest request) {
+        return buildResponse(HttpStatus.FORBIDDEN, ex.getMessage(), request);
     }
 
     @ExceptionHandler(RessourceNotFoundException.class)
@@ -124,7 +148,7 @@ public class GlobalException {
             AutreException ex,
             HttpServletRequest request
     ) {
-        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request);
+        return handleException(ex, request);
     }
 
     @ExceptionHandler(Exception.class)
@@ -132,7 +156,8 @@ public class GlobalException {
             Exception ex,
             HttpServletRequest request
     ) {
-        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage(), request);
+        log.error("Erreur interne non geree", ex);
+        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, "Une erreur interne est survenue.", request);
     }
 
     private ResponseEntity<ErrorResponse> buildResponse(

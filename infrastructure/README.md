@@ -11,7 +11,7 @@ infrastructure/
 ├── outputs.tf              # sorties agrégées (dont AWS_DEPLOY_ROLE_ARN)
 ├── secrets.tf              # secrets applicatifs (JWT, mail, superadmin)
 ├── github-oidc.tf          # rôle assumable par GitHub Actions
-├── backend.hcl             # state S3 chiffré + verrou DynamoDB
+├── backend.hcl             # state S3 chiffré + verrou natif S3
 ├── backend.hcl.example
 ├── terraform.tfvars.example
 ├── bootstrap/              # à appliquer UNE fois : bucket state + table lock
@@ -48,7 +48,7 @@ terraform output -raw github_deploy_role_arn
 | `AWS_DEPLOY_ROLE_ARN` | sortie `github_deploy_role_arn` |
 | `TF_STATE_BUCKET` | bucket créé par `bootstrap/` |
 | `TF_STATE_KEY_PREFIX` | ex. `medical-saas` |
-| `TF_LOCK_TABLE` | table DynamoDB créée par `bootstrap/` |
+| `use_lockfile` | active dans le backend et la CI (Terraform >= 1.10) |
 
 **Secrets** (`Settings → Secrets and variables → Actions → Secrets`) :
 
@@ -67,7 +67,7 @@ Aucune clé `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` : la CI utilise OIDC.
 | `JWT_SECRET` | Secrets Manager `${project}-${env}-jwt` | `valueFrom` |
 | Mail | Secrets Manager `${project}-${env}-app` | `MAIL_*` via `valueFrom` |
 | Superadmin initial | Secrets Manager `${project}-${env}-superadmin` | `SUPERADMIN_BOOTSTRAP_*` via `valueFrom` |
-| State Terraform | bucket S3 chiffré + verrou DynamoDB | `backend.hcl` |
+| State Terraform | bucket S3 chiffré + verrou natif S3 | `backend.hcl` |
 
 Règles appliquées :
 
@@ -147,3 +147,7 @@ Encore ouverts (non bloquants pour le premier déploiement) :
 - ALB en HTTP seul : ajouter un certificat ACM + listener HTTPS avant production.
 - `/uploads/**` reste `permitAll()` dans `SecurityConfiguration` : à restreindre
   par dossier médical avant production.
+
+## Reparation du verrouillage (decembre 2026)
+
+Le backend utilise maintenant use_lockfile = true. La table DynamoDB historique n'est plus requise pour le module racine. Apres modification de backend.hcl, executer terraform init -reconfigure -backend-config backend.hcl. Ne pas utiliser -lock=false.

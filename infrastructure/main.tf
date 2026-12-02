@@ -2,9 +2,9 @@
 # ET le déploiement (ECS, ALB, RDS, S3, endpoints, IAM).
 
 terraform {
-  required_version = ">= 1.6.0"
+  required_version = ">= 1.10.0"
 
-  # Le bucket et la table de verrou sont crees une fois par bootstrap/ :
+  # Le bucket du state est cree une fois par bootstrap/ :
   # voir README.md. `terraform init -reconfigure -backend-config backend.hcl`
   # (espace obligatoire sous PowerShell avec Terraform 1.15).
   backend "s3" {}

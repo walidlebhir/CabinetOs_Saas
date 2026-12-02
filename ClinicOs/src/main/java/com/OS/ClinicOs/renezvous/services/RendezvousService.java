@@ -34,6 +34,8 @@ import com.OS.ClinicOs.user.entity.Enum.Role;
 import com.OS.ClinicOs.user.entity.User;
 import com.OS.ClinicOs.user.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.DayOfWeek;
@@ -46,6 +48,8 @@ import java.util.UUID;
 
 @Service
 public class RendezvousService {
+
+    private static final Logger log = LoggerFactory.getLogger(RendezvousService.class);
 
     private final RendezvousRepository rendezvousrepository;
     private final MedecinRepository medecinRepository;
@@ -713,8 +717,8 @@ public class RendezvousService {
     ) {
         try {
             notificationService.createForRecipient(destinataire, cabinet, type, titre, message);
-        } catch (Exception e) {
-            System.out.println("Echec d'envoi de notification : " + e.getMessage());
+        } catch (RuntimeException e) {
+            log.warn("Echec de creation de la notification de rendez-vous", e);
         }
     }
 

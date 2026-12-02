@@ -42,8 +42,7 @@ public class EmailService {
             message.setText(body);
             mailSender.send(message);
         } catch (RuntimeException e) {
-            System.out.println("Problemme dans l'envoie de l'email : " + e.getMessage());
-            throw new AutreException("Erreur lors de l'envoie de l'email a : " + to);
+            throw new AutreException("Impossible d'envoyer l'email.", e);
         }
     }
 
@@ -270,8 +269,7 @@ public class EmailService {
             helper.setText(htmlBody, true);
             sender.send(message);
         } catch (MessagingException | java.io.UnsupportedEncodingException e) {
-            System.out.println("Problemme dans l'envoie de l'email : " + e.getMessage());
-            throw new AutreException("Erreur lors de l'envoie de l'email a : " + to);
+            throw new AutreException("Impossible d'envoyer l'email.", e);
         }
     }
 

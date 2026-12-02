@@ -4,7 +4,6 @@ import com.OS.ClinicOs.audit.Infra.Entity.AuditLog;
 import com.OS.ClinicOs.audit.Infra.Entity.Enum.Action;
 import com.OS.ClinicOs.audit.Infra.Repository.AuditLogRepository;
 import com.OS.ClinicOs.cabinet.entity.Cabinet;
-import com.OS.ClinicOs.shared.exception.exception_per.DatabaseConnexionException;
 import com.OS.ClinicOs.user.entity.User;
 import com.OS.ClinicOs.user.repository.UserRepository;
 import jakarta.servlet.http.HttpServletRequest;
@@ -32,68 +31,36 @@ public class AuditService {
     }
 
     public AuditLog saveAuditLog(Action action , String entite , String description) {
-        try{
+        User user = getCurrentUser() ;
+        Cabinet cabinet = getCurrentCabinet(user) ;
 
-            User user = getCurrentUser() ;
-            Cabinet cabinet = getCurrentCabinet(user) ;
+        AuditLog log = AuditLog.builder()
+                .user(user)
+                .cabinet(cabinet)
+                .action(action)
+                .entite(entite)
+                .description(description)
+                .ip_adress(getClientIp())
+                .user_agent(getUserAgent())
+                .build();
 
-            AuditLog log = AuditLog.builder()
-                    .user(user)
-                    .cabinet(cabinet)
-                    .action(action)
-                    .entite(entite)
-                    .description(description)
-                    .ip_adress(getClientIp())
-                    .user_agent(getUserAgent())
-                    .build();
-
-            return auditLogRepository.save(log) ;
-
-        }catch (DatabaseConnexionException e){
-            // debug
-            System.out.println("Problemme dans database : " + e.getMessage()) ;
-            throw new DatabaseConnexionException("data base conection problem ") ;
-        }
+        return auditLogRepository.save(log) ;
     }
 
     public List<AuditLog> getAllAuditLogs() {
-        try{
-            return auditLogRepository.findAllByOrderByCreatedAtDesc() ;
-        }catch (DatabaseConnexionException e){
-            // debug
-            System.out.println("Problemme dans database : " + e.getMessage()) ;
-            throw new DatabaseConnexionException("data base conection problem ") ;
-        }
+        return auditLogRepository.findAllByOrderByCreatedAtDesc() ;
     }
 
     public List<AuditLog> getAuditLogsByUser(UUID userId) {
-        try{
-            return auditLogRepository.findByUser_Id(userId) ;
-        }catch (DatabaseConnexionException e){
-            // debug
-            System.out.println("Problemme dans database : " + e.getMessage()) ;
-            throw new DatabaseConnexionException("data base conection problem ") ;
-        }
+        return auditLogRepository.findByUser_Id(userId) ;
     }
 
     public List<AuditLog> getAuditLogsByCabinet(UUID cabinetId) {
-        try{
-            return auditLogRepository.findByCabinet_Id(cabinetId) ;
-        }catch (DatabaseConnexionException e){
-            // debug
-            System.out.println("Problemme dans database : " + e.getMessage()) ;
-            throw new DatabaseConnexionException("data base conection problem ") ;
-        }
+        return auditLogRepository.findByCabinet_Id(cabinetId) ;
     }
 
     public List<AuditLog> getAuditLogsByAction(Action action) {
-        try{
-            return auditLogRepository.findByAction(action) ;
-        }catch (DatabaseConnexionException e){
-            // debug
-            System.out.println("Problemme dans database : " + e.getMessage()) ;
-            throw new DatabaseConnexionException("data base conection problem ") ;
-        }
+        return auditLogRepository.findByAction(action) ;
     }
 
     private User getCurrentUser() {

@@ -1,6 +1,5 @@
 package com.OS.ClinicOs.authentification.services;
 
-
 import com.OS.ClinicOs.Security.jwt.JwtService;
 import com.OS.ClinicOs.authentification.dto.LoginRequest;
 import com.OS.ClinicOs.authentification.dto.LoginResponse;
@@ -13,7 +12,6 @@ import com.OS.ClinicOs.patient.repository.PatientRepository;
 import com.OS.ClinicOs.shared.exception.exception_per.AccountDesactiveException;
 import com.OS.ClinicOs.shared.exception.exception_per.AccountExisteException;
 import com.OS.ClinicOs.shared.exception.exception_per.AccesInterditException;
-import com.OS.ClinicOs.shared.exception.exception_per.DatabaseConnexionException;
 import com.OS.ClinicOs.shared.exception.exception_per.RessourceNotFoundException;
 import com.OS.ClinicOs.user.entity.Enum.Role;
 import com.OS.ClinicOs.user.entity.User;
@@ -39,7 +37,6 @@ public class AuthentificationService {
     private final PatientRepository patientrepository ;
     private  final RefreshTokenRepository refreshtokenrepository ;
 
-
     public AuthentificationService(
             UserRepository userrepository ,
             JwtService jwtservice,
@@ -56,43 +53,34 @@ public class AuthentificationService {
         this.refreshtokenrepository = refreshtokenrepository ;
     }
 
-
     public String register(RegisterRequest registerdata) {
 
-        try{
-
-            // detect if Acount existe
-            User UserAcount = this.userrepository.findByEmailAndDeletedAtIsNull(registerdata.email());
-            if(UserAcount != null){
-                // acount exsite
-                throw  new AccountExisteException("this compt deja existe ") ;
-            }
-
-            // create new User and new Patient
-            User newuser = User.builder()
-                    .name(registerdata.name())
-                    .email(registerdata.email())
-                    .password(this.paswordencoder.encode(registerdata.password()))
-                    .role(Role.PATIENT)
-                    .build();
-
-            Patient newPatient = Patient.builder()
-                    .user(newuser)
-                    .build();
-
-            this.userrepository.save(newuser) ;
-            this.patientrepository.save(newPatient) ;
-
-            return  this.jwtservice.generateJwtToken(newuser);
-
-        }catch (DatabaseConnexionException e){
-
-            throw new DatabaseConnexionException("problemme dans data abse "+e.getMessage());
+        // detect if Acount existe
+        User UserAcount = this.userrepository.findByEmailAndDeletedAtIsNull(registerdata.email());
+        if(UserAcount != null){
+            // acount exsite
+            throw  new AccountExisteException("this compt deja existe ") ;
         }
+
+        // create new User and new Patient
+        User newuser = User.builder()
+                .name(registerdata.name())
+                .email(registerdata.email())
+                .password(this.paswordencoder.encode(registerdata.password()))
+                .role(Role.PATIENT)
+                .build();
+
+        Patient newPatient = Patient.builder()
+                .user(newuser)
+                .build();
+
+        this.userrepository.save(newuser) ;
+        this.patientrepository.save(newPatient) ;
+
+        return  this.jwtservice.generateJwtToken(newuser);
     }
 
     public LoginResponse login(LoginRequest logindata , String ip_adress  ) {
-
 
         Authentication authentication = this.authentificationmanager.authenticate(
                 new UsernamePasswordAuthenticationToken(
@@ -102,7 +90,6 @@ public class AuthentificationService {
         );
 
         User user = this.userrepository.findByEmailAndDeletedAtIsNull(logindata.email()) ;
-
 
         if(user == null){
             throw  new RessourceNotFoundException("user n'existe pas ") ;
@@ -132,19 +119,16 @@ public class AuthentificationService {
                 .build();
 
         this.refreshtokenrepository.save(refreshToken) ;
-        System.out.println("ip adress : "+ip_adress);
 
         return new  LoginResponse(
                 token_acces ,
                 Refreshtoken
         );
-
     }
 
     /**
      *   regeneration de l'acces token a partir du refresh token
      */
-
 
     public LoginResponse refresh(RefreshRequest refreshdata , String ip_adress ) {
 
@@ -200,9 +184,6 @@ public class AuthentificationService {
                 token_acces ,
                 nouveauRefreshToken
         );
-
     }
-
-
 
 }
