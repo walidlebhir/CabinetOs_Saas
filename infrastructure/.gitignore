@@ -12,3 +12,6 @@ destroy-reviewed.log
 
 prepare-destroy.log
 finish-destroy.log
+
+resume-destroy.log
+resume-destroy-apply.log
