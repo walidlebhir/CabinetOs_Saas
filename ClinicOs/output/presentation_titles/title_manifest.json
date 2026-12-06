@@ -1,0 +1,67 @@
+[
+  {
+    "slide": 1,
+    "title": "Infrastructure as Code\npour un SaaS médical",
+    "preservedElements": 3
+  },
+  {
+    "slide": 2,
+    "title": "Contexte et problématique",
+    "preservedElements": 3
+  },
+  {
+    "slide": 3,
+    "title": "Principe de l’Infrastructure as Code",
+    "preservedElements": 3
+  },
+  {
+    "slide": 4,
+    "title": "Architecture AWS retenue",
+    "preservedElements": 3
+  },
+  {
+    "slide": 5,
+    "title": "Organisation du code Terraform",
+    "preservedElements": 3
+  },
+  {
+    "slide": 6,
+    "title": "Création du réseau par le code",
+    "preservedElements": 3
+  },
+  {
+    "slide": 7,
+    "title": "Provisionnement des services",
+    "preservedElements": 3
+  },
+  {
+    "slide": 8,
+    "title": "Gestion de l’état Terraform",
+    "preservedElements": 2
+  },
+  {
+    "slide": 9,
+    "title": "Cycle de provisionnement",
+    "preservedElements": 3
+  },
+  {
+    "slide": 10,
+    "title": "Intégration dans la CI/CD",
+    "preservedElements": 2
+  },
+  {
+    "slide": 11,
+    "title": "Résultats et difficultés rencontrées",
+    "preservedElements": 3
+  },
+  {
+    "slide": 12,
+    "title": "Bilan, limites et perspectives",
+    "preservedElements": 3
+  },
+  {
+    "slide": 13,
+    "title": "Merci pour votre attention",
+    "preservedElements": 2
+  }
+]

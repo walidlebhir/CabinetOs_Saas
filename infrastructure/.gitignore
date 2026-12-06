@@ -8,10 +8,5 @@ crash.log
 
 # Plans locaux : peuvent contenir des secrets
 *.tfplan
-destroy-reviewed.log
-
-prepare-destroy.log
-finish-destroy.log
-
-resume-destroy.log
-resume-destroy-apply.log
+*.log
+.local/

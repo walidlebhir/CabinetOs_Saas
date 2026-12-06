@@ -33,6 +33,7 @@ resource "aws_vpc" "main" {
   })
 }
 
+
 # --- Public Subnets ---
 
 resource "aws_subnet" "public" {
@@ -79,6 +80,7 @@ resource "aws_subnet" "private_db" {
   })
 }
 
+
 # --- Internet Gateway ---
 
 resource "aws_internet_gateway" "main" {
@@ -89,12 +91,14 @@ resource "aws_internet_gateway" "main" {
   })
 }
 
+
 # --- NAT Gateway unique ---
 # Les appels AWS (ECR, S3, Logs, Secrets Manager) passent par les VPC endpoints
 # definis dans le module deployment et ne traversent donc pas le NAT.
 # Le NAT restant sert uniquement au trafic sortant sans endpoint (SMTP Gmail,
 # appels externes eventuels). Un seul suffit : le trafic est faible et non critique.
 
+# --> elastic ip qui permet au private subnet de comuniquer avec l'internet apartir de cette ip address 
 resource "aws_eip" "nat" {
   domain = "vpc"
 
@@ -104,6 +108,7 @@ resource "aws_eip" "nat" {
 }
 
 resource "aws_nat_gateway" "main" {
+
   allocation_id = aws_eip.nat.id
   subnet_id     = aws_subnet.public[0].id
 
@@ -114,8 +119,10 @@ resource "aws_nat_gateway" "main" {
   })
 }
 
-# --- Public route table (IGW) ---
 
+
+# --- Public route table (IGW) ---
+# ---comment un trafic réseau doit etre acheminé 
 resource "aws_route_table" "public" {
   vpc_id = aws_vpc.main.id
 
@@ -129,13 +136,14 @@ resource "aws_route_table" "public" {
     Tier = "public"
   })
 }
-
+#association de route table avec public subnet : 
 resource "aws_route_table_association" "public" {
   count = 2
 
   subnet_id      = aws_subnet.public[count.index].id
   route_table_id = aws_route_table.public.id
 }
+
 
 # --- Private app route tables (endpoints AWS + NAT de secours) ---
 # La route vers le prefix list S3 est ajoutee par le gateway endpoint et

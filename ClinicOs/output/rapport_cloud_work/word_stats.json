@@ -1,0 +1,163 @@
+{
+  "Pages": 40,
+  "Words": 10506,
+  "Footnotes": 20,
+  "TablesOfContents": 1,
+  "Images": 34,
+  "Docx": "C:\\Users\\PC\\Desktop\\CabinetOs_Saas\\ClinicOs\\output\\rapport_cloud\\Rapport_ClinicOs_Infrastructure_Cloud.docx",
+  "Pdf": "C:\\Users\\PC\\Desktop\\CabinetOs_Saas\\ClinicOs\\output\\rapport_cloud\\Rapport_ClinicOs_Infrastructure_Cloud.pdf",
+  "PageMap": [
+    {
+      "Title": "Résumé et mots-clés",
+      "Page": 3
+    },
+    {
+      "Title": "Introduction générale",
+      "Page": 4
+    },
+    {
+      "Title": "1. Le SaaS médical et ses exigences",
+      "Page": 5
+    },
+    {
+      "Title": "1.1 Besoins et critères d’acceptation",
+      "Page": 6
+    },
+    {
+      "Title": "1.2 Méthode et validité des preuves",
+      "Page": 7
+    },
+    {
+      "Title": "2. Conception de l’architecture cloud",
+      "Page": 8
+    },
+    {
+      "Title": "2.1 Vue globale de la solution",
+      "Page": 9
+    },
+    {
+      "Title": "2.2 Mutualisation et frontières SaaS",
+      "Page": 10
+    },
+    {
+      "Title": "2.3 VPC et plan d’adressage",
+      "Page": 11
+    },
+    {
+      "Title": "2.4 Sous-réseaux et routage",
+      "Page": 12
+    },
+    {
+      "Title": "2.5 Internet Gateway et NAT Gateway",
+      "Page": 13
+    },
+    {
+      "Title": "2.6 Contrôle des flux réseau",
+      "Page": 14
+    },
+    {
+      "Title": "2.7 Accès privé aux services AWS",
+      "Page": 15
+    },
+    {
+      "Title": "3. Réalisation avec Terraform",
+      "Page": 16
+    },
+    {
+      "Title": "3.1 Bootstrap et état distant",
+      "Page": 17
+    },
+    {
+      "Title": "3.2 Variables et ressources réseau",
+      "Page": 18
+    },
+    {
+      "Title": "3.3 Assemblage du module réseau",
+      "Page": 19
+    },
+    {
+      "Title": "3.4 Planification et détection de dérive",
+      "Page": 20
+    },
+    {
+      "Title": "3.5 Provisionnement et sorties",
+      "Page": 21
+    },
+    {
+      "Title": "3.6 Reproductibilité et protection de l’état",
+      "Page": 22
+    },
+    {
+      "Title": "4. Services AWS et exploitation",
+      "Page": 23
+    },
+    {
+      "Title": "4.1 Images Docker et registre ECR",
+      "Page": 24
+    },
+    {
+      "Title": "4.2 ALB et exposition de l’application",
+      "Page": 25
+    },
+    {
+      "Title": "4.3 Persistance avec RDS PostgreSQL",
+      "Page": 26
+    },
+    {
+      "Title": "4.4 Cache Redis et dépendance applicative",
+      "Page": 27
+    },
+    {
+      "Title": "4.5 Stockage documentaire privé sur S3",
+      "Page": 28
+    },
+    {
+      "Title": "4.6 Identités, secrets et portée des droits",
+      "Page": 29
+    },
+    {
+      "Title": "4.7 Journaux et observabilité",
+      "Page": 30
+    },
+    {
+      "Title": "5. Intégration et déploiement continus",
+      "Page": 31
+    },
+    {
+      "Title": "5.1 Contrôles avant livraison",
+      "Page": 32
+    },
+    {
+      "Title": "5.2 Livraison et paramètres de build",
+      "Page": 33
+    },
+    {
+      "Title": "5.3 Fin de livraison et retour arrière",
+      "Page": 34
+    },
+    {
+      "Title": "6. Évaluation du parcours applicatif",
+      "Page": 35
+    },
+    {
+      "Title": "6.1 Résultats et tests complémentaires",
+      "Page": 36
+    },
+    {
+      "Title": "6.2 Résilience et modèle économique",
+      "Page": 37
+    },
+    {
+      "Title": "Conclusion générale et perspectives",
+      "Page": 38
+    },
+    {
+      "Title": "Références bibliographiques",
+      "Page": 39
+    },
+    {
+      "Title": "Sources du projet et traçabilité",
+      "Page": 40
+    }
+  ]
+}

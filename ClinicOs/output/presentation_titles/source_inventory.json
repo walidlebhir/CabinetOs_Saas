@@ -1,0 +1,2427 @@
+[
+  {
+    "part": "ppt/slides/slide1.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "Freeform 2",
+        "text": [],
+        "geometry": [
+          {
+            "x": "-2080009",
+            "y": "-1519728"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "3",
+        "name": "Freeform 3",
+        "text": [],
+        "geometry": [
+          {
+            "x": "14695454",
+            "y": "6826250"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "4",
+        "name": "Freeform 4",
+        "text": [],
+        "geometry": [
+          {
+            "x": "14536223",
+            "y": "1044602"
+          },
+          {
+            "cx": "502078",
+            "cy": "502078"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "5",
+        "name": "TextBox 5",
+        "text": [
+          "www.reallygreatsite.com"
+        ],
+        "geometry": [
+          {
+            "x": "1076901",
+            "y": "8816975"
+          },
+          {
+            "cx": "6121016",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "name": "TextBox 6",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "14695454",
+            "y": "1041641"
+          },
+          {
+            "cx": "2563846",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "name": "AutoShape 7",
+        "text": [],
+        "geometry": [
+          {
+            "x": "1322033",
+            "y": "7299371"
+          },
+          {
+            "cx": "6492240",
+            "cy": "0"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "8",
+        "name": "Freeform 8",
+        "text": [],
+        "geometry": [
+          {
+            "x": "8401626",
+            "y": "3211170"
+          },
+          {
+            "cx": "8564342",
+            "cy": "3864659"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "9",
+        "name": "TextBox 9",
+        "text": [
+          "DIGI",
+          "TAL EVOLUTION COMPUTER"
+        ],
+        "geometry": [
+          {
+            "x": "1322033",
+            "y": "3173367"
+          },
+          {
+            "cx": "6790245",
+            "cy": "3759199"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "9999",
+            "b": "true"
+          },
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "9999"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": "ppt/slides/slide2.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "Freeform 2",
+        "text": [],
+        "geometry": [
+          {
+            "x": "13597698",
+            "y": "-1769921"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "3",
+        "name": "Freeform 3",
+        "text": [],
+        "geometry": [
+          {
+            "x": "-3108709",
+            "y": "7013575"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "5",
+        "name": "Freeform 5",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "cx": "669437",
+            "cy": "669437"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "6",
+        "name": "TextBox 6",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "212309",
+            "y": "18277"
+          },
+          {
+            "cx": "3418461",
+            "cy": "566208"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "name": "Freeform 8",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "cx": "812800",
+            "cy": "812800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "9",
+        "name": "TextBox 9",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          ". Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae."
+        ],
+        "geometry": [
+          {
+            "x": "1564751",
+            "y": "5359164"
+          },
+          {
+            "cx": "7688058",
+            "cy": "2193925"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "name": "TextBox 10",
+        "text": [
+          "MECHANIC",
+          "AL CALCULATORS"
+        ],
+        "geometry": [
+          {
+            "x": "1564751",
+            "y": "2914886"
+          },
+          {
+            "cx": "7913187",
+            "cy": "2014856"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "8000",
+            "b": "true"
+          },
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          }
+        ]
+      },
+      {
+        "id": "11",
+        "name": "TextBox 11",
+        "text": [
+          "www.reallygreatsite.com"
+        ],
+        "geometry": [
+          {
+            "x": "11138284",
+            "y": "8816975"
+          },
+          {
+            "cx": "6121016",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": "ppt/slides/slide3.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "Freeform 2",
+        "text": [],
+        "geometry": [
+          {
+            "x": "2200037",
+            "y": "3033718"
+          },
+          {
+            "cx": "4598979",
+            "cy": "4219563"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "3",
+        "name": "TextBox 3",
+        "text": [
+          "VACUUM",
+          " TUBES"
+        ],
+        "geometry": [
+          {
+            "x": "8795636",
+            "y": "3459169"
+          },
+          {
+            "cx": "7292327",
+            "cy": "1033781"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          },
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "name": "TextBox 4",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          ". Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae."
+        ],
+        "geometry": [
+          {
+            "x": "8795636",
+            "y": "4814881"
+          },
+          {
+            "cx": "7292327",
+            "cy": "2193925"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "name": "Freeform 5",
+        "text": [],
+        "geometry": [
+          {
+            "x": "-2080009",
+            "y": "-1519728"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "6",
+        "name": "Freeform 6",
+        "text": [],
+        "geometry": [
+          {
+            "x": "14695454",
+            "y": "6826250"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "7",
+        "name": "Freeform 7",
+        "text": [],
+        "geometry": [
+          {
+            "x": "14536223",
+            "y": "1044602"
+          },
+          {
+            "cx": "502078",
+            "cy": "502078"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "8",
+        "name": "TextBox 8",
+        "text": [
+          "www.reallygreatsite.com"
+        ],
+        "geometry": [
+          {
+            "x": "1076901",
+            "y": "8816975"
+          },
+          {
+            "cx": "6121016",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "name": "TextBox 9",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "14695454",
+            "y": "1041641"
+          },
+          {
+            "cx": "2563846",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": "ppt/slides/slide4.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "Freeform 2",
+        "text": [],
+        "geometry": [
+          {
+            "x": "13597698",
+            "y": "-1769921"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "3",
+        "name": "Freeform 3",
+        "text": [],
+        "geometry": [
+          {
+            "x": "-3108709",
+            "y": "7013575"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "5",
+        "name": "Freeform 5",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "cx": "669437",
+            "cy": "669437"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "6",
+        "name": "TextBox 6",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "212309",
+            "y": "18277"
+          },
+          {
+            "cx": "3418461",
+            "cy": "566208"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "name": "Freeform 7",
+        "text": [],
+        "geometry": [
+          {
+            "x": "12919032",
+            "y": "2195666"
+          },
+          {
+            "cx": "2350897",
+            "cy": "5895667"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "8",
+        "name": "TextBox 8",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          ". Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae."
+        ],
+        "geometry": [
+          {
+            "x": "3018071",
+            "y": "5359164"
+          },
+          {
+            "cx": "6565455",
+            "cy": "2193925"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "name": "TextBox 9",
+        "text": [
+          "TRANSISTOR",
+          " REVOLUTION"
+        ],
+        "geometry": [
+          {
+            "x": "3018071",
+            "y": "2914886"
+          },
+          {
+            "cx": "7913187",
+            "cy": "2014856"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "8000",
+            "b": "true"
+          },
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "name": "TextBox 10",
+        "text": [
+          "www.reallygreatsite.com"
+        ],
+        "geometry": [
+          {
+            "x": "11138284",
+            "y": "8816975"
+          },
+          {
+            "cx": "6121016",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": "ppt/slides/slide5.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "Freeform 2",
+        "text": [],
+        "geometry": [
+          {
+            "x": "14695454",
+            "y": "6826250"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "3",
+        "name": "Freeform 3",
+        "text": [],
+        "geometry": [
+          {
+            "x": "14536223",
+            "y": "1044602"
+          },
+          {
+            "cx": "502078",
+            "cy": "502078"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "5",
+        "name": "Freeform 5",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "cx": "907214",
+            "cy": "1274980"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "6",
+        "name": "TextBox 6",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          ". Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae."
+        ],
+        "geometry": [
+          {
+            "x": "8795636",
+            "y": "5287414"
+          },
+          {
+            "cx": "7292327",
+            "cy": "2193925"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "name": "TextBox 7",
+        "text": [
+          "INTEGRATED CIRCUIT",
+          "S"
+        ],
+        "geometry": [
+          {
+            "x": "8795636",
+            "y": "2986636"
+          },
+          {
+            "cx": "7292327",
+            "cy": "2014856"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          },
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "name": "TextBox 8",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "14695454",
+            "y": "1041641"
+          },
+          {
+            "cx": "2563846",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "name": "Freeform 9",
+        "text": [],
+        "geometry": [
+          {
+            "x": "-2080009",
+            "y": "-1519728"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      }
+    ]
+  },
+  {
+    "part": "ppt/slides/slide6.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "Freeform 2",
+        "text": [],
+        "geometry": [
+          {
+            "x": "13597698",
+            "y": "-1769921"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "3",
+        "name": "Freeform 3",
+        "text": [],
+        "geometry": [
+          {
+            "x": "-3108709",
+            "y": "7013575"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "5",
+        "name": "Freeform 5",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "cx": "669437",
+            "cy": "669437"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "6",
+        "name": "TextBox 6",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "212309",
+            "y": "18277"
+          },
+          {
+            "cx": "3418461",
+            "cy": "566208"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "name": "Freeform 7",
+        "text": [],
+        "geometry": [
+          {
+            "x": "10682962",
+            "y": "2430263"
+          },
+          {
+            "cx": "5419691",
+            "cy": "5426474"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "8",
+        "name": "TextBox 8",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          ". Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae."
+        ],
+        "geometry": [
+          {
+            "x": "2185347",
+            "y": "5359164"
+          },
+          {
+            "cx": "6565455",
+            "cy": "2193925"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "name": "TextBox 9",
+        "text": [
+          "PERSONAL",
+          " COMPUTERS"
+        ],
+        "geometry": [
+          {
+            "x": "2185347",
+            "y": "2914886"
+          },
+          {
+            "cx": "7239625",
+            "cy": "2014856"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "8000",
+            "b": "true"
+          },
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "name": "TextBox 10",
+        "text": [
+          "www.reallygreatsite.com"
+        ],
+        "geometry": [
+          {
+            "x": "11138284",
+            "y": "8816975"
+          },
+          {
+            "cx": "6121016",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": "ppt/slides/slide7.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "Freeform 2",
+        "text": [],
+        "geometry": [
+          {
+            "x": "14695454",
+            "y": "6826250"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "3",
+        "name": "Freeform 3",
+        "text": [],
+        "geometry": [
+          {
+            "x": "14536223",
+            "y": "1044602"
+          },
+          {
+            "cx": "502078",
+            "cy": "502078"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "4",
+        "name": "Freeform 4",
+        "text": [],
+        "geometry": [
+          {
+            "x": "-2080009",
+            "y": "-1519728"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "5",
+        "name": "Freeform 5",
+        "text": [],
+        "geometry": [
+          {
+            "x": "2071559",
+            "y": "2194329"
+          },
+          {
+            "cx": "4611430",
+            "cy": "5898341"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "6",
+        "name": "TextBox 6",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          ". Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae."
+        ],
+        "geometry": [
+          {
+            "x": "8976816",
+            "y": "5359164"
+          },
+          {
+            "cx": "6565455",
+            "cy": "2193925"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "name": "TextBox 7",
+        "text": [
+          "GRAPHICAL",
+          " USER INTERFACE"
+        ],
+        "geometry": [
+          {
+            "x": "8976816",
+            "y": "2914886"
+          },
+          {
+            "cx": "7239625",
+            "cy": "2014856"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "8000",
+            "b": "true"
+          },
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "name": "TextBox 8",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "14695454",
+            "y": "1041641"
+          },
+          {
+            "cx": "2563846",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "name": "TextBox 9",
+        "text": [
+          "www.reallygreatsite.com"
+        ],
+        "geometry": [
+          {
+            "x": "1076901",
+            "y": "8816975"
+          },
+          {
+            "cx": "6121016",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": "ppt/slides/slide8.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "Freeform 2",
+        "text": [],
+        "geometry": [
+          {
+            "x": "-3108709",
+            "y": "7013575"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "4",
+        "name": "Freeform 4",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "cx": "669437",
+            "cy": "669437"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "5",
+        "name": "TextBox 5",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "212309",
+            "y": "18277"
+          },
+          {
+            "cx": "3418461",
+            "cy": "566208"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "name": "Freeform 6",
+        "text": [],
+        "geometry": [
+          {
+            "x": "2040281",
+            "y": "3858067"
+          },
+          {
+            "cx": "4647105",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "7",
+        "name": "TextBox 7",
+        "text": [
+          "INTERNE",
+          "T AGE"
+        ],
+        "geometry": [
+          {
+            "x": "1324030",
+            "y": "2495108"
+          },
+          {
+            "cx": "7239625",
+            "cy": "1033781"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "8000",
+            "b": "true"
+          },
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "name": "TextBox 8",
+        "text": [
+          "www.reallygreatsite.com"
+        ],
+        "geometry": [
+          {
+            "x": "11138284",
+            "y": "8816975"
+          },
+          {
+            "cx": "6121016",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "name": "TextBox 9",
+        "text": [
+          "Global Connectivity"
+        ],
+        "geometry": [
+          {
+            "x": "9810309",
+            "y": "1409453"
+          },
+          {
+            "cx": "4388483",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "name": "TextBox 10",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vel fringilla nisl. Maecenas pellentesque dui at eros tristique, a placerat ligula pretium."
+        ],
+        "geometry": [
+          {
+            "x": "9810309",
+            "y": "1926978"
+          },
+          {
+            "cx": "7448991",
+            "cy": "1755775"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "11",
+        "name": "TextBox 11",
+        "text": [
+          "Democratization of Information"
+        ],
+        "geometry": [
+          {
+            "x": "9810309",
+            "y": "4016622"
+          },
+          {
+            "cx": "6503395",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "12",
+        "name": "TextBox 12",
+        "text": [
+          "E-commerce Revolution"
+        ],
+        "geometry": [
+          {
+            "x": "9810309",
+            "y": "6537572"
+          },
+          {
+            "cx": "4567479",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "13",
+        "name": "TextBox 13",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vel fringilla nisl. Maecenas pellentesque dui at eros tristique, a placerat ligula pretium."
+        ],
+        "geometry": [
+          {
+            "x": "9810309",
+            "y": "4534147"
+          },
+          {
+            "cx": "7448991",
+            "cy": "1755775"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "14",
+        "name": "TextBox 14",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vel fringilla nisl. Maecenas pellentesque dui at eros tristique, a placerat ligula pretium."
+        ],
+        "geometry": [
+          {
+            "x": "9810309",
+            "y": "7055097"
+          },
+          {
+            "cx": "7448991",
+            "cy": "1755775"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": "ppt/slides/slide9.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "Freeform 2",
+        "text": [],
+        "geometry": [
+          {
+            "x": "13597698",
+            "y": "-1769921"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "3",
+        "name": "Freeform 3",
+        "text": [],
+        "geometry": [
+          {
+            "x": "-3108709",
+            "y": "7013575"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "5",
+        "name": "Freeform 5",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "cx": "669437",
+            "cy": "669437"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "6",
+        "name": "TextBox 6",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "212309",
+            "y": "18277"
+          },
+          {
+            "cx": "3418461",
+            "cy": "566208"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "name": "Freeform 8",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "cx": "812800",
+            "cy": "812800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "9",
+        "name": "TextBox 9",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          ". Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae."
+        ],
+        "geometry": [
+          {
+            "x": "1564751",
+            "y": "5359164"
+          },
+          {
+            "cx": "7688058",
+            "cy": "2193925"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "name": "TextBox 10",
+        "text": [
+          "QUANTUM",
+          " COMPUTING"
+        ],
+        "geometry": [
+          {
+            "x": "1564751",
+            "y": "2914886"
+          },
+          {
+            "cx": "7913187",
+            "cy": "2014856"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "8000",
+            "b": "true"
+          },
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          }
+        ]
+      },
+      {
+        "id": "11",
+        "name": "TextBox 11",
+        "text": [
+          "www.reallygreatsite.com"
+        ],
+        "geometry": [
+          {
+            "x": "11138284",
+            "y": "8816975"
+          },
+          {
+            "cx": "6121016",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": "ppt/slides/slide10.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "Freeform 2",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "6213717"
+          },
+          {
+            "cx": "18288000",
+            "cy": "7800559"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "3",
+        "name": "Freeform 3",
+        "text": [],
+        "geometry": [
+          {
+            "x": "13597698",
+            "y": "-1769921"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "5",
+        "name": "Freeform 5",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "cx": "669437",
+            "cy": "669437"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "6",
+        "name": "TextBox 6",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "212309",
+            "y": "18277"
+          },
+          {
+            "cx": "3418461",
+            "cy": "566208"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "name": "TextBox 7",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          ". Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae."
+        ],
+        "geometry": [
+          {
+            "x": "3452200",
+            "y": "4151001"
+          },
+          {
+            "cx": "11383600",
+            "cy": "1317625"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "name": "TextBox 8",
+        "text": [
+          "CYBERSEC",
+          "URITY CHALLENGES"
+        ],
+        "geometry": [
+          {
+            "x": "2358236",
+            "y": "2914886"
+          },
+          {
+            "cx": "13571528",
+            "cy": "1033781"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          },
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": "ppt/slides/slide11.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "Freeform 2",
+        "text": [],
+        "geometry": [
+          {
+            "x": "13597698",
+            "y": "-1769921"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "3",
+        "name": "Freeform 3",
+        "text": [],
+        "geometry": [
+          {
+            "x": "-3108709",
+            "y": "7013575"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "5",
+        "name": "Freeform 5",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "cx": "669437",
+            "cy": "669437"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "6",
+        "name": "TextBox 6",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "212309",
+            "y": "18277"
+          },
+          {
+            "cx": "3418461",
+            "cy": "566208"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "name": "Freeform 7",
+        "text": [],
+        "geometry": [
+          {
+            "x": "11333657",
+            "y": "2771291"
+          },
+          {
+            "cx": "4684034",
+            "cy": "4744417"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "8",
+        "name": "TextBox 8",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          ". Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae."
+        ],
+        "geometry": [
+          {
+            "x": "2270310",
+            "y": "5359164"
+          },
+          {
+            "cx": "6565455",
+            "cy": "2193925"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "name": "TextBox 9",
+        "text": [
+          "ETHICAL",
+          " CONSIDERATIONS"
+        ],
+        "geometry": [
+          {
+            "x": "2270310",
+            "y": "2914886"
+          },
+          {
+            "cx": "7895441",
+            "cy": "2014856"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "8000",
+            "b": "true"
+          },
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "name": "TextBox 10",
+        "text": [
+          "www.reallygreatsite.com"
+        ],
+        "geometry": [
+          {
+            "x": "11138284",
+            "y": "8816975"
+          },
+          {
+            "cx": "6121016",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "part": "ppt/slides/slide12.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "Freeform 2",
+        "text": [],
+        "geometry": [
+          {
+            "x": "14695454",
+            "y": "6826250"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "3",
+        "name": "Freeform 3",
+        "text": [],
+        "geometry": [
+          {
+            "x": "14536223",
+            "y": "1044602"
+          },
+          {
+            "cx": "502078",
+            "cy": "502078"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "5",
+        "name": "Freeform 5",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "cx": "907214",
+            "cy": "1274980"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "6",
+        "name": "TextBox 6",
+        "text": [
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+          ". Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae."
+        ],
+        "geometry": [
+          {
+            "x": "8795636",
+            "y": "5280963"
+          },
+          {
+            "cx": "7292327",
+            "cy": "2193925"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "name": "TextBox 7",
+        "text": [
+          "FUTURE PROSPECTS"
+        ],
+        "geometry": [
+          {
+            "x": "8795636",
+            "y": "2993087"
+          },
+          {
+            "cx": "7292327",
+            "cy": "2014856"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "name": "TextBox 8",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "14695454",
+            "y": "1041641"
+          },
+          {
+            "cx": "2563846",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "name": "Freeform 9",
+        "text": [],
+        "geometry": [
+          {
+            "x": "-2080009",
+            "y": "-1519728"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      }
+    ]
+  },
+  {
+    "part": "ppt/slides/slide13.xml",
+    "shapes": [
+      {
+        "id": "2",
+        "name": "TextBox 2",
+        "text": [
+          "THANK YOU"
+        ],
+        "geometry": [
+          {
+            "x": "1028700",
+            "y": "3234125"
+          },
+          {
+            "cx": "6804488",
+            "cy": "1033781"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "8000",
+            "strike": "noStrike",
+            "u": "none"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "name": "TextBox 3",
+        "text": [
+          "PHONE"
+        ],
+        "geometry": [
+          {
+            "x": "1028700",
+            "y": "4742250"
+          },
+          {
+            "cx": "2043654",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "4",
+        "name": "TextBox 4",
+        "text": [
+          "ADDRESS"
+        ],
+        "geometry": [
+          {
+            "x": "6677595",
+            "y": "6303972"
+          },
+          {
+            "cx": "2043654",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "5",
+        "name": "TextBox 5",
+        "text": [
+          "+123-456-7890"
+        ],
+        "geometry": [
+          {
+            "x": "1028700",
+            "y": "5230406"
+          },
+          {
+            "cx": "3241635",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "6",
+        "name": "TextBox 6",
+        "text": [
+          "WEBSITE"
+        ],
+        "geometry": [
+          {
+            "x": "1028700",
+            "y": "6303972"
+          },
+          {
+            "cx": "2164375",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "7",
+        "name": "TextBox 7",
+        "text": [
+          "WWW.REALLYGREATSITE.COM"
+        ],
+        "geometry": [
+          {
+            "x": "1028700",
+            "y": "6792525"
+          },
+          {
+            "cx": "4978393",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "8",
+        "name": "TextBox 8",
+        "text": [
+          "EMAIL"
+        ],
+        "geometry": [
+          {
+            "x": "6677595",
+            "y": "4742250"
+          },
+          {
+            "cx": "1855102",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "b": "true",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "9",
+        "name": "TextBox 9",
+        "text": [
+          "HELLO@REALLYGREATSITE.COM"
+        ],
+        "geometry": [
+          {
+            "x": "6677595",
+            "y": "5230406"
+          },
+          {
+            "cx": "5152678",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "10",
+        "name": "TextBox 10",
+        "text": [
+          "123 ANYWHERE ST., ANY CITY"
+        ],
+        "geometry": [
+          {
+            "x": "6677595",
+            "y": "6792525"
+          },
+          {
+            "cx": "5152678",
+            "cy": "441325"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      },
+      {
+        "id": "11",
+        "name": "Freeform 11",
+        "text": [],
+        "geometry": [
+          {
+            "x": "11568466",
+            "y": "-1773049"
+          },
+          {
+            "cx": "9225459",
+            "cy": "6105576"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "12",
+        "name": "Freeform 12",
+        "text": [],
+        "geometry": [
+          {
+            "x": "-2699521",
+            "y": "7046525"
+          },
+          {
+            "cx": "6217418",
+            "cy": "4114800"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "14",
+        "name": "Freeform 14",
+        "text": [],
+        "geometry": [
+          {
+            "x": "0",
+            "y": "0"
+          },
+          {
+            "cx": "669437",
+            "cy": "669437"
+          }
+        ],
+        "runs": []
+      },
+      {
+        "id": "15",
+        "name": "TextBox 15",
+        "text": [
+          "W",
+          "ardiere Inc."
+        ],
+        "geometry": [
+          {
+            "x": "212309",
+            "y": "18277"
+          },
+          {
+            "cx": "3418461",
+            "cy": "566208"
+          }
+        ],
+        "runs": [
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          },
+          {
+            "lang": "en-US",
+            "sz": "2499"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -22,6 +22,7 @@ variable "state_bucket_name" {
   default     = "medical-saas-tfstate-eu-west-3-20261122"
 }
 
+
 variable "lock_table_name" {
   description = "DynamoDB table used for state locking"
   type        = string

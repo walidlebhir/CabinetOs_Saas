@@ -1,6 +1,7 @@
 # Etat Terraform chiffre et verrouille. Ce dossier s'applique UNE FOIS,
 # manuellement, avant de configurer le backend S3 du module racine.
 
+
 terraform {
   required_version = ">= 1.6.0"
 

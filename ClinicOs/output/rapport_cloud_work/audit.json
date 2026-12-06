@@ -1,0 +1,251 @@
+{
+  "pages": 40,
+  "first_page_blank": true,
+  "source_images": 34,
+  "figures": 31,
+  "footnotes": 20,
+  "toc_links": 38,
+  "word_words": 10506,
+  "pages_detail": [
+    {
+      "page": 1,
+      "characters": 0,
+      "images": 0,
+      "links": 0
+    },
+    {
+      "page": 2,
+      "characters": 6230,
+      "images": 0,
+      "links": 38
+    },
+    {
+      "page": 3,
+      "characters": 2552,
+      "images": 0,
+      "links": 0
+    },
+    {
+      "page": 4,
+      "characters": 2830,
+      "images": 0,
+      "links": 0
+    },
+    {
+      "page": 5,
+      "characters": 3052,
+      "images": 0,
+      "links": 2
+    },
+    {
+      "page": 6,
+      "characters": 2140,
+      "images": 0,
+      "links": 0
+    },
+    {
+      "page": 7,
+      "characters": 2779,
+      "images": 0,
+      "links": 0
+    },
+    {
+      "page": 8,
+      "characters": 2282,
+      "images": 0,
+      "links": 0
+    },
+    {
+      "page": 9,
+      "characters": 1547,
+      "images": 1,
+      "links": 0
+    },
+    {
+      "page": 10,
+      "characters": 1736,
+      "images": 1,
+      "links": 1
+    },
+    {
+      "page": 11,
+      "characters": 1538,
+      "images": 2,
+      "links": 0
+    },
+    {
+      "page": 12,
+      "characters": 1631,
+      "images": 2,
+      "links": 1
+    },
+    {
+      "page": 13,
+      "characters": 1440,
+      "images": 2,
+      "links": 0
+    },
+    {
+      "page": 14,
+      "characters": 1587,
+      "images": 1,
+      "links": 0
+    },
+    {
+      "page": 15,
+      "characters": 1717,
+      "images": 1,
+      "links": 2
+    },
+    {
+      "page": 16,
+      "characters": 1739,
+      "images": 1,
+      "links": 0
+    },
+    {
+      "page": 17,
+      "characters": 1634,
+      "images": 2,
+      "links": 1
+    },
+    {
+      "page": 18,
+      "characters": 1502,
+      "images": 2,
+      "links": 0
+    },
+    {
+      "page": 19,
+      "characters": 1509,
+      "images": 2,
+      "links": 0
+    },
+    {
+      "page": 20,
+      "characters": 1579,
+      "images": 1,
+      "links": 1
+    },
+    {
+      "page": 21,
+      "characters": 1113,
+      "images": 2,
+      "links": 0
+    },
+    {
+      "page": 22,
+      "characters": 2511,
+      "images": 0,
+      "links": 1
+    },
+    {
+      "page": 23,
+      "characters": 1502,
+      "images": 1,
+      "links": 1
+    },
+    {
+      "page": 24,
+      "characters": 1396,
+      "images": 1,
+      "links": 0
+    },
+    {
+      "page": 25,
+      "characters": 1529,
+      "images": 1,
+      "links": 1
+    },
+    {
+      "page": 26,
+      "characters": 2260,
+      "images": 0,
+      "links": 1
+    },
+    {
+      "page": 27,
+      "characters": 1577,
+      "images": 1,
+      "links": 1
+    },
+    {
+      "page": 28,
+      "characters": 1584,
+      "images": 1,
+      "links": 1
+    },
+    {
+      "page": 29,
+      "characters": 2600,
+      "images": 0,
+      "links": 1
+    },
+    {
+      "page": 30,
+      "characters": 1932,
+      "images": 1,
+      "links": 1
+    },
+    {
+      "page": 31,
+      "characters": 1419,
+      "images": 1,
+      "links": 0
+    },
+    {
+      "page": 32,
+      "characters": 1490,
+      "images": 2,
+      "links": 0
+    },
+    {
+      "page": 33,
+      "characters": 1449,
+      "images": 1,
+      "links": 0
+    },
+    {
+      "page": 34,
+      "characters": 1594,
+      "images": 1,
+      "links": 1
+    },
+    {
+      "page": 35,
+      "characters": 1178,
+      "images": 3,
+      "links": 0
+    },
+    {
+      "page": 36,
+      "characters": 2131,
+      "images": 0,
+      "links": 0
+    },
+    {
+      "page": 37,
+      "characters": 2471,
+      "images": 0,
+      "links": 3
+    },
+    {
+      "page": 38,
+      "characters": 2876,
+      "images": 0,
+      "links": 0
+    },
+    {
+      "page": 39,
+      "characters": 2256,
+      "images": 0,
+      "links": 20
+    },
+    {
+      "page": 40,
+      "characters": 2432,
+      "images": 0,
+      "links": 0
+    }
+  ]
+}

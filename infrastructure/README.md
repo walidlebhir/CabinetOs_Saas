@@ -151,3 +151,10 @@ Encore ouverts (non bloquants pour le premier déploiement) :
 ## Reparation du verrouillage (decembre 2026)
 
 Le backend utilise maintenant use_lockfile = true. La table DynamoDB historique n'est plus requise pour le module racine. Apres modification de backend.hcl, executer terraform init -reconfigure -backend-config backend.hcl. Ne pas utiliser -lock=false.
+## Fichiers locaux et nettoyage
+
+Les caches `.terraform/`, les plans `*.tfplan` et les logs `*.log` sont generes localement et ignores par Git. Les fichiers `.terraform.lock.hcl` sont conserves pour fixer les versions des providers.
+
+Les anciens etats de recuperation et sauvegardes sont regroupes dans `.local/state-backups/`, ignore par Git. L'etat local actif `bootstrap/terraform.tfstate` reste a son emplacement. Ces sauvegardes peuvent contenir des secrets et doivent rester privees.
+
+Apres suppression des caches, relancer `terraform init -reconfigure -backend-config backend.hcl` depuis ce dossier avant un prochain plan. Pour `bootstrap/`, utiliser `terraform init`. La valeur `key` du backend S3 doit correspondre a l'environnement vise.

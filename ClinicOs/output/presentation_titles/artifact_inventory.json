@@ -1,0 +1,1764 @@
+[
+  {
+    "id": "sl/y90nupkv",
+    "index": 0,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/547294r6",
+        "kind": "shape",
+        "name": "Freeform 2",
+        "position": {
+          "left": -218.37,
+          "top": -159.55,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/k3yl0zql",
+        "kind": "shape",
+        "name": "Freeform 3",
+        "position": {
+          "left": 1542.83,
+          "top": 716.67,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/7qp4be9c",
+        "kind": "shape",
+        "name": "Freeform 4",
+        "position": {
+          "left": 1526.11,
+          "top": 109.67,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/65g3298r",
+        "kind": "textbox",
+        "name": "TextBox 5",
+        "text": "www.reallygreatsite.com",
+        "position": {
+          "left": 113.06,
+          "top": 925.67,
+          "width": 642.63,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/ts7md4r2",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 1542.83,
+          "top": 109.36,
+          "width": 269.17,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/sryl4zqx",
+        "kind": "shape",
+        "name": "AutoShape 7",
+        "position": {
+          "left": 138.8,
+          "top": 766.34,
+          "width": 681.6,
+          "height": 0
+        }
+      },
+      {
+        "id": "sh/fu94fe98",
+        "kind": "shape",
+        "name": "Freeform 8",
+        "position": {
+          "left": 882.06,
+          "top": 337.13,
+          "width": 899.14,
+          "height": 405.74
+        }
+      },
+      {
+        "id": "sh/utg3698n",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "DIGITAL EVOLUTION COMPUTER",
+        "position": {
+          "left": 138.8,
+          "top": 333.16,
+          "width": 712.89,
+          "height": 394.67
+        },
+        "style": {
+          "fontSize": 133.32,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/hwbqtkby",
+    "index": 1,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/9072xkry",
+        "kind": "shape",
+        "name": "Freeform 2",
+        "position": {
+          "left": 1427.58,
+          "top": -185.82,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/ozy1ofad",
+        "kind": "shape",
+        "name": "Freeform 3",
+        "position": {
+          "left": -326.37,
+          "top": 736.33,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/a10jqpsj",
+        "kind": "shape",
+        "name": "Freeform 5",
+        "position": {
+          "left": 108,
+          "top": 108,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/x4r21kru",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 124.72,
+          "top": 109.44,
+          "width": 269.17,
+          "height": 44.58
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/r65knqtk",
+        "kind": "shape",
+        "name": "Freeform 8",
+        "position": {
+          "left": 1204.92,
+          "top": 264.6,
+          "width": 550.8,
+          "height": 550.8
+        }
+      },
+      {
+        "id": "sh/q5wjelsz",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae.",
+        "position": {
+          "left": 164.28,
+          "top": 562.64,
+          "width": 807.15,
+          "height": 230.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/ove9o7yd",
+        "kind": "textbox",
+        "name": "TextBox 10",
+        "text": "MECHANICAL CALCULATORS",
+        "position": {
+          "left": 164.28,
+          "top": 306.02,
+          "width": 830.78,
+          "height": 211.53
+        },
+        "style": {
+          "fontSize": 106.67,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/9wnqhczy",
+        "kind": "textbox",
+        "name": "TextBox 11",
+        "text": "www.reallygreatsite.com",
+        "position": {
+          "left": 1169.37,
+          "top": 925.67,
+          "width": 642.63,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/ofy9wn61",
+    "index": 2,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/cza94vmx",
+        "kind": "shape",
+        "name": "Freeform 2",
+        "position": {
+          "left": 230.98,
+          "top": 318.5,
+          "width": 482.83,
+          "height": 443
+        }
+      },
+      {
+        "id": "sh/d0jax03i",
+        "kind": "textbox",
+        "name": "TextBox 3",
+        "text": "VACUUM TUBES",
+        "position": {
+          "left": 923.43,
+          "top": 363.17,
+          "width": 765.6,
+          "height": 108.53
+        },
+        "style": {
+          "fontSize": 106.67,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/298ryl4v",
+        "kind": "textbox",
+        "name": "TextBox 4",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae.",
+        "position": {
+          "left": 923.43,
+          "top": 505.5,
+          "width": 765.6,
+          "height": 230.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/3ah8rqlg",
+        "kind": "shape",
+        "name": "Freeform 5",
+        "position": {
+          "left": -218.37,
+          "top": -159.55,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/obq90bml",
+        "kind": "shape",
+        "name": "Freeform 6",
+        "position": {
+          "left": 1542.83,
+          "top": 716.67,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/pcjqtg36",
+        "kind": "shape",
+        "name": "Freeform 7",
+        "position": {
+          "left": 1526.11,
+          "top": 109.67,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/m5cra54z",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "www.reallygreatsite.com",
+        "position": {
+          "left": 113.06,
+          "top": 925.67,
+          "width": 642.63,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/n6ls3alk",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 1542.83,
+          "top": 109.36,
+          "width": 269.17,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/jyx0ra1s",
+    "index": 3,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/1cj2d8b6",
+        "kind": "shape",
+        "name": "Freeform 2",
+        "position": {
+          "left": 1427.58,
+          "top": -185.82,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/0ba143al",
+        "kind": "shape",
+        "name": "Freeform 3",
+        "position": {
+          "left": -326.37,
+          "top": 736.33,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/ql8jytsj",
+        "kind": "shape",
+        "name": "Freeform 5",
+        "position": {
+          "left": 108,
+          "top": 108,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/doj29oba",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 124.72,
+          "top": 109.44,
+          "width": 269.17,
+          "height": 44.58
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/sna103ap",
+        "kind": "shape",
+        "name": "Freeform 7",
+        "position": {
+          "left": 1356.33,
+          "top": 230.52,
+          "width": 246.81,
+          "height": 618.97
+        }
+      },
+      {
+        "id": "sh/3ihk3et8",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae.",
+        "position": {
+          "left": 316.86,
+          "top": 562.64,
+          "width": 689.29,
+          "height": 230.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/ih8ju9sn",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "TRANSISTOR REVOLUTION",
+        "position": {
+          "left": 316.86,
+          "top": 306.02,
+          "width": 830.78,
+          "height": 211.53
+        },
+        "style": {
+          "fontSize": 106.67,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/kbm987y5",
+        "kind": "textbox",
+        "name": "TextBox 10",
+        "text": "www.reallygreatsite.com",
+        "position": {
+          "left": 1169.37,
+          "top": 925.67,
+          "width": 642.63,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/i107q5of",
+    "index": 4,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/dgbulwnm",
+        "kind": "shape",
+        "name": "Freeform 2",
+        "position": {
+          "left": 1542.83,
+          "top": 716.67,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/cf2tcr61",
+        "kind": "shape",
+        "name": "Freeform 3",
+        "position": {
+          "left": 1526.11,
+          "top": 109.67,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/yhkbe1o7",
+        "kind": "shape",
+        "name": "Freeform 5",
+        "position": {
+          "left": 108,
+          "top": 108,
+          "width": 614.78,
+          "height": 864
+        }
+      },
+      {
+        "id": "sh/l4bupwny",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae.",
+        "position": {
+          "left": 923.43,
+          "top": 555.11,
+          "width": 765.6,
+          "height": 230.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/032tgr6d",
+        "kind": "textbox",
+        "name": "TextBox 7",
+        "text": "INTEGRATED CIRCUITS",
+        "position": {
+          "left": 923.43,
+          "top": 313.56,
+          "width": 765.6,
+          "height": 211.53
+        },
+        "style": {
+          "fontSize": 106.67,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/n6dcr65o",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 1542.83,
+          "top": 109.36,
+          "width": 269.17,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/m5kbi1oj",
+        "kind": "shape",
+        "name": "Freeform 9",
+        "position": {
+          "left": -218.37,
+          "top": -159.55,
+          "width": 652.75,
+          "height": 432
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/x8f69ofe",
+    "index": 5,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/yhg7epsj",
+        "kind": "shape",
+        "name": "Freeform 2",
+        "position": {
+          "left": 1427.58,
+          "top": -185.82,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/zi98nu94",
+        "kind": "shape",
+        "name": "Freeform 3",
+        "position": {
+          "left": -326.37,
+          "top": 736.33,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/98rqt4r6",
+        "kind": "shape",
+        "name": "Freeform 5",
+        "position": {
+          "left": 108,
+          "top": 108,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/ml07i9sv",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 124.72,
+          "top": 109.44,
+          "width": 269.17,
+          "height": 44.58
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/7m98ru9g",
+        "kind": "shape",
+        "name": "Freeform 7",
+        "position": {
+          "left": 1121.57,
+          "top": 255.15,
+          "width": 569,
+          "height": 569.71
+        }
+      },
+      {
+        "id": "sh/oryp8fah",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae.",
+        "position": {
+          "left": 229.43,
+          "top": 562.64,
+          "width": 689.29,
+          "height": 230.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/pc76hkr2",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "PERSONAL COMPUTERS",
+        "position": {
+          "left": 229.43,
+          "top": 306.02,
+          "width": 760.07,
+          "height": 211.53
+        },
+        "style": {
+          "fontSize": 106.67,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/h4bupgn6",
+        "kind": "textbox",
+        "name": "TextBox 10",
+        "text": "www.reallygreatsite.com",
+        "position": {
+          "left": 1169.37,
+          "top": 925.67,
+          "width": 642.63,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/gnmp4jqx",
+    "index": 6,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/cb2tkvap",
+        "kind": "shape",
+        "name": "Freeform 2",
+        "position": {
+          "left": 1542.83,
+          "top": 716.67,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/dcbud0ra",
+        "kind": "shape",
+        "name": "Freeform 3",
+        "position": {
+          "left": 1526.11,
+          "top": 109.67,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/ydkbm5sv",
+        "kind": "shape",
+        "name": "Freeform 4",
+        "position": {
+          "left": -218.37,
+          "top": -159.55,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/zedcfa9g",
+        "kind": "shape",
+        "name": "Freeform 5",
+        "position": {
+          "left": 217.49,
+          "top": 230.38,
+          "width": 484.14,
+          "height": 619.25
+        }
+      },
+      {
+        "id": "sh/kzmdova1",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae.",
+        "position": {
+          "left": 942.45,
+          "top": 562.64,
+          "width": 689.29,
+          "height": 230.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/l0vuh0rm",
+        "kind": "textbox",
+        "name": "TextBox 7",
+        "text": "GRAPHICAL USER INTERFACE",
+        "position": {
+          "left": 942.45,
+          "top": 306.02,
+          "width": 760.07,
+          "height": 211.53
+        },
+        "style": {
+          "fontSize": 106.67,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/eh0ba1sr",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 1542.83,
+          "top": 109.36,
+          "width": 269.17,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/fi9c369c",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "www.reallygreatsite.com",
+        "position": {
+          "left": 113.06,
+          "top": 925.67,
+          "width": 642.63,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/fu1gfa1s",
+    "index": 7,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/18byd4zy",
+        "kind": "shape",
+        "name": "Freeform 2",
+        "position": {
+          "left": -326.37,
+          "top": 736.33,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/ri9g7uhw",
+        "kind": "shape",
+        "name": "Freeform 4",
+        "position": {
+          "left": 108,
+          "top": 108,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/6h0fypgb",
+        "kind": "textbox",
+        "name": "TextBox 5",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 124.72,
+          "top": 109.44,
+          "width": 269.17,
+          "height": 44.58
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/tkby9kzm",
+        "kind": "shape",
+        "name": "Freeform 6",
+        "position": {
+          "left": 214.2,
+          "top": 405.05,
+          "width": 487.89,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/sjix0zy1",
+        "kind": "textbox",
+        "name": "TextBox 7",
+        "text": "INTERNET AGE",
+        "position": {
+          "left": 139.01,
+          "top": 261.95,
+          "width": 760.07,
+          "height": 108.53
+        },
+        "style": {
+          "fontSize": 106.67,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/je9g3ahk",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "www.reallygreatsite.com",
+        "position": {
+          "left": 1169.37,
+          "top": 925.67,
+          "width": 642.63,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/id0fu50z",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "Global Connectivity",
+        "position": {
+          "left": 1029.95,
+          "top": 147.97,
+          "width": 460.73,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/o7ydoret",
+        "kind": "textbox",
+        "name": "TextBox 10",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vel fringilla nisl. Maecenas pellentesque dui at eros tristique, a placerat ligula pretium.",
+        "position": {
+          "left": 1029.95,
+          "top": 202.31,
+          "width": 782.05,
+          "height": 184.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/98rehwve",
+        "kind": "textbox",
+        "name": "TextBox 11",
+        "text": "Democratization of Information",
+        "position": {
+          "left": 1029.95,
+          "top": 421.69,
+          "width": 682.77,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/m5gvmhwn",
+        "kind": "textbox",
+        "name": "TextBox 12",
+        "text": "E-commerce Revolution",
+        "position": {
+          "left": 1029.95,
+          "top": 686.36,
+          "width": 479.53,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/n6pwfmd8",
+        "kind": "textbox",
+        "name": "TextBox 13",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vel fringilla nisl. Maecenas pellentesque dui at eros tristique, a placerat ligula pretium.",
+        "position": {
+          "left": 1029.95,
+          "top": 476.03,
+          "width": 782.05,
+          "height": 184.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/0jydkreh",
+        "kind": "textbox",
+        "name": "TextBox 14",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis vel fringilla nisl. Maecenas pellentesque dui at eros tristique, a placerat ligula pretium.",
+        "position": {
+          "left": 1029.95,
+          "top": 740.69,
+          "width": 782.05,
+          "height": 184.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/udsvah03",
+    "index": 8,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/1cfmhgne",
+        "kind": "shape",
+        "name": "Freeform 2",
+        "position": {
+          "left": 1427.58,
+          "top": -185.82,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/0b65obm9",
+        "kind": "shape",
+        "name": "Freeform 3",
+        "position": {
+          "left": -326.37,
+          "top": 736.33,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/mdonql4z",
+        "kind": "shape",
+        "name": "Freeform 5",
+        "position": {
+          "left": 108,
+          "top": 108,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/9gzml0nq",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 124.72,
+          "top": 109.44,
+          "width": 269.17,
+          "height": 44.58
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/bih4na5w",
+        "kind": "shape",
+        "name": "Freeform 8",
+        "position": {
+          "left": 1204.92,
+          "top": 264.6,
+          "width": 550.8,
+          "height": 550.8
+        }
+      },
+      {
+        "id": "sh/ah8nu54b",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae.",
+        "position": {
+          "left": 164.28,
+          "top": 562.64,
+          "width": 807.15,
+          "height": 230.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/oza1gfyh",
+        "kind": "textbox",
+        "name": "TextBox 10",
+        "text": "QUANTUM COMPUTING",
+        "position": {
+          "left": 164.28,
+          "top": 306.02,
+          "width": 830.78,
+          "height": 211.53
+        },
+        "style": {
+          "fontSize": 106.67,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/p0ji9kf2",
+        "kind": "textbox",
+        "name": "TextBox 11",
+        "text": "www.reallygreatsite.com",
+        "position": {
+          "left": 1169.37,
+          "top": 925.67,
+          "width": 642.63,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/m90b6t0r",
+    "index": 9,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/xc3mho32",
+        "kind": "shape",
+        "name": "Freeform 2",
+        "position": {
+          "left": 0,
+          "top": 652.36,
+          "width": 1920,
+          "height": 818.96
+        }
+      },
+      {
+        "id": "sh/cbu58j2h",
+        "kind": "shape",
+        "name": "Freeform 3",
+        "position": {
+          "left": 1427.58,
+          "top": -185.82,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/ydcnatkn",
+        "kind": "shape",
+        "name": "Freeform 5",
+        "position": {
+          "left": 108,
+          "top": 108,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/l036l83y",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 124.72,
+          "top": 109.44,
+          "width": 269.17,
+          "height": 44.58
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/kzu5c32t",
+        "kind": "textbox",
+        "name": "TextBox 7",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae.",
+        "position": {
+          "left": 362.44,
+          "top": 435.8,
+          "width": 1195.13,
+          "height": 138.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "sh/725onyl4",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "CYBERSECURITY CHALLENGES",
+        "position": {
+          "left": 247.58,
+          "top": 306.02,
+          "width": 1424.83,
+          "height": 108.53
+        },
+        "style": {
+          "fontSize": 106.67,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "center"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/jetc3ut0",
+    "index": 10,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/xcryxg7y",
+        "kind": "shape",
+        "name": "Freeform 2",
+        "position": {
+          "left": 1427.58,
+          "top": -185.82,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/wbih4b6d",
+        "kind": "shape",
+        "name": "Freeform 3",
+        "position": {
+          "left": -326.37,
+          "top": 736.33,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/250zy18b",
+        "kind": "shape",
+        "name": "Freeform 5",
+        "position": {
+          "left": 108,
+          "top": 108,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/98rytw72",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 124.72,
+          "top": 109.44,
+          "width": 269.17,
+          "height": 44.58
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/o7ih0r6h",
+        "kind": "shape",
+        "name": "Freeform 7",
+        "position": {
+          "left": 1189.89,
+          "top": 290.95,
+          "width": 491.76,
+          "height": 498.1
+        }
+      },
+      {
+        "id": "sh/72t03qp0",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae.",
+        "position": {
+          "left": 238.35,
+          "top": 562.64,
+          "width": 689.29,
+          "height": 230.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/61kzalof",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "ETHICAL CONSIDERATIONS",
+        "position": {
+          "left": 238.35,
+          "top": 306.02,
+          "width": 828.92,
+          "height": 211.53
+        },
+        "style": {
+          "fontSize": 106.67,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/ofqtgnyt",
+        "kind": "textbox",
+        "name": "TextBox 10",
+        "text": "www.reallygreatsite.com",
+        "position": {
+          "left": 1169.37,
+          "top": 925.67,
+          "width": 642.63,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/8f2psfyx",
+    "index": 11,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/1gbm9s3a",
+        "kind": "shape",
+        "name": "Freeform 2",
+        "position": {
+          "left": 1542.83,
+          "top": 716.67,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/0f2lgnmp",
+        "kind": "shape",
+        "name": "Freeform 3",
+        "position": {
+          "left": 1526.11,
+          "top": 109.67,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/q903ad4n",
+        "kind": "shape",
+        "name": "Freeform 5",
+        "position": {
+          "left": 108,
+          "top": 108,
+          "width": 614.78,
+          "height": 864
+        }
+      },
+      {
+        "id": "sh/dcbm583y",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu ornare arcu. Fusce venenatis, nulla ut consequat pulvinar, velit magna ornare neque, eget blandit risus leo eget ipsum. Nulla vitae.",
+        "position": {
+          "left": 923.43,
+          "top": 554.43,
+          "width": 765.6,
+          "height": 230.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/sb2lcnmd",
+        "kind": "textbox",
+        "name": "TextBox 7",
+        "text": "FUTURE PROSPECTS",
+        "position": {
+          "left": 923.43,
+          "top": 314.23,
+          "width": 765.6,
+          "height": 211.53
+        },
+        "style": {
+          "fontSize": 106.67,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/b6d4f2lc",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 1542.83,
+          "top": 109.36,
+          "width": 269.17,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      },
+      {
+        "id": "sh/a543mx4r",
+        "kind": "shape",
+        "name": "Freeform 9",
+        "position": {
+          "left": -218.37,
+          "top": -159.55,
+          "width": 652.75,
+          "height": 432
+        }
+      }
+    ]
+  },
+  {
+    "id": "sl/hgzapcr6",
+    "index": 12,
+    "layout": {
+      "id": "ly/07y1cjyt",
+      "name": "Blank"
+    },
+    "elements": [
+      {
+        "id": "sh/q50nydsj",
+        "kind": "textbox",
+        "name": "TextBox 2",
+        "text": "THANK YOU",
+        "position": {
+          "left": 108,
+          "top": 339.54,
+          "width": 714.38,
+          "height": 108.53
+        },
+        "style": {
+          "fontSize": 106.67,
+          "typeface": "Oswald Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "justify"
+        }
+      },
+      {
+        "id": "sh/bq9orito",
+        "kind": "textbox",
+        "name": "TextBox 3",
+        "text": "PHONE",
+        "position": {
+          "left": 108,
+          "top": 497.87,
+          "width": 214.56,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/o3i5w3ad",
+        "kind": "textbox",
+        "name": "TextBox 4",
+        "text": "ADDRESS",
+        "position": {
+          "left": 701.06,
+          "top": 661.83,
+          "width": 214.56,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/p4r6p8by",
+        "kind": "textbox",
+        "name": "TextBox 5",
+        "text": "+123-456-7890",
+        "position": {
+          "left": 108,
+          "top": 549.12,
+          "width": 340.33,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/21gnuts7",
+        "kind": "textbox",
+        "name": "TextBox 6",
+        "text": "WEBSITE",
+        "position": {
+          "left": 108,
+          "top": 661.83,
+          "width": 227.23,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/32ponyts",
+        "kind": "textbox",
+        "name": "TextBox 7",
+        "text": "WWW.REALLYGREATSITE.COM",
+        "position": {
+          "left": 108,
+          "top": 713.13,
+          "width": 522.67,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/gzy5s3a1",
+        "kind": "textbox",
+        "name": "TextBox 8",
+        "text": "EMAIL",
+        "position": {
+          "left": 701.06,
+          "top": 497.87,
+          "width": 194.76,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins Bold",
+          "color": "#000000",
+          "bold": true,
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/1076lobm",
+        "kind": "textbox",
+        "name": "TextBox 9",
+        "text": "HELLO@REALLYGREATSITE.COM",
+        "position": {
+          "left": 701.06,
+          "top": 549.12,
+          "width": 540.96,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/hcfy9k3u",
+        "kind": "textbox",
+        "name": "TextBox 10",
+        "text": "123 ANYWHERE ST., ANY CITY",
+        "position": {
+          "left": 701.06,
+          "top": 713.13,
+          "width": 540.96,
+          "height": 46.33
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "left"
+        }
+      },
+      {
+        "id": "sh/gb6x0zm9",
+        "kind": "shape",
+        "name": "Freeform 11",
+        "position": {
+          "left": 1214.54,
+          "top": -186.15,
+          "width": 968.55,
+          "height": 641.01
+        }
+      },
+      {
+        "id": "sh/vaxg7ulo",
+        "kind": "shape",
+        "name": "Freeform 12",
+        "position": {
+          "left": -283.41,
+          "top": 739.79,
+          "width": 652.75,
+          "height": 432
+        }
+      },
+      {
+        "id": "sh/t8fy5k3i",
+        "kind": "shape",
+        "name": "Freeform 14",
+        "position": {
+          "left": 108,
+          "top": 108,
+          "width": 52.71,
+          "height": 52.71
+        }
+      },
+      {
+        "id": "sh/876xwfmx",
+        "kind": "textbox",
+        "name": "TextBox 15",
+        "text": "Wardiere Inc.",
+        "position": {
+          "left": 124.72,
+          "top": 109.44,
+          "width": 269.17,
+          "height": 44.58
+        },
+        "style": {
+          "fontSize": 33.32,
+          "typeface": "Poppins",
+          "color": "#000000",
+          "alignment": "right"
+        }
+      }
+    ]
+  }
+]

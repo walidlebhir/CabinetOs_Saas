@@ -1,0 +1,676 @@
+[
+  {
+    "id": "sl/y90nupkv",
+    "index": 0,
+    "elements": [
+      {
+        "id": "sh/utg3698n",
+        "name": "Title",
+        "text": "Infrastructure as Code\npour un SaaS médical",
+        "position": {
+          "left": 160,
+          "top": 365,
+          "width": 1600,
+          "height": 330
+        }
+      },
+      {
+        "id": "sh/wn6dc7eh",
+        "name": "Subtitle",
+        "text": "ClinicOs, automatisation du socle AWS avec Terraform",
+        "position": {
+          "left": 160,
+          "top": 700,
+          "width": 1580,
+          "height": 100
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nPrésenter ClinicOs comme un cas d’usage SaaS. Le sujet principal est la création et l’évolution de son infrastructure avec Terraform.\n\n\nSources\nRapport_ClinicOs_Infrastructure_Cloud.pdf, introduction et chapitres 2 à 5."
+    }
+  },
+  {
+    "id": "sl/hwbqtkby",
+    "index": 1,
+    "elements": [
+      {
+        "id": "sh/ove9o7yd",
+        "name": "Title",
+        "text": "Contexte et problématique",
+        "position": {
+          "left": 300,
+          "top": 120,
+          "width": 1460,
+          "height": 130
+        }
+      },
+      {
+        "id": "sh/9wnqhczy",
+        "name": "Body",
+        "text": "SaaS médical : une plateforme commune pour plusieurs cabinets\nBesoin : héberger le service et protéger ses accès\nObjectif : automatiser les changements AWS",
+        "position": {
+          "left": 160,
+          "top": 335,
+          "width": 600,
+          "height": 545
+        }
+      },
+      {
+        "id": "im/507e5kja",
+        "position": {
+          "left": 825.15,
+          "top": 345,
+          "width": 949.71,
+          "height": 540
+        }
+      },
+      {
+        "id": "sh/nu58f2hs",
+        "name": "Panel heading",
+        "text": "Comment rendre les déploiements AWS reproductibles et leurs changements traçables ?",
+        "position": {
+          "left": 320,
+          "top": 935,
+          "width": 1430,
+          "height": 90
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nLe cabinet constitue le locataire métier du SaaS. La mutualisation de l’infrastructure demande des contrôles applicatifs entre cabinets.\nLa capture montre un affichage historique en HTTP. Elle ne démontre ni un service encore actif ni une qualification de production.\n\n\nSources\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\cicd_pipline_deplymenet\\application_surproduction.png\nClinicOs/description_project.md ; infrastructure/main.tf."
+    }
+  },
+  {
+    "id": "sl/ofy9wn61",
+    "index": 2,
+    "elements": [
+      {
+        "id": "sh/d0jax03i",
+        "name": "Title",
+        "text": "Principe de l’Infrastructure as Code",
+        "position": {
+          "left": 300,
+          "top": 120,
+          "width": 1460,
+          "height": 130
+        }
+      },
+      {
+        "id": "sh/298ryl4v",
+        "name": "Body",
+        "text": "Décrire les ressources AWS dans des fichiers HCL\nParamétrer les environnements avec des variables\nVersionner le code et les providers\nExaminer un plan avant toute application",
+        "position": {
+          "left": 160,
+          "top": 330,
+          "width": 650,
+          "height": 595
+        }
+      },
+      {
+        "id": "im/6tknud0f",
+        "position": {
+          "left": 960,
+          "top": 300.35,
+          "width": 740,
+          "height": 569.31
+        }
+      },
+      {
+        "id": "sh/obq90bml",
+        "name": "Figure caption",
+        "text": "Exemple de variables du module réseau",
+        "position": {
+          "left": 960,
+          "top": 884,
+          "width": 740,
+          "height": 60
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nTerraform exprime un état souhaité. Les références entre ressources permettent de calculer les dépendances.\nLa région, le nom du projet et l’environnement sont des entrées. La séparation des environnements exige aussi des états distincts.\n\n\nSources\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\infra_as_a_code\\variablenetwork.png\ninfrastructure/variables.tf ; infrastructure/main.tf."
+    }
+  },
+  {
+    "id": "sl/jyx0ra1s",
+    "index": 3,
+    "elements": [
+      {
+        "id": "sh/ih8ju9sn",
+        "name": "Title",
+        "text": "Architecture AWS retenue",
+        "position": {
+          "left": 300,
+          "top": 120,
+          "width": 1460,
+          "height": 130
+        }
+      },
+      {
+        "id": "im/fed47q18",
+        "position": {
+          "left": 307.53,
+          "top": 275,
+          "width": 1304.95,
+          "height": 565
+        }
+      },
+      {
+        "id": "sh/5cva1cfq",
+        "name": "Body",
+        "text": "ALB public et tâches applicatives dans les sous-réseaux privés\nPostgreSQL, Redis et S3 pour les données et les documents\nECR, Secrets Manager et CloudWatch comme services de support",
+        "position": {
+          "left": 320,
+          "top": 865,
+          "width": 1440,
+          "height": 170
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nLe dessin représente des relations logiques. S3 et ECR sont des services régionaux, pas des machines dans les sous-réseaux dessinés.\nLe web passe par Next.js. Ses rewrites transmettent les appels à l’origine du backend. Les listeners du prototype sont HTTP 80 et 8080.\n\n\nSources\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\service_cloud\\infraglobal.png\ninfrastructure/network/main.tf ; deployment/alb.tf et ecs.tf ; cabinetOs_Ui/web_app/next.config.ts."
+    }
+  },
+  {
+    "id": "sl/i107q5of",
+    "index": 4,
+    "elements": [
+      {
+        "id": "sh/032tgr6d",
+        "name": "Title",
+        "text": "Organisation du code Terraform",
+        "position": {
+          "left": 300,
+          "top": 120,
+          "width": 1460,
+          "height": 130
+        }
+      },
+      {
+        "id": "sh/n6dcr65o",
+        "name": "Body",
+        "text": "bootstrap/ : préparer le stockage de l’état\nnetwork/ : créer le VPC et le routage\ndeployment/ : provisionner les services AWS\nmain.tf : relier les modules par leurs sorties",
+        "position": {
+          "left": 160,
+          "top": 320,
+          "width": 900,
+          "height": 610
+        }
+      },
+      {
+        "id": "im/bqxsjm9g",
+        "position": {
+          "left": 1275.75,
+          "top": 285,
+          "width": 388.5,
+          "height": 635
+        }
+      },
+      {
+        "id": "sh/w32dkbuh",
+        "name": "Figure caption",
+        "text": "Fichiers du module deployment",
+        "position": {
+          "left": 1270,
+          "top": 934,
+          "width": 400,
+          "height": 60
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nLes fichiers .tf d’un même dossier forment un seul module. Leur nom ne fixe pas l’ordre de création.\nExpliquer une dépendance concrète : module.network.vpc_id devient une entrée du module deployment. Les caches .terraform visibles dans la capture sont des fichiers générés.\n\n\nSources\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\infra_as_a_code\\deployement_service.png\ninfrastructure/main.tf ; infrastructure/network/outputs.tf."
+    }
+  },
+  {
+    "id": "sl/x8f69ofe",
+    "index": 5,
+    "elements": [
+      {
+        "id": "sh/pc76hkr2",
+        "name": "Title",
+        "text": "Création du réseau par le code",
+        "position": {
+          "left": 300,
+          "top": 120,
+          "width": 1460,
+          "height": 130
+        }
+      },
+      {
+        "id": "sh/h4bupgn6",
+        "name": "Body",
+        "text": "VPC 10.0.0.0/16 réparti sur deux zones de disponibilité\nSix sous-réseaux : publics, applicatifs et données\nRoutes et Security Groups contrôlent les communications",
+        "position": {
+          "left": 160,
+          "top": 285,
+          "width": 1590,
+          "height": 190
+        }
+      },
+      {
+        "id": "im/7ylcjetk",
+        "position": {
+          "left": 317.5,
+          "top": 490,
+          "width": 1285.01,
+          "height": 485
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nLe module définit deux sous-réseaux de chaque catégorie. Les applications utilisent les sous-réseaux privés ; la base utilise ceux de données.\nLa NAT est unique. Deux zones réseau ne suffisent pas à garantir une redondance de tous les services. Les CIDR des sous-réseaux sont fixés dans les valeurs locales.\n\n\nSources\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\infrar_network\\img2.png\ninfrastructure/network/main.tf ; infrastructure/deployment/security-groups.tf."
+    }
+  },
+  {
+    "id": "sl/gnmp4jqx",
+    "index": 6,
+    "elements": [
+      {
+        "id": "sh/l0vuh0rm",
+        "name": "Title",
+        "text": "Provisionnement des services",
+        "position": {
+          "left": 300,
+          "top": 120,
+          "width": 1460,
+          "height": 130
+        }
+      },
+      {
+        "id": "sh/eh0ba1sr",
+        "name": "Body",
+        "text": "ECS Fargate : frontend Next.js et API Spring Boot\nRDS PostgreSQL : données relationnelles\nRedis : cache du backend\nS3 et ECR : documents et images Docker",
+        "position": {
+          "left": 160,
+          "top": 335,
+          "width": 560,
+          "height": 590
+        }
+      },
+      {
+        "id": "im/6tc3mpoz",
+        "position": {
+          "left": 810,
+          "top": 339.21,
+          "width": 950,
+          "height": 226.58
+        }
+      },
+      {
+        "id": "sh/baxkjqlk",
+        "name": "Figure caption",
+        "text": "ECR : deux dépôts privés",
+        "position": {
+          "left": 810,
+          "top": 589,
+          "width": 950,
+          "height": 60
+        }
+      },
+      {
+        "id": "im/x0fet8ze",
+        "position": {
+          "left": 810,
+          "top": 717.63,
+          "width": 950,
+          "height": 144.73
+        }
+      },
+      {
+        "id": "sh/xcz2l03q",
+        "name": "Figure caption",
+        "text": "ElastiCache : vue du cache Redis",
+        "position": {
+          "left": 810,
+          "top": 929,
+          "width": 950,
+          "height": 60
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nECS reçoit les identifiants des sous-réseaux, les URLs ECR et les ARN des secrets par références Terraform.\nLes captures établissent des observations historiques. Les valeurs par défaut demandent une tâche par service, un RDS sans Multi-AZ et un Redis sans basculement automatique.\n\n\nSources\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\infrar_network\\ecr.png\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\infrar_network\\elastic_cache.png\ninfrastructure/deployment/ecs.tf ; rds.tf ; redis.tf ; s3.tf ; ecr.tf."
+    }
+  },
+  {
+    "id": "sl/fu1gfa1s",
+    "index": 7,
+    "elements": [
+      {
+        "id": "sh/sjix0zy1",
+        "name": "Title",
+        "text": "Gestion de l’état Terraform",
+        "position": {
+          "left": 300,
+          "top": 120,
+          "width": 1460,
+          "height": 130
+        }
+      },
+      {
+        "id": "sh/je9g3ahk",
+        "name": "Body",
+        "text": "State : associer le code aux ressources AWS\nS3 : conserver un état versionné et chiffré\nVerrou natif S3 : éviter les écritures concurrentes\nBootstrap : préparer ce stockage avant le module principal",
+        "position": {
+          "left": 160,
+          "top": 330,
+          "width": 590,
+          "height": 605
+        }
+      },
+      {
+        "id": "im/jyl0fqxw",
+        "position": {
+          "left": 820,
+          "top": 356.78,
+          "width": 940,
+          "height": 491.43
+        }
+      },
+      {
+        "id": "sh/o7ydoret",
+        "name": "Figure caption",
+        "text": "Capture historique du bootstrap, avec table DynamoDB",
+        "position": {
+          "left": 820,
+          "top": 864,
+          "width": 940,
+          "height": 60
+        }
+      },
+      {
+        "id": "sh/98rehwve",
+        "name": "Panel heading",
+        "text": "Backend actuel : use_lockfile = true",
+        "position": {
+          "left": 820,
+          "top": 945,
+          "width": 940,
+          "height": 55
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nLe bootstrap visible ajoute cinq ressources. La table DynamoDB appartient au mécanisme historique ; le backend principal utilise aujourd’hui le verrou natif S3.\nLe state et les plans peuvent contenir des secrets. Ils restent privés. Distinguer le bucket de state du bucket de documents. Changer environment ne suffit pas sans choisir la clé de backend correcte.\n\n\nSources\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\infra_as_a_code\\tarraform_apply_bootstrap.png\ninfrastructure/bootstrap/main.tf ; infrastructure/backend.hcl.example ; infrastructure/README.md."
+    }
+  },
+  {
+    "id": "sl/udsvah03",
+    "index": 8,
+    "elements": [
+      {
+        "id": "sh/oza1gfyh",
+        "name": "Title",
+        "text": "Cycle de provisionnement",
+        "position": {
+          "left": 300,
+          "top": 120,
+          "width": 1460,
+          "height": 130
+        }
+      },
+      {
+        "id": "sh/p0ji9kf2",
+        "name": "Body",
+        "text": "init : préparer le provider et le backend\nvalidate : vérifier la configuration\nplan : examiner les changements prévus\napply : exécuter le plan retenu\noutputs : récupérer les coordonnées des services",
+        "position": {
+          "left": 160,
+          "top": 325,
+          "width": 570,
+          "height": 635
+        }
+      },
+      {
+        "id": "sh/2xsjepgb",
+        "name": "Panel heading",
+        "text": "90 ressources ajoutées dans cet apply",
+        "position": {
+          "left": 805,
+          "top": 320,
+          "width": 960,
+          "height": 120
+        }
+      },
+      {
+        "id": "im/gbqpwful",
+        "position": {
+          "left": 800,
+          "top": 475.74,
+          "width": 980,
+          "height": 403.53
+        }
+      },
+      {
+        "id": "sh/cnu1kzyd",
+        "name": "Figure caption",
+        "text": "Sorties disponibles pour les étapes de déploiement",
+        "position": {
+          "left": 800,
+          "top": 915,
+          "width": 980,
+          "height": 65
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nLe compteur de 90 correspond à l’exécution principale photographiée. Une règle IAM ou une règle réseau compte aussi comme ressource Terraform.\nUn apply réussi ne prouve pas la santé durable de l’application. Un second plan sans modifications inattendues serait nécessaire pour documenter la convergence.\n\n\nSources\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\infra_as_a_code\\deployeterminer.png\ninfrastructure/outputs.tf."
+    }
+  },
+  {
+    "id": "sl/m90b6t0r",
+    "index": 9,
+    "elements": [
+      {
+        "id": "sh/725onyl4",
+        "name": "Title",
+        "text": "Intégration dans la CI/CD",
+        "position": {
+          "left": 300,
+          "top": 120,
+          "width": 1460,
+          "height": 130
+        }
+      },
+      {
+        "id": "sh/m1cnetkj",
+        "name": "Body",
+        "text": "CI : tests backend, build frontend et validation Terraform\nOIDC : obtenir des identifiants AWS temporaires\nCD : publier les images ECR puis appliquer le plan\nVérification finale : attendre la stabilité ECS",
+        "position": {
+          "left": 160,
+          "top": 320,
+          "width": 570,
+          "height": 635
+        }
+      },
+      {
+        "id": "im/fip0zylc",
+        "position": {
+          "left": 780,
+          "top": 358.4,
+          "width": 1010,
+          "height": 543.2
+        }
+      },
+      {
+        "id": "sh/d87uxg3m",
+        "name": "Figure caption",
+        "text": "Exécution de livraison terminée avec succès",
+        "position": {
+          "left": 780,
+          "top": 949,
+          "width": 1010,
+          "height": 60
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nLe workflow CD appelle la CI et attend sa réussite avant de livrer. Il lit les outputs d’une infrastructure déjà provisionnée.\nLe workflow actuel construit les images, utilise le SHA comme tag, puis effectue un plan et un apply uniques. Les tags ECR restent mutables dans la configuration.\n\n\nSources\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\cicd_pipline_deplymenet\\fin_pipline.png\n.github/workflows/ci.yaml ; .github/workflows/cd.yaml ; infrastructure/github-oidc.tf."
+    }
+  },
+  {
+    "id": "sl/jetc3ut0",
+    "index": 10,
+    "elements": [
+      {
+        "id": "sh/61kzalof",
+        "name": "Title",
+        "text": "Résultats et difficultés rencontrées",
+        "position": {
+          "left": 300,
+          "top": 120,
+          "width": 1460,
+          "height": 130
+        }
+      },
+      {
+        "id": "sh/ofqtgnyt",
+        "name": "Body",
+        "text": "Provisionnement et livraison aboutis dans les captures\nDeux tâches visibles dans CloudWatch à un instant\nDifficulté observée : suppression du bucket hors Terraform\nLes captures correspondent à différentes étapes",
+        "position": {
+          "left": 160,
+          "top": 325,
+          "width": 570,
+          "height": 635
+        }
+      },
+      {
+        "id": "im/qpwnm1kb",
+        "position": {
+          "left": 814.1,
+          "top": 315,
+          "width": 941.8,
+          "height": 300
+        }
+      },
+      {
+        "id": "sh/mdobedg3",
+        "name": "Figure caption",
+        "text": "Dérive détectée par Terraform",
+        "position": {
+          "left": 810,
+          "top": 629,
+          "width": 950,
+          "height": 60
+        }
+      },
+      {
+        "id": "im/cre5or2h",
+        "position": {
+          "left": 956.61,
+          "top": 700,
+          "width": 656.77,
+          "height": 230
+        }
+      },
+      {
+        "id": "sh/0b6tc3yx",
+        "name": "Figure caption",
+        "text": "Observation ponctuelle du calcul conteneurisé",
+        "position": {
+          "left": 810,
+          "top": 944,
+          "width": 950,
+          "height": 60
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nLa capture du plan signale un bucket supprimé hors Terraform. Elle illustre la détection de dérive, pas une absence de changements.\nLe cluster ECS vide d’une autre capture correspond à une étape intermédiaire. La vue CloudWatch avec deux tâches et la fin de pipeline sont d’autres observations. Aucune disponibilité continue ni latence de charge n’est déduite.\n\n\nSources\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\infra_as_a_code\\tarraform_plan_boostrap.png\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\infrar_network\\cloudwatch.png\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\infra_as_a_code\\deployeterminer.png\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\cicd_pipline_deplymenet\\fin_pipline.png"
+    }
+  },
+  {
+    "id": "sl/8f2psfyx",
+    "index": 11,
+    "elements": [
+      {
+        "id": "sh/sb2lcnmd",
+        "name": "Title",
+        "text": "Bilan, limites et perspectives",
+        "position": {
+          "left": 300,
+          "top": 120,
+          "width": 1460,
+          "height": 130
+        }
+      },
+      {
+        "id": "sh/b6d4f2lc",
+        "name": "Body",
+        "text": "HTTPS : ajouter ACM et un listener sécurisé\nIAM : réduire les permissions de déploiement\nRésilience : tester la restauration et la redondance\nSaaS : vérifier les refus d’accès entre cabinets",
+        "position": {
+          "left": 160,
+          "top": 330,
+          "width": 600,
+          "height": 630
+        }
+      },
+      {
+        "id": "sh/a543mx4r",
+        "name": "Panel heading",
+        "text": "Point à renforcer : l’exposition HTTP",
+        "position": {
+          "left": 835,
+          "top": 350,
+          "width": 920,
+          "height": 95
+        }
+      },
+      {
+        "id": "im/rqdo7qls",
+        "position": {
+          "left": 825,
+          "top": 534.24,
+          "width": 940,
+          "height": 271.52
+        }
+      },
+      {
+        "id": "sh/xw3q94ne",
+        "name": "Figure caption",
+        "text": "Extrait des listeners HTTP du prototype",
+        "position": {
+          "left": 825,
+          "top": 849,
+          "width": 940,
+          "height": 60
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nLe groupe autorise 443, mais le code ne définit pas de listener HTTPS. L’ouverture d’un port ne constitue pas une terminaison TLS.\nLe rôle GitHub contient des familles de permissions larges. Le réseau partagé ne prouve pas l’isolation des cabinets : prévoir des tests négatifs sur les données, le cache et les documents.\nL’autoscaling, les alarmes et les exercices de reprise restent des perspectives, pas des résultats établis.\n\n\nSources\nC:\\Users\\PC\\Desktop\\Rapport_projet_cloud\\images_secren_short\\infrar_network\\alb.png\ninfrastructure/deployment/alb.tf ; security-groups.tf ; rds.tf ; redis.tf ; infrastructure/github-oidc.tf."
+    }
+  },
+  {
+    "id": "sl/hgzapcr6",
+    "index": 12,
+    "elements": [
+      {
+        "id": "sh/q50nydsj",
+        "name": "Title",
+        "text": "Merci pour votre attention",
+        "position": {
+          "left": 160,
+          "top": 420,
+          "width": 1600,
+          "height": 160
+        }
+      },
+      {
+        "id": "sh/bq9orito",
+        "name": "Subtitle",
+        "text": "Questions et échanges",
+        "position": {
+          "left": 160,
+          "top": 650,
+          "width": 1400,
+          "height": 100
+        }
+      }
+    ],
+    "notes": {
+      "text": "Notes\nInviter le jury à revenir sur une dépendance Terraform, la gestion du state ou l’interprétation des preuves.\n\n\nSources\nPrésentation fondée sur le code du projet et les captures fournies dans Rapport_projet_cloud/images_secren_short/."
+    }
+  }
+]
