@@ -32,9 +32,32 @@ jobs:
           cache: maven
           cache-dependency-path: ClinicOs/pom.xml
 
+      - name: Cache Maven distribution
+        uses: actions/cache@v5
+        with:
+          path: ~/.m2/wrapper/dists
+          key: ${{ runner.os }}-${{ runner.arch }}-maven-wrapper-${{ hashFiles('ClinicOs/.mvn/wrapper/maven-wrapper.properties') }}
+
+      - name: Bootstrap Maven Wrapper
+        timeout-minutes: 5
+        env:
+          MVNW_VERBOSE: 'true'
+        run: |
+          # Retry only Maven installation, never compilation or test failures.
+          for attempt in 1 2 3; do
+            if timeout 90s bash mvnw -B --version; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Maven bootstrap failed (attempt ${attempt}/3). Retrying..."
+              sleep "$((attempt * 5))"
+            fi
+          done
+          echo "::error::Maven could not be installed after 3 attempts. See the download error above."
+          exit 1
+
       - name: Build and test backend
         run: bash mvnw -B clean verify
-
 
   frontend:
     name: Frontend — lint & build
@@ -65,6 +88,7 @@ jobs:
         env:
           NEXT_PUBLIC_API_BASE_URL: http://localhost:8081
         run: npm run build
+
 
   terraform:
     name: Infrastructure — fmt & validate

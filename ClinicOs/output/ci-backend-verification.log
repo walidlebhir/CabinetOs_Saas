@@ -1,0 +1,1214 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< com.OS:ClinicOs >---------------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ ClinicOs ---
+[INFO] Deleting C:\Users\PC\Desktop\CabinetOs_Saas\ClinicOs\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ ClinicOs ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ ClinicOs ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 260 source files with javac [debug parameters release 21] to target\classes
+[INFO] /C:/Users/PC/Desktop/CabinetOs_Saas/ClinicOs/src/main/java/com/OS/ClinicOs/shared/storage/FileStorageService.java: Some input files use or override a deprecated API.
+[INFO] /C:/Users/PC/Desktop/CabinetOs_Saas/ClinicOs/src/main/java/com/OS/ClinicOs/shared/storage/FileStorageService.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ ClinicOs ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ ClinicOs ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 49 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] /C:/Users/PC/Desktop/CabinetOs_Saas/ClinicOs/src/test/java/com/OS/ClinicOs/admin/AdminControllersTest.java: C:\Users\PC\Desktop\CabinetOs_Saas\ClinicOs\src\test\java\com\OS\ClinicOs\admin\AdminControllersTest.java uses unchecked or unsafe operations.
+[INFO] /C:/Users/PC/Desktop/CabinetOs_Saas/ClinicOs/src/test/java/com/OS/ClinicOs/admin/AdminControllersTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ ClinicOs ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.OS.ClinicOs.abonnement.AbonementControllerTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\PC\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.624 s -- in com.OS.ClinicOs.abonnement.AbonementControllerTest
+[INFO] Running com.OS.ClinicOs.abonnement.AbonementServiceTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.056 s -- in com.OS.ClinicOs.abonnement.AbonementServiceTest
+[INFO] Running com.OS.ClinicOs.admin.AdminAbonnementServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in com.OS.ClinicOs.admin.AdminAbonnementServiceTest
+[INFO] Running com.OS.ClinicOs.admin.AdminCabinetServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.127 s -- in com.OS.ClinicOs.admin.AdminCabinetServiceTest
+[INFO] Running com.OS.ClinicOs.admin.AdminControllersTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.493 s -- in com.OS.ClinicOs.admin.AdminControllersTest
+[INFO] Running com.OS.ClinicOs.admin.AdminDashboardServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.101 s -- in com.OS.ClinicOs.admin.AdminDashboardServiceTest
+[INFO] Running com.OS.ClinicOs.admin.AdminUserServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in com.OS.ClinicOs.admin.AdminUserServiceTest
+[INFO] Running com.OS.ClinicOs.admin.SuperAdminGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.OS.ClinicOs.admin.SuperAdminGuardTest
+[INFO] Running com.OS.ClinicOs.audit.AuditApiTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.108 s -- in com.OS.ClinicOs.audit.AuditApiTest
+[INFO] Running com.OS.ClinicOs.audit.AuditServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.135 s -- in com.OS.ClinicOs.audit.AuditServiceTest
+[INFO] Running com.OS.ClinicOs.authentification.AdminRegisterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in com.OS.ClinicOs.authentification.AdminRegisterTest
+[INFO] Running com.OS.ClinicOs.authentification.AuthControllerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.218 s -- in com.OS.ClinicOs.authentification.AuthControllerTest
+[INFO] Running com.OS.ClinicOs.authentification.AuthentificationServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.135 s -- in com.OS.ClinicOs.authentification.AuthentificationServiceTest
+[INFO] Running com.OS.ClinicOs.avis.AvisControllerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.102 s -- in com.OS.ClinicOs.avis.AvisControllerTest
+[INFO] Running com.OS.ClinicOs.avis.AvisServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.162 s -- in com.OS.ClinicOs.avis.AvisServiceTest
+[INFO] Running com.OS.ClinicOs.cabinet.CabinetAdminGuardTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.OS.ClinicOs.cabinet.CabinetAdminGuardTest
+[INFO] Running com.OS.ClinicOs.cabinet.CabinetConfigServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in com.OS.ClinicOs.cabinet.CabinetConfigServiceTest
+[INFO] Running com.OS.ClinicOs.cabinet.CabinetControllersTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.356 s -- in com.OS.ClinicOs.cabinet.CabinetControllersTest
+[INFO] Running com.OS.ClinicOs.cabinet.CabinetStaffServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.114 s -- in com.OS.ClinicOs.cabinet.CabinetStaffServiceTest
+[INFO] Running com.OS.ClinicOs.chat.ChatServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.308 s -- in com.OS.ClinicOs.chat.ChatServiceTest
+[INFO] Running com.OS.ClinicOs.dossiermedical.DossieMedicalControllerTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.170 s -- in com.OS.ClinicOs.dossiermedical.DossieMedicalControllerTest
+[INFO] Running com.OS.ClinicOs.dossiermedical.DossieMedicalServiceTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.450 s -- in com.OS.ClinicOs.dossiermedical.DossieMedicalServiceTest
+[INFO] Running com.OS.ClinicOs.dossiermedical.DossierAffectationIntegrationTest
+16:01:47.905 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.OS.ClinicOs.dossiermedical.DossierAffectationIntegrationTest]: DossierAffectationIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:01:48.257 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.OS.ClinicOs.ClinicOsApplication for test class com.OS.ClinicOs.dossiermedical.DossierAffectationIntegrationTest
+16:01:48.262 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.OS.ClinicOs.dossiermedical.DossierAffectationIntegrationTest]: DossierAffectationIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:01:48.290 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.OS.ClinicOs.ClinicOsApplication for test class com.OS.ClinicOs.dossiermedical.DossierAffectationIntegrationTest
+16:01:48.430 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.7)
+
+2026-12-08T16:01:49.092+01:00  INFO 33268 --- [           main] .O.C.d.DossierAffectationIntegrationTest : Starting DossierAffectationIntegrationTest using Java 21.0.12.1 with PID 33268 (started by PC in C:\Users\PC\Desktop\CabinetOs_Saas\ClinicOs)
+2026-12-08T16:01:49.094+01:00  INFO 33268 --- [           main] .O.C.d.DossierAffectationIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T16:01:49.976+01:00  INFO 33268 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-08T16:01:49.978+01:00  INFO 33268 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T16:01:50.430+01:00  INFO 33268 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 430 ms. Found 26 JPA repository interfaces.
+2026-12-08T16:01:50.530+01:00  INFO 33268 --- [           main] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-12-08T16:01:50.650+01:00  INFO 33268 --- [           main] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:a397bfbb-984e-4e62-b18e-6988cf3c883e;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-08T16:01:51.146+01:00  INFO 33268 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T16:01:51.289+01:00  INFO 33268 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.19.Final
+2026-12-08T16:01:51.802+01:00  INFO 33268 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T16:01:51.901+01:00  WARN 33268 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-08T16:01:51.931+01:00  INFO 33268 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:a397bfbb-984e-4e62-b18e-6988cf3c883e]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: A397BFBB-984E-4E62-B18E-6988CF3C883E/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T16:01:53.820+01:00  INFO 33268 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists abonnement cascade 
+Hibernate: drop table if exists application cascade 
+Hibernate: drop table if exists audit_log cascade 
+Hibernate: drop table if exists avis cascade 
+Hibernate: drop table if exists cabinet cascade 
+Hibernate: drop table if exists candidateprofil cascade 
+Hibernate: drop table if exists chat_conversation cascade 
+Hibernate: drop table if exists chat_lecture cascade 
+Hibernate: drop table if exists chat_message cascade 
+Hibernate: drop table if exists disponibilite_medcin cascade 
+Hibernate: drop table if exists document_medical cascade 
+Hibernate: drop table if exists dossier_affectation cascade 
+Hibernate: drop table if exists dossier_medical cascade 
+Hibernate: drop table if exists indisponibilite cascade 
+Hibernate: drop table if exists interviews cascade 
+Hibernate: drop table if exists joboofre cascade 
+Hibernate: drop table if exists medecin cascade 
+Hibernate: drop table if exists notification cascade 
+Hibernate: drop table if exists ordonnance cascade 
+Hibernate: drop table if exists paiement cascade 
+Hibernate: drop table if exists patient cascade 
+Hibernate: drop table if exists planabonnement cascade 
+Hibernate: drop table if exists refresh_token cascade 
+Hibernate: drop table if exists rendezvous cascade 
+Hibernate: drop table if exists secretaire cascade 
+Hibernate: drop table if exists users cascade 
+Hibernate: create table abonnement (created_at timestamp(6), date_annulation timestamp(6), date_debut timestamp(6), date_fin timestamp(6), deleted_at timestamp(6), prochain_facturation timestamp(6), cabinet_id uuid, id uuid not null, plan_abonnement_id uuid, stripe_customer_id varchar(255), stripe_subscription_id varchar(255), status enum ('ACTIF','ANNULE','EXPIRE','SUSPENDU'), primary key (id))
+Hibernate: create table application (applied_at timestamp(6), cabinet_id uuid, candidate_id uuid, id uuid not null, job_offre_id uuid, cover_littre varchar(255), cv_url varchar(255), status varchar(255), primary key (id))
+Hibernate: create table audit_log (created_at timestamp(6), id bigint generated by default as identity, cabinet_id uuid, user_id uuid, description varchar(255), entite varchar(255), ip_adress varchar(255), user_agent varchar(255), action enum ('CREATE','DELETE','READ','UPDATE'), primary key (id))
+Hibernate: create table avis (note integer not null, created_at timestamp(6), deleted_at timestamp(6), id uuid not null, medecin_id uuid, patient_id uuid, rendezvous_id uuid unique, commentaire varchar(255), status enum ('MASQUE','PUBLIE','SIGNALE'), primary key (id))
+Hibernate: create table cabinet (email_enabled boolean, email_smtp_port integer, latitude float(53), longitude float(53), created_at timestamp(6), deleted_at timestamp(6), updated_at timestamp(6), admin_id uuid, id uuid not null, email_from_name varchar(255), email_password varchar(255), email_smtp_host varchar(255), email_username varchar(255), localisation varchar(255), nom varchar(255), specialite varchar(255), ville varchar(255), status enum ('ACTIF','INACTIF'), primary key (id))
+Hibernate: create table candidateprofil (created_at timestamp(6), id uuid not null, user_id uuid unique, bio varchar(255), city varchar(255), cv_url varchar(255), experienec_year varchar(255), specialite varchar(255), primary key (id))
+Hibernate: create table chat_conversation (created_at timestamp(6), deleted_at timestamp(6), dernier_message_at timestamp(6), updated_at timestamp(6), cabinet_id uuid, id uuid not null, patient_id uuid, type enum ('EQUIPE','PATIENT_MEDECIN','PATIENT_SECRETAIRE'), primary key (id))
+Hibernate: create table chat_lecture (dernier_lu_at timestamp(6), conversation_id uuid, id uuid not null, user_id uuid, primary key (id), unique (conversation_id, user_id))
+Hibernate: create table chat_message (deleted_at timestamp(6), envoye_at timestamp(6), conversation_id uuid, expediteur_id uuid, id uuid not null, contenu TEXT, primary key (id))
+Hibernate: create table disponibilite_medcin (actif boolean, dure_creneau integer not null, heur_debut time(0), heur_fin time(0), pause_debut time(0), pause_fin time(0), created_at timestamp(6), deleted_at timestamp(6), id bigint generated by default as identity, medecin_id uuid, joursemaine enum ('DIMANCHE','JEUDI','LUNDI','MARDI','MERCREDI','SAMEDI','VENDREDI'), primary key (id))
+Hibernate: create table document_medical (created_at timestamp(6), deleted_at timestamp(6), taille bigint, dossier_medical_id uuid, id uuid not null, chemin varchar(500) not null, nom varchar(500) not null, url varchar(500), content_type varchar(255), primary key (id))
+Hibernate: create table dossier_affectation (created_at timestamp(6), decided_at timestamp(6), dossier_id uuid not null unique, id uuid not null, patient_id uuid not null, statut enum ('ACCEPTEE','EN_ATTENTE','REFUSEE') not null, primary key (id))
+Hibernate: create table dossier_medical (created_at timestamp(6), date_consultation timestamp(6), deleted_at timestamp(6), updated_at timestamp(6), id uuid not null, medecin_id uuid, patient_id uuid, rendezvous_id uuid unique, folder_url varchar(500), diagnostic varchar(255), observation varchar(255), traitement varchar(255), primary key (id))
+Hibernate: create table indisponibilite (created_at timestamp(6), date_debut timestamp(6), date_fin timestamp(6), deleted_at timestamp(6), id bigint generated by default as identity, medecin_id uuid, motif varchar(255), type enum ('AUTRE','CONGE','FORMATION','URGENCE'), primary key (id))
+Hibernate: create table interviews (duration_minutes integer, score integer, created_at timestamp(6), scheduled_at timestamp(6), updated_at timestamp(6), application_id uuid, id uuid not null, interviewer_id uuid, feedback TEXT, location varchar(255), notes TEXT, status enum ('CANCELLED','COMPLETED','NO_SHOW','RESCHEDULED','SCHEDULED'), type enum ('ONLINE','ON_SITE','PHONE'), primary key (id))
+Hibernate: create table joboofre (created_at timestamp(6), deadline timestamp(6), cabinet_id uuid, created_by uuid, id uuid not null, city varchar(255), description varchar(255), specialite varchar(255), titre varchar(255), contrattype enum ('CDD','CDI','INTERIM','LIBERAL','STAGE','VACATION'), status enum ('BROUILLON','EXPIREE','FERMEE','PUBLIEE'), primary key (id))
+Hibernate: create table medecin (annees_experience integer, created_at timestamp(6), deleted_at timestamp(6), updated_at timestamp(6), cabinet_id uuid, id uuid not null, user_id uuid unique, photo_url varchar(500), biographie varchar(255), nom varchar(255), numero_order varchar(255), prenom varchar(255), specialite varchar(255), teliphone varchar(255), primary key (id))
+Hibernate: create table notification (lu boolean, date_envoi timestamp(6), date_lecture timestamp(6), deleted_at timestamp(6), id bigint generated by default as identity, cabinet_id uuid, user_id uuid, message varchar(255), titre varchar(255), canal enum ('EMAIL','IN_APP','PUSH'), status enum ('ECHEC','ENVOYEE','EN_ATTENTE'), type enum ('ACTIVITE_MEDECIN','ANNULATION','COMPTE_CREE','PUBLICATION','RAPPEL','RDV_CONFIRMATION','RDV_CREE','RDV_REPORTE'), primary key (id))
+Hibernate: create table ordonnance (created_at timestamp(6), date_prescription timestamp(6), deleted_at timestamp(6), id bigint generated by default as identity, dossier_medical_id uuid, medecin_id uuid, patient_id uuid, instruction_generale varchar(255), status enum ('ACTIVE','ANNULEE','TERMINEE'), primary key (id))
+Hibernate: create table paiement (montant numeric(38,2), created_at timestamp(6), date_paiement timestamp(6), deleted_at timestamp(6), abonnement_id uuid, cabinet_id uuid, id uuid not null, devis varchar(255), stripe_payment_id varchar(255), status enum ('ECHEC','EN_ATTENTE','PAYE','REMBOURSE'), primary key (id))
+Hibernate: create table patient (date_naissance date, created_at timestamp(6), deleted_at timestamp(6), id uuid not null, user_id uuid unique, photo_url varchar(500), adresse varchar(255), allergie varchar(255), antecedents varchar(255), groupe_sanguin varchar(255), ville varchar(255), sex enum ('FEM','HOME'), primary key (id))
+Hibernate: create table planabonnement (actif boolean not null, max_rdv_mensuels integer not null, max_secretaires integer not null, maxpatient integer, prix_annuel numeric(38,2), prix_mensuel numeric(38,2), id uuid not null, code varchar(255), description varchar(255), fonctionnalites varchar(255), name varchar(255), primary key (id))
+Hibernate: create table refresh_token (revoked boolean not null, created_at timestamp(6), date_expiration timestamp(6), id uuid not null, user_id uuid, devis_info varchar(255), ip_address varchar(255), token_hash varchar(255), primary key (id))
+Hibernate: create table rendezvous (date_rendezvous date, heur_debut time(0), heur_fin time(0), created_at timestamp(6), deleted_at timestamp(6), updated_at timestamp(6), cree_par_id uuid, id uuid not null, medecin_id uuid, patient_id uuid, motif varchar(255), note_interne varchar(255), status enum ('ABSENT','ANNULE','CONFIRME','EN_ATTENTE','TERMINE'), primary key (id))
+Hibernate: create table secretaire (created_at timestamp(6), date_embauche timestamp(6), deleted_at timestamp(6), updated_at timestamp(6), cabinet_id uuid, id uuid not null, user_id uuid unique, adresse varchar(255), nom varchar(255), prenom varchar(255), teliphone varchar(255), primary key (id))
+Hibernate: create table users (is_active boolean not null, created_at timestamp(6), deleted_at timestamp(6), updated_at timestamp(6), id uuid not null, email varchar(255), name varchar(255), password varchar(255), role enum ('ADMIN','MEDECIN','PATIENT','SECRETAIRE','SUPER_ADMIN'), primary key (id))
+Hibernate: alter table if exists abonnement add constraint FK15tveiekvlxiiqd8mink4vpxh foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists abonnement add constraint FKem652e3n73mpcu1c3e0krddwu foreign key (plan_abonnement_id) references planabonnement
+Hibernate: alter table if exists application add constraint FKaqe6l88i180rh8i69tlbck5ad foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists application add constraint FKrvcidmmkj5dg5ewwynd569rqd foreign key (candidate_id) references candidateprofil
+Hibernate: alter table if exists application add constraint FK1tvjjamp5j9hktmuaq7kjq4ib foreign key (job_offre_id) references joboofre
+Hibernate: alter table if exists audit_log add constraint FKavy78hagd2449y6ac74hhv56d foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists audit_log add constraint FKk4alalwu62gj4tfbgfefll3tu foreign key (user_id) references users
+Hibernate: alter table if exists avis add constraint FK50ut3m3bqycucjcmra08lolfi foreign key (medecin_id) references medecin
+Hibernate: alter table if exists avis add constraint FKe11kckabl6ggetlcq2s3ca1sm foreign key (patient_id) references patient
+Hibernate: alter table if exists avis add constraint FK4p8vpeerwdbaaxt8ewm6k8mnu foreign key (rendezvous_id) references rendezvous
+Hibernate: alter table if exists cabinet add constraint FKkwihonv8544un8ljia6q2di6w foreign key (admin_id) references users
+Hibernate: alter table if exists candidateprofil add constraint FKakpj7ykgagrma0ggnoq4gqe39 foreign key (user_id) references users
+Hibernate: alter table if exists chat_conversation add constraint FK52467ko0ah2jvdmmv4vcbhtq2 foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists chat_conversation add constraint FKgmnr31yj8ya5j8bi6xgfed8cu foreign key (patient_id) references patient
+Hibernate: alter table if exists chat_lecture add constraint FKe3ft7y8yk7qln8rbjkrh699ew foreign key (conversation_id) references chat_conversation
+Hibernate: alter table if exists chat_lecture add constraint FKt6kxooem2fbid5i3put5xsbbd foreign key (user_id) references users
+Hibernate: alter table if exists chat_message add constraint FK2ojdav5p4lsot6u8fllhp3h7k foreign key (conversation_id) references chat_conversation
+Hibernate: alter table if exists chat_message add constraint FKnmy5avd7s7p11m2pf49iip858 foreign key (expediteur_id) references users
+Hibernate: alter table if exists disponibilite_medcin add constraint FK9y9ejgevq5pmi7evl6wsruvq4 foreign key (medecin_id) references medecin
+Hibernate: alter table if exists document_medical add constraint FK5fibtunoloyntn0wabuu03lak foreign key (dossier_medical_id) references dossier_medical
+Hibernate: alter table if exists dossier_affectation add constraint FKctemkocamssbdvodp4l6kqq36 foreign key (patient_id) references patient
+Hibernate: alter table if exists dossier_affectation add constraint FK9h2l7qriaqcmkngpp4351cfxu foreign key (dossier_id) references dossier_medical
+Hibernate: alter table if exists dossier_medical add constraint FKgdcll3v8fve4rej9f8lxiqbpw foreign key (medecin_id) references medecin
+Hibernate: alter table if exists dossier_medical add constraint FKhacw8x7861tc1hne9q1tbyi9g foreign key (patient_id) references patient
+Hibernate: alter table if exists dossier_medical add constraint FK9sdhgs1jrnyx5b10ffxbfbypa foreign key (rendezvous_id) references rendezvous
+Hibernate: alter table if exists indisponibilite add constraint FKb7qd0d2gh51q1dxj1llkqakhv foreign key (medecin_id) references medecin
+Hibernate: alter table if exists interviews add constraint FK3g0qy21ck5kb5kd7kalod5l6j foreign key (application_id) references application
+Hibernate: alter table if exists interviews add constraint FK9xllui3e3lhrxkfmffxdc37yw foreign key (interviewer_id) references users
+Hibernate: alter table if exists joboofre add constraint FK96f4vdltaigw8k57dn51t03qn foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists joboofre add constraint FKr5cu1942ti7tuac4gvmg786dv foreign key (created_by) references users
+Hibernate: alter table if exists medecin add constraint FK5y4fk7506rowniniepqelyj70 foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists medecin add constraint FKgaiiv5xd4k3ij13qjfwxyloxy foreign key (user_id) references users
+Hibernate: alter table if exists notification add constraint FKocukuenkmoipmghd05yj0vh9m foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists notification add constraint FKnk4ftb5am9ubmkv1661h15ds9 foreign key (user_id) references users
+Hibernate: alter table if exists ordonnance add constraint FK1wpwnvfxb5hbbudvrv5un8t4c foreign key (dossier_medical_id) references dossier_medical
+Hibernate: alter table if exists ordonnance add constraint FKm1dn0w5n63jmjmxx25raq4xxq foreign key (medecin_id) references medecin
+Hibernate: alter table if exists ordonnance add constraint FKpyrgsls35n0ttep37dwdyhv85 foreign key (patient_id) references patient
+Hibernate: alter table if exists paiement add constraint FKjlhdcmw8qbtomurx9wo7hupbf foreign key (abonnement_id) references abonnement
+Hibernate: alter table if exists paiement add constraint FKc3k6q9ex9iexps06rftq3gref foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists patient add constraint FKie6vajiyur53rjcl5nc2pe83t foreign key (user_id) references users
+Hibernate: alter table if exists refresh_token add constraint FKjtx87i0jvq2svedphegvdwcuy foreign key (user_id) references users
+Hibernate: alter table if exists rendezvous add constraint FKg7ypigrlfacxhm4uo3babfjv7 foreign key (cree_par_id) references users
+Hibernate: alter table if exists rendezvous add constraint FK99rj0yecfqe4pm326ns3wggll foreign key (medecin_id) references medecin
+Hibernate: alter table if exists rendezvous add constraint FKlpgg8chyu99ff84cjxwj4sea6 foreign key (patient_id) references patient
+Hibernate: alter table if exists secretaire add constraint FKneqift0ar3j1m5to03frxlero foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists secretaire add constraint FK1wskli4xaq55u1gdrpw1dqc6b foreign key (user_id) references users
+2026-12-08T16:01:53.978+01:00  INFO 33268 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T16:01:54.109+01:00  INFO 33268 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-08T16:01:56.905+01:00  INFO 33268 --- [           main] .O.C.d.DossierAffectationIntegrationTest : Started DossierAffectationIntegrationTest in 8.491 seconds (process running for 18.475)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into rendezvous (created_at,updated_at,cree_par_id,date_rendezvous,deleted_at,heur_debut,heur_fin,medecin_id,motif,note_interne,patient_id,status,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and upper(u1_0.email)=upper(?) and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select r1_0.id,r1_0.created_at,r1_0.updated_at,r1_0.cree_par_id,r1_0.date_rendezvous,r1_0.deleted_at,r1_0.heur_debut,r1_0.heur_fin,r1_0.medecin_id,r1_0.motif,r1_0.note_interne,r1_0.patient_id,r1_0.status from rendezvous r1_0 where (r1_0.deleted_at IS NULL) and r1_0.id=? for update
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 where (d1_0.deleted_at IS NULL) and d1_0.rendezvous_id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: insert into dossier_medical (created_at,updated_at,date_consultation,deleted_at,diagnostic,folder_url,medecin_id,observation,patient_id,rendezvous_id,traitement,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into dossier_affectation (created_at,decided_at,patient_id,dossier_id,statut,id) values (?,?,?,?,?,?)
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 where da1_0.id=? for update
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: update dossier_medical set updated_at=?,date_consultation=?,deleted_at=?,diagnostic=?,folder_url=?,medecin_id=?,observation=?,patient_id=?,rendezvous_id=?,traitement=? where id=?
+Hibernate: update dossier_affectation set decided_at=?,patient_id=?,dossier_id=?,statut=? where id=?
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 where da1_0.id=? for update
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 left join patient p1_0 on p1_0.id=d1_0.patient_id and (p1_0.deleted_at IS NULL) left join users u1_0 on u1_0.id=p1_0.user_id and (u1_0.deleted_at IS NULL) where (d1_0.deleted_at IS NULL) and u1_0.id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 left join patient p1_0 on p1_0.id=d1_0.patient_id and (p1_0.deleted_at IS NULL) left join users u1_0 on u1_0.id=p1_0.user_id and (u1_0.deleted_at IS NULL) where (d1_0.deleted_at IS NULL) and u1_0.id=?
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into rendezvous (created_at,updated_at,cree_par_id,date_rendezvous,deleted_at,heur_debut,heur_fin,medecin_id,motif,note_interne,patient_id,status,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and upper(u1_0.email)=upper(?) and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select r1_0.id,r1_0.created_at,r1_0.updated_at,r1_0.cree_par_id,r1_0.date_rendezvous,r1_0.deleted_at,r1_0.heur_debut,r1_0.heur_fin,r1_0.medecin_id,r1_0.motif,r1_0.note_interne,r1_0.patient_id,r1_0.status from rendezvous r1_0 where (r1_0.deleted_at IS NULL) and r1_0.id=? for update
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 where (d1_0.deleted_at IS NULL) and d1_0.rendezvous_id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and upper(u1_0.email)=upper(?) and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select r1_0.id,r1_0.created_at,r1_0.updated_at,r1_0.cree_par_id,r1_0.date_rendezvous,r1_0.deleted_at,r1_0.heur_debut,r1_0.heur_fin,r1_0.medecin_id,r1_0.motif,r1_0.note_interne,r1_0.patient_id,r1_0.status from rendezvous r1_0 where (r1_0.deleted_at IS NULL) and r1_0.id=? for update
+Hibernate: insert into dossier_medical (created_at,updated_at,date_consultation,deleted_at,diagnostic,folder_url,medecin_id,observation,patient_id,rendezvous_id,traitement,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into dossier_affectation (created_at,decided_at,patient_id,dossier_id,statut,id) values (?,?,?,?,?,?)
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 where (d1_0.deleted_at IS NULL) and d1_0.rendezvous_id=?
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 where da1_0.dossier_id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 join dossier_medical d1_0 on d1_0.id=da1_0.dossier_id and (d1_0.deleted_at IS NULL) where d1_0.medecin_id=? order by da1_0.created_at desc
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into rendezvous (created_at,updated_at,cree_par_id,date_rendezvous,deleted_at,heur_debut,heur_fin,medecin_id,motif,note_interne,patient_id,status,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and upper(u1_0.email)=upper(?) and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select r1_0.id,r1_0.created_at,r1_0.updated_at,r1_0.cree_par_id,r1_0.date_rendezvous,r1_0.deleted_at,r1_0.heur_debut,r1_0.heur_fin,r1_0.medecin_id,r1_0.motif,r1_0.note_interne,r1_0.patient_id,r1_0.status from rendezvous r1_0 where (r1_0.deleted_at IS NULL) and r1_0.id=? for update
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 where (d1_0.deleted_at IS NULL) and d1_0.rendezvous_id=?
+Hibernate: insert into dossier_medical (created_at,updated_at,date_consultation,deleted_at,diagnostic,folder_url,medecin_id,observation,patient_id,rendezvous_id,traitement,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into dossier_affectation (created_at,decided_at,patient_id,dossier_id,statut,id) values (?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 join patient d1_0 on d1_0.id=da1_0.patient_id and (d1_0.deleted_at IS NULL) where d1_0.user_id=? order by da1_0.created_at desc
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 where da1_0.id=? for update
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into rendezvous (created_at,updated_at,cree_par_id,date_rendezvous,deleted_at,heur_debut,heur_fin,medecin_id,motif,note_interne,patient_id,status,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and upper(u1_0.email)=upper(?) and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select r1_0.id,r1_0.created_at,r1_0.updated_at,r1_0.cree_par_id,r1_0.date_rendezvous,r1_0.deleted_at,r1_0.heur_debut,r1_0.heur_fin,r1_0.medecin_id,r1_0.motif,r1_0.note_interne,r1_0.patient_id,r1_0.status from rendezvous r1_0 where (r1_0.deleted_at IS NULL) and r1_0.id=? for update
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into rendezvous (created_at,updated_at,cree_par_id,date_rendezvous,deleted_at,heur_debut,heur_fin,medecin_id,motif,note_interne,patient_id,status,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and upper(u1_0.email)=upper(?) and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select r1_0.id,r1_0.created_at,r1_0.updated_at,r1_0.cree_par_id,r1_0.date_rendezvous,r1_0.deleted_at,r1_0.heur_debut,r1_0.heur_fin,r1_0.medecin_id,r1_0.motif,r1_0.note_interne,r1_0.patient_id,r1_0.status from rendezvous r1_0 where (r1_0.deleted_at IS NULL) and r1_0.id=? for update
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 where (d1_0.deleted_at IS NULL) and d1_0.rendezvous_id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: insert into dossier_medical (created_at,updated_at,date_consultation,deleted_at,diagnostic,folder_url,medecin_id,observation,patient_id,rendezvous_id,traitement,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into dossier_affectation (created_at,decided_at,patient_id,dossier_id,statut,id) values (?,?,?,?,?,?)
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 left join patient p1_0 on p1_0.id=d1_0.patient_id and (p1_0.deleted_at IS NULL) left join users u1_0 on u1_0.id=p1_0.user_id and (u1_0.deleted_at IS NULL) where (d1_0.deleted_at IS NULL) and u1_0.id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 join patient d1_0 on d1_0.id=da1_0.patient_id and (d1_0.deleted_at IS NULL) where d1_0.user_id=? order by da1_0.created_at desc
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into rendezvous (created_at,updated_at,cree_par_id,date_rendezvous,deleted_at,heur_debut,heur_fin,medecin_id,motif,note_interne,patient_id,status,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and upper(u1_0.email)=upper(?) and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select r1_0.id,r1_0.created_at,r1_0.updated_at,r1_0.cree_par_id,r1_0.date_rendezvous,r1_0.deleted_at,r1_0.heur_debut,r1_0.heur_fin,r1_0.medecin_id,r1_0.motif,r1_0.note_interne,r1_0.patient_id,r1_0.status from rendezvous r1_0 where (r1_0.deleted_at IS NULL) and r1_0.id=? for update
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 where (d1_0.deleted_at IS NULL) and d1_0.rendezvous_id=?
+Hibernate: insert into dossier_medical (created_at,updated_at,date_consultation,deleted_at,diagnostic,folder_url,medecin_id,observation,patient_id,rendezvous_id,traitement,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into dossier_affectation (created_at,decided_at,patient_id,dossier_id,statut,id) values (?,?,?,?,?,?)
+2026-12-08T16:01:57.569+01:00 ERROR 33268 --- [           main] c.O.C.d.s.AffectationEmailListener       : Email de la demande 3b132d6e-430d-42fd-8594-0a736c1ee4a6 non envoye. Un renvoi est possible.
+
+java.lang.RuntimeException: SMTP indisponible
+	at com.OS.ClinicOs.shared.email.EmailService.sendCabinetHtmlEmail(EmailService.java:91) ~[classes/:na]
+	at com.OS.ClinicOs.dossiermedical.services.AffectationEmailListener.envoyer(AffectationEmailListener.java:34) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.context.event.ApplicationListenerMethodAdapter.doInvoke(ApplicationListenerMethodAdapter.java:392) ~[spring-context-7.0.8.jar:7.0.8]
+	at org.springframework.context.event.ApplicationListenerMethodAdapter.processEvent(ApplicationListenerMethodAdapter.java:270) ~[spring-context-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.event.TransactionalApplicationListenerSynchronization.processEventWithCallbacks(TransactionalApplicationListenerSynchronization.java:65) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.event.TransactionalApplicationListenerSynchronization$PlatformSynchronization.afterCompletion(TransactionalApplicationListenerSynchronization.java:118) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.support.TransactionSynchronizationUtils.invokeAfterCompletion(TransactionSynchronizationUtils.java:202) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.invokeAfterCompletion(AbstractPlatformTransactionManager.java:1046) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.triggerAfterCompletion(AbstractPlatformTransactionManager.java:1021) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.processCommit(AbstractPlatformTransactionManager.java:838) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.commit(AbstractPlatformTransactionManager.java:757) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.test.context.transaction.TransactionContext.endTransaction(TransactionContext.java:133) ~[spring-test-7.0.8.jar:7.0.8]
+	at org.springframework.test.context.transaction.TestTransaction.end(TestTransaction.java:135) ~[spring-test-7.0.8.jar:7.0.8]
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:52) ~[junit-jupiter-api-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:39) ~[junit-jupiter-api-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3295) ~[junit-jupiter-api-6.0.3.jar:6.0.3]
+	at com.OS.ClinicOs.dossiermedical.DossierAffectationIntegrationTest.echecSMTPConserveLaDemandeEtPermetUnRenvoi(DossierAffectationIntegrationTest.java:166) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
+
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 where da1_0.id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select m1_0.id,m1_0.created_at,m1_0.updated_at,m1_0.annees_experience,m1_0.biographie,c1_0.id,a1_0.id,a1_0.created_at,a1_0.updated_at,a1_0.deleted_at,a1_0.email,a1_0.is_active,m2_0.id,m2_0.created_at,m2_0.updated_at,m2_0.annees_experience,m2_0.biographie,m2_0.cabinet_id,m2_0.deleted_at,m2_0.nom,m2_0.numero_order,m2_0.photo_url,m2_0.prenom,m2_0.specialite,m2_0.teliphone,a1_0.name,a1_0.password,p1_0.id,p1_0.created_at,p1_0.adresse,p1_0.allergie,p1_0.antecedents,p1_0.date_naissance,p1_0.deleted_at,p1_0.groupe_sanguin,p1_0.photo_url,p1_0.sex,p1_0.ville,a1_0.role,c1_0.created_at,c1_0.deleted_at,c1_0.email_enabled,c1_0.email_from_name,c1_0.email_password,c1_0.email_smtp_host,c1_0.email_smtp_port,c1_0.email_username,c1_0.latitude,c1_0.localisation,c1_0.longitude,c1_0.nom,c1_0.specialite,c1_0.status,c1_0.updated_at,c1_0.ville,m1_0.deleted_at,m1_0.nom,m1_0.numero_order,m1_0.photo_url,m1_0.prenom,m1_0.specialite,m1_0.teliphone,u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,p2_0.id,p2_0.created_at,p2_0.adresse,p2_0.allergie,p2_0.antecedents,p2_0.date_naissance,p2_0.deleted_at,p2_0.groupe_sanguin,p2_0.photo_url,p2_0.sex,p2_0.ville,u1_0.role from medecin m1_0 left join cabinet c1_0 on c1_0.id=m1_0.cabinet_id and (c1_0.deleted_at IS NULL) left join users a1_0 on a1_0.id=c1_0.admin_id and (a1_0.deleted_at IS NULL) left join medecin m2_0 on a1_0.id=m2_0.user_id and (m2_0.deleted_at IS NULL) left join patient p1_0 on a1_0.id=p1_0.user_id and (p1_0.deleted_at IS NULL) left join users u1_0 on u1_0.id=m1_0.user_id and (u1_0.deleted_at IS NULL) left join patient p2_0 on u1_0.id=p2_0.user_id and (p2_0.deleted_at IS NULL) where m1_0.user_id=? and (m1_0.deleted_at IS NULL)
+Hibernate: select p1_0.id,p1_0.created_at,p1_0.adresse,p1_0.allergie,p1_0.antecedents,p1_0.date_naissance,p1_0.deleted_at,p1_0.groupe_sanguin,p1_0.photo_url,p1_0.sex,u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,m1_0.id,m1_0.created_at,m1_0.updated_at,m1_0.annees_experience,m1_0.biographie,c1_0.id,a1_0.id,a1_0.created_at,a1_0.updated_at,a1_0.deleted_at,a1_0.email,a1_0.is_active,a1_0.name,a1_0.password,a1_0.role,c1_0.created_at,c1_0.deleted_at,c1_0.email_enabled,c1_0.email_from_name,c1_0.email_password,c1_0.email_smtp_host,c1_0.email_smtp_port,c1_0.email_username,c1_0.latitude,c1_0.localisation,c1_0.longitude,c1_0.nom,c1_0.specialite,c1_0.status,c1_0.updated_at,c1_0.ville,m1_0.deleted_at,m1_0.nom,m1_0.numero_order,m1_0.photo_url,m1_0.prenom,m1_0.specialite,m1_0.teliphone,u1_0.name,u1_0.password,u1_0.role,p1_0.ville from patient p1_0 left join users u1_0 on u1_0.id=p1_0.user_id and (u1_0.deleted_at IS NULL) left join medecin m1_0 on u1_0.id=m1_0.user_id and (m1_0.deleted_at IS NULL) left join cabinet c1_0 on c1_0.id=m1_0.cabinet_id and (c1_0.deleted_at IS NULL) left join users a1_0 on a1_0.id=c1_0.admin_id and (a1_0.deleted_at IS NULL) where p1_0.user_id=? and (p1_0.deleted_at IS NULL)
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 where da1_0.id=? for update
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,m1_0.id,m1_0.created_at,m1_0.updated_at,m1_0.annees_experience,m1_0.biographie,c1_0.id,a1_0.id,a1_0.created_at,a1_0.updated_at,a1_0.deleted_at,a1_0.email,a1_0.is_active,m2_0.id,m2_0.created_at,m2_0.updated_at,m2_0.annees_experience,m2_0.biographie,m2_0.cabinet_id,m2_0.deleted_at,m2_0.nom,m2_0.numero_order,m2_0.photo_url,m2_0.prenom,m2_0.specialite,m2_0.teliphone,a1_0.name,a1_0.password,p1_0.id,p1_0.created_at,p1_0.adresse,p1_0.allergie,p1_0.antecedents,p1_0.date_naissance,p1_0.deleted_at,p1_0.groupe_sanguin,p1_0.photo_url,p1_0.sex,p1_0.ville,a1_0.role,c1_0.created_at,c1_0.deleted_at,c1_0.email_enabled,c1_0.email_from_name,c1_0.email_password,c1_0.email_smtp_host,c1_0.email_smtp_port,c1_0.email_username,c1_0.latitude,c1_0.localisation,c1_0.longitude,c1_0.nom,c1_0.specialite,c1_0.status,c1_0.updated_at,c1_0.ville,m1_0.deleted_at,m1_0.nom,m1_0.numero_order,m1_0.photo_url,m1_0.prenom,m1_0.specialite,m1_0.teliphone,u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,p2_0.id,p2_0.created_at,p2_0.adresse,p2_0.allergie,p2_0.antecedents,p2_0.date_naissance,p2_0.deleted_at,p2_0.groupe_sanguin,p2_0.photo_url,p2_0.sex,p2_0.ville,u1_0.role,d1_0.observation,p3_0.id,p3_0.created_at,p3_0.adresse,p3_0.allergie,p3_0.antecedents,p3_0.date_naissance,p3_0.deleted_at,p3_0.groupe_sanguin,p3_0.photo_url,p3_0.sex,u2_0.id,u2_0.created_at,u2_0.updated_at,u2_0.deleted_at,u2_0.email,u2_0.is_active,m3_0.id,m3_0.created_at,m3_0.updated_at,m3_0.annees_experience,m3_0.biographie,c3_0.id,a2_0.id,a2_0.created_at,a2_0.updated_at,a2_0.deleted_at,a2_0.email,a2_0.is_active,a2_0.name,a2_0.password,a2_0.role,c3_0.created_at,c3_0.deleted_at,c3_0.email_enabled,c3_0.email_from_name,c3_0.email_password,c3_0.email_smtp_host,c3_0.email_smtp_port,c3_0.email_username,c3_0.latitude,c3_0.localisation,c3_0.longitude,c3_0.nom,c3_0.specialite,c3_0.status,c3_0.updated_at,c3_0.ville,m3_0.deleted_at,m3_0.nom,m3_0.numero_order,m3_0.photo_url,m3_0.prenom,m3_0.specialite,m3_0.teliphone,u2_0.name,u2_0.password,u2_0.role,p3_0.ville,r1_0.id,r1_0.created_at,r1_0.updated_at,a3_0.id,a3_0.created_at,a3_0.commentaire,a3_0.deleted_at,m4_0.id,m4_0.created_at,m4_0.updated_at,m4_0.annees_experience,m4_0.biographie,c4_0.id,a4_0.id,a4_0.created_at,a4_0.updated_at,a4_0.deleted_at,a4_0.email,a4_0.is_active,m5_0.id,m5_0.created_at,m5_0.updated_at,m5_0.annees_experience,m5_0.biographie,m5_0.cabinet_id,m5_0.deleted_at,m5_0.nom,m5_0.numero_order,m5_0.photo_url,m5_0.prenom,m5_0.specialite,m5_0.teliphone,a4_0.name,a4_0.password,p4_0.id,p4_0.created_at,p4_0.adresse,p4_0.allergie,p4_0.antecedents,p4_0.date_naissance,p4_0.deleted_at,p4_0.groupe_sanguin,p4_0.photo_url,p4_0.sex,p4_0.ville,a4_0.role,c4_0.created_at,c4_0.deleted_at,c4_0.email_enabled,c4_0.email_from_name,c4_0.email_password,c4_0.email_smtp_host,c4_0.email_smtp_port,c4_0.email_username,c4_0.latitude,c4_0.localisation,c4_0.longitude,c4_0.nom,c4_0.specialite,c4_0.status,c4_0.updated_at,c4_0.ville,m4_0.deleted_at,m4_0.nom,m4_0.numero_order,m4_0.photo_url,m4_0.prenom,m4_0.specialite,m4_0.teliphone,u3_0.id,u3_0.created_at,u3_0.updated_at,u3_0.deleted_at,u3_0.email,u3_0.is_active,u3_0.name,u3_0.password,p5_0.id,p5_0.created_at,p5_0.adresse,p5_0.allergie,p5_0.antecedents,p5_0.date_naissance,p5_0.deleted_at,p5_0.groupe_sanguin,p5_0.photo_url,p5_0.sex,p5_0.ville,u3_0.role,a3_0.note,p6_0.id,p6_0.created_at,p6_0.adresse,p6_0.allergie,p6_0.antecedents,p6_0.date_naissance,p6_0.deleted_at,p6_0.groupe_sanguin,p6_0.photo_url,p6_0.sex,u4_0.id,u4_0.created_at,u4_0.updated_at,u4_0.deleted_at,u4_0.email,u4_0.is_active,m6_0.id,m6_0.created_at,m6_0.updated_at,m6_0.annees_experience,m6_0.biographie,c6_0.id,a5_0.id,a5_0.created_at,a5_0.updated_at,a5_0.deleted_at,a5_0.email,a5_0.is_active,a5_0.name,a5_0.password,a5_0.role,c6_0.created_at,c6_0.deleted_at,c6_0.email_enabled,c6_0.email_from_name,c6_0.email_password,c6_0.email_smtp_host,c6_0.email_smtp_port,c6_0.email_username,c6_0.latitude,c6_0.localisation,c6_0.longitude,c6_0.nom,c6_0.specialite,c6_0.status,c6_0.updated_at,c6_0.ville,m6_0.deleted_at,m6_0.nom,m6_0.numero_order,m6_0.photo_url,m6_0.prenom,m6_0.specialite,m6_0.teliphone,u4_0.name,u4_0.password,u4_0.role,p6_0.ville,a3_0.status,cp1_0.id,cp1_0.created_at,cp1_0.updated_at,cp1_0.deleted_at,cp1_0.email,cp1_0.is_active,m7_0.id,m7_0.created_at,m7_0.updated_at,m7_0.annees_experience,m7_0.biographie,c7_0.id,a6_0.id,a6_0.created_at,a6_0.updated_at,a6_0.deleted_at,a6_0.email,a6_0.is_active,a6_0.name,a6_0.password,p7_0.id,p7_0.created_at,p7_0.adresse,p7_0.allergie,p7_0.antecedents,p7_0.date_naissance,p7_0.deleted_at,p7_0.groupe_sanguin,p7_0.photo_url,p7_0.sex,p7_0.ville,a6_0.role,c7_0.created_at,c7_0.deleted_at,c7_0.email_enabled,c7_0.email_from_name,c7_0.email_password,c7_0.email_smtp_host,c7_0.email_smtp_port,c7_0.email_username,c7_0.latitude,c7_0.localisation,c7_0.longitude,c7_0.nom,c7_0.specialite,c7_0.status,c7_0.updated_at,c7_0.ville,m7_0.deleted_at,m7_0.nom,m7_0.numero_order,m7_0.photo_url,m7_0.prenom,m7_0.specialite,m7_0.teliphone,cp1_0.name,cp1_0.password,p8_0.id,p8_0.created_at,p8_0.adresse,p8_0.allergie,p8_0.antecedents,p8_0.date_naissance,p8_0.deleted_at,p8_0.groupe_sanguin,p8_0.photo_url,p8_0.sex,p8_0.ville,cp1_0.role,r1_0.date_rendezvous,r1_0.deleted_at,r1_0.heur_debut,r1_0.heur_fin,m8_0.id,m8_0.created_at,m8_0.updated_at,m8_0.annees_experience,m8_0.biographie,c8_0.id,a7_0.id,a7_0.created_at,a7_0.updated_at,a7_0.deleted_at,a7_0.email,a7_0.is_active,m9_0.id,m9_0.created_at,m9_0.updated_at,m9_0.annees_experience,m9_0.biographie,m9_0.cabinet_id,m9_0.deleted_at,m9_0.nom,m9_0.numero_order,m9_0.photo_url,m9_0.prenom,m9_0.specialite,m9_0.teliphone,a7_0.name,a7_0.password,p9_0.id,p9_0.created_at,p9_0.adresse,p9_0.allergie,p9_0.antecedents,p9_0.date_naissance,p9_0.deleted_at,p9_0.groupe_sanguin,p9_0.photo_url,p9_0.sex,p9_0.ville,a7_0.role,c8_0.created_at,c8_0.deleted_at,c8_0.email_enabled,c8_0.email_from_name,c8_0.email_password,c8_0.email_smtp_host,c8_0.email_smtp_port,c8_0.email_username,c8_0.latitude,c8_0.localisation,c8_0.longitude,c8_0.nom,c8_0.specialite,c8_0.status,c8_0.updated_at,c8_0.ville,m8_0.deleted_at,m8_0.nom,m8_0.numero_order,m8_0.photo_url,m8_0.prenom,m8_0.specialite,m8_0.teliphone,u5_0.id,u5_0.created_at,u5_0.updated_at,u5_0.deleted_at,u5_0.email,u5_0.is_active,u5_0.name,u5_0.password,p10_0.id,p10_0.created_at,p10_0.adresse,p10_0.allergie,p10_0.antecedents,p10_0.date_naissance,p10_0.deleted_at,p10_0.groupe_sanguin,p10_0.photo_url,p10_0.sex,p10_0.ville,u5_0.role,r1_0.motif,r1_0.note_interne,p11_0.id,p11_0.created_at,p11_0.adresse,p11_0.allergie,p11_0.antecedents,p11_0.date_naissance,p11_0.deleted_at,p11_0.groupe_sanguin,p11_0.photo_url,p11_0.sex,u6_0.id,u6_0.created_at,u6_0.updated_at,u6_0.deleted_at,u6_0.email,u6_0.is_active,m10_0.id,m10_0.created_at,m10_0.updated_at,m10_0.annees_experience,m10_0.biographie,c10_0.id,a8_0.id,a8_0.created_at,a8_0.updated_at,a8_0.deleted_at,a8_0.email,a8_0.is_active,a8_0.name,a8_0.password,a8_0.role,c10_0.created_at,c10_0.deleted_at,c10_0.email_enabled,c10_0.email_from_name,c10_0.email_password,c10_0.email_smtp_host,c10_0.email_smtp_port,c10_0.email_username,c10_0.latitude,c10_0.localisation,c10_0.longitude,c10_0.nom,c10_0.specialite,c10_0.status,c10_0.updated_at,c10_0.ville,m10_0.deleted_at,m10_0.nom,m10_0.numero_order,m10_0.photo_url,m10_0.prenom,m10_0.specialite,m10_0.teliphone,u6_0.name,u6_0.password,u6_0.role,p11_0.ville,r1_0.status,d1_0.traitement,d2_0.dossier_medical_id,d2_0.id,d2_0.created_at,d2_0.chemin,d2_0.content_type,d2_0.deleted_at,d2_0.nom,d2_0.taille,d2_0.url from dossier_medical d1_0 left join medecin m1_0 on m1_0.id=d1_0.medecin_id and (m1_0.deleted_at IS NULL) left join cabinet c1_0 on c1_0.id=m1_0.cabinet_id and (c1_0.deleted_at IS NULL) left join users a1_0 on a1_0.id=c1_0.admin_id and (a1_0.deleted_at IS NULL) left join medecin m2_0 on a1_0.id=m2_0.user_id and (m2_0.deleted_at IS NULL) left join patient p1_0 on a1_0.id=p1_0.user_id and (p1_0.deleted_at IS NULL) left join users u1_0 on u1_0.id=m1_0.user_id and (u1_0.deleted_at IS NULL) left join patient p2_0 on u1_0.id=p2_0.user_id and (p2_0.deleted_at IS NULL) left join patient p3_0 on p3_0.id=d1_0.patient_id and (p3_0.deleted_at IS NULL) left join users u2_0 on u2_0.id=p3_0.user_id and (u2_0.deleted_at IS NULL) left join medecin m3_0 on u2_0.id=m3_0.user_id and (m3_0.deleted_at IS NULL) left join cabinet c3_0 on c3_0.id=m3_0.cabinet_id and (c3_0.deleted_at IS NULL) left join users a2_0 on a2_0.id=c3_0.admin_id and (a2_0.deleted_at IS NULL) left join rendezvous r1_0 on r1_0.id=d1_0.rendezvous_id and (r1_0.deleted_at IS NULL) left join avis a3_0 on r1_0.id=a3_0.rendezvous_id and (a3_0.deleted_at IS NULL) left join medecin m4_0 on m4_0.id=a3_0.medecin_id and (m4_0.deleted_at IS NULL) left join cabinet c4_0 on c4_0.id=m4_0.cabinet_id and (c4_0.deleted_at IS NULL) left join users a4_0 on a4_0.id=c4_0.admin_id and (a4_0.deleted_at IS NULL) left join medecin m5_0 on a4_0.id=m5_0.user_id and (m5_0.deleted_at IS NULL) left join patient p4_0 on a4_0.id=p4_0.user_id and (p4_0.deleted_at IS NULL) left join users u3_0 on u3_0.id=m4_0.user_id and (u3_0.deleted_at IS NULL) left join patient p5_0 on u3_0.id=p5_0.user_id and (p5_0.deleted_at IS NULL) left join patient p6_0 on p6_0.id=a3_0.patient_id and (p6_0.deleted_at IS NULL) left join users u4_0 on u4_0.id=p6_0.user_id and (u4_0.deleted_at IS NULL) left join medecin m6_0 on u4_0.id=m6_0.user_id and (m6_0.deleted_at IS NULL) left join cabinet c6_0 on c6_0.id=m6_0.cabinet_id and (c6_0.deleted_at IS NULL) left join users a5_0 on a5_0.id=c6_0.admin_id and (a5_0.deleted_at IS NULL) left join users cp1_0 on cp1_0.id=r1_0.cree_par_id and (cp1_0.deleted_at IS NULL) left join medecin m7_0 on cp1_0.id=m7_0.user_id and (m7_0.deleted_at IS NULL) left join cabinet c7_0 on c7_0.id=m7_0.cabinet_id and (c7_0.deleted_at IS NULL) left join users a6_0 on a6_0.id=c7_0.admin_id and (a6_0.deleted_at IS NULL) left join patient p7_0 on a6_0.id=p7_0.user_id and (p7_0.deleted_at IS NULL) left join patient p8_0 on cp1_0.id=p8_0.user_id and (p8_0.deleted_at IS NULL) left join medecin m8_0 on m8_0.id=r1_0.medecin_id and (m8_0.deleted_at IS NULL) left join cabinet c8_0 on c8_0.id=m8_0.cabinet_id and (c8_0.deleted_at IS NULL) left join users a7_0 on a7_0.id=c8_0.admin_id and (a7_0.deleted_at IS NULL) left join medecin m9_0 on a7_0.id=m9_0.user_id and (m9_0.deleted_at IS NULL) left join patient p9_0 on a7_0.id=p9_0.user_id and (p9_0.deleted_at IS NULL) left join users u5_0 on u5_0.id=m8_0.user_id and (u5_0.deleted_at IS NULL) left join patient p10_0 on u5_0.id=p10_0.user_id and (p10_0.deleted_at IS NULL) left join patient p11_0 on p11_0.id=r1_0.patient_id and (p11_0.deleted_at IS NULL) left join users u6_0 on u6_0.id=p11_0.user_id and (u6_0.deleted_at IS NULL) left join medecin m10_0 on u6_0.id=m10_0.user_id and (m10_0.deleted_at IS NULL) left join cabinet c10_0 on c10_0.id=m10_0.cabinet_id and (c10_0.deleted_at IS NULL) left join users a8_0 on a8_0.id=c10_0.admin_id and (a8_0.deleted_at IS NULL) left join document_medical d2_0 on d1_0.id=d2_0.dossier_medical_id and (d2_0.deleted_at IS NULL) where d1_0.id=? and (d1_0.deleted_at IS NULL)
+2026-12-08T16:01:57.633+01:00 ERROR 33268 --- [           main] c.O.C.d.s.AffectationEmailListener       : Email de la demande 3b132d6e-430d-42fd-8594-0a736c1ee4a6 non envoye. Un renvoi est possible.
+
+java.lang.RuntimeException: SMTP indisponible
+	at com.OS.ClinicOs.shared.email.EmailService.sendCabinetHtmlEmail(EmailService.java:91) ~[classes/:na]
+	at com.OS.ClinicOs.dossiermedical.services.AffectationEmailListener.envoyer(AffectationEmailListener.java:34) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.context.event.ApplicationListenerMethodAdapter.doInvoke(ApplicationListenerMethodAdapter.java:392) ~[spring-context-7.0.8.jar:7.0.8]
+	at org.springframework.context.event.ApplicationListenerMethodAdapter.processEvent(ApplicationListenerMethodAdapter.java:270) ~[spring-context-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.event.TransactionalApplicationListenerSynchronization.processEventWithCallbacks(TransactionalApplicationListenerSynchronization.java:65) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.event.TransactionalApplicationListenerSynchronization$PlatformSynchronization.afterCompletion(TransactionalApplicationListenerSynchronization.java:118) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.support.TransactionSynchronizationUtils.invokeAfterCompletion(TransactionSynchronizationUtils.java:202) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.invokeAfterCompletion(AbstractPlatformTransactionManager.java:1046) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.triggerAfterCompletion(AbstractPlatformTransactionManager.java:1021) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.processCommit(AbstractPlatformTransactionManager.java:838) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.transaction.support.AbstractPlatformTransactionManager.commit(AbstractPlatformTransactionManager.java:757) ~[spring-tx-7.0.8.jar:7.0.8]
+	at org.springframework.test.context.transaction.TransactionContext.endTransaction(TransactionContext.java:133) ~[spring-test-7.0.8.jar:7.0.8]
+	at org.springframework.test.context.transaction.TestTransaction.end(TestTransaction.java:135) ~[spring-test-7.0.8.jar:7.0.8]
+	at com.OS.ClinicOs.dossiermedical.DossierAffectationIntegrationTest.echecSMTPConserveLaDemandeEtPermetUnRenvoi(DossierAffectationIntegrationTest.java:171) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
+
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into rendezvous (created_at,updated_at,cree_par_id,date_rendezvous,deleted_at,heur_debut,heur_fin,medecin_id,motif,note_interne,patient_id,status,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and upper(u1_0.email)=upper(?) and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into rendezvous (created_at,updated_at,cree_par_id,date_rendezvous,deleted_at,heur_debut,heur_fin,medecin_id,motif,note_interne,patient_id,status,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and upper(u1_0.email)=upper(?) and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select r1_0.id,r1_0.created_at,r1_0.updated_at,r1_0.cree_par_id,r1_0.date_rendezvous,r1_0.deleted_at,r1_0.heur_debut,r1_0.heur_fin,r1_0.medecin_id,r1_0.motif,r1_0.note_interne,r1_0.patient_id,r1_0.status from rendezvous r1_0 where (r1_0.deleted_at IS NULL) and r1_0.id=? for update
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 where (d1_0.deleted_at IS NULL) and d1_0.rendezvous_id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: insert into dossier_medical (created_at,updated_at,date_consultation,deleted_at,diagnostic,folder_url,medecin_id,observation,patient_id,rendezvous_id,traitement,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into dossier_affectation (created_at,decided_at,patient_id,dossier_id,statut,id) values (?,?,?,?,?,?)
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 where da1_0.id=? for update
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: update dossier_affectation set decided_at=?,patient_id=?,dossier_id=?,statut=? where id=?
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 where da1_0.id=? for update
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 left join patient p1_0 on p1_0.id=d1_0.patient_id and (p1_0.deleted_at IS NULL) left join users u1_0 on u1_0.id=p1_0.user_id and (u1_0.deleted_at IS NULL) where (d1_0.deleted_at IS NULL) and u1_0.id=?
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 where da1_0.id=? for update
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into rendezvous (created_at,updated_at,cree_par_id,date_rendezvous,deleted_at,heur_debut,heur_fin,medecin_id,motif,note_interne,patient_id,status,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and upper(u1_0.email)=upper(?) and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select r1_0.id,r1_0.created_at,r1_0.updated_at,r1_0.cree_par_id,r1_0.date_rendezvous,r1_0.deleted_at,r1_0.heur_debut,r1_0.heur_fin,r1_0.medecin_id,r1_0.motif,r1_0.note_interne,r1_0.patient_id,r1_0.status from rendezvous r1_0 where (r1_0.deleted_at IS NULL) and r1_0.id=? for update
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 where (d1_0.deleted_at IS NULL) and d1_0.rendezvous_id=?
+Hibernate: insert into dossier_medical (created_at,updated_at,date_consultation,deleted_at,diagnostic,folder_url,medecin_id,observation,patient_id,rendezvous_id,traitement,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into dossier_affectation (created_at,decided_at,patient_id,dossier_id,statut,id) values (?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into rendezvous (created_at,updated_at,cree_par_id,date_rendezvous,deleted_at,heur_debut,heur_fin,medecin_id,motif,note_interne,patient_id,status,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and upper(u1_0.email)=upper(?) and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select r1_0.id,r1_0.created_at,r1_0.updated_at,r1_0.cree_par_id,r1_0.date_rendezvous,r1_0.deleted_at,r1_0.heur_debut,r1_0.heur_fin,r1_0.medecin_id,r1_0.motif,r1_0.note_interne,r1_0.patient_id,r1_0.status from rendezvous r1_0 where (r1_0.deleted_at IS NULL) and r1_0.id=? for update
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 where (d1_0.deleted_at IS NULL) and d1_0.rendezvous_id=?
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into users (created_at,updated_at,deleted_at,email,is_active,name,password,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: insert into patient (created_at,adresse,allergie,antecedents,date_naissance,deleted_at,groupe_sanguin,photo_url,sex,user_id,ville,id) values (?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into rendezvous (created_at,updated_at,cree_par_id,date_rendezvous,deleted_at,heur_debut,heur_fin,medecin_id,motif,note_interne,patient_id,status,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and u1_0.email=? and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.updated_at,u1_0.deleted_at,u1_0.email,u1_0.is_active,u1_0.name,u1_0.password,u1_0.role from users u1_0 where (u1_0.deleted_at IS NULL) and upper(u1_0.email)=upper(?) and u1_0.deleted_at is null and u1_0.is_active=true
+Hibernate: select r1_0.id,r1_0.created_at,r1_0.updated_at,r1_0.cree_par_id,r1_0.date_rendezvous,r1_0.deleted_at,r1_0.heur_debut,r1_0.heur_fin,r1_0.medecin_id,r1_0.motif,r1_0.note_interne,r1_0.patient_id,r1_0.status from rendezvous r1_0 where (r1_0.deleted_at IS NULL) and r1_0.id=? for update
+Hibernate: select d1_0.id,d1_0.created_at,d1_0.updated_at,d1_0.date_consultation,d1_0.deleted_at,d1_0.diagnostic,d1_0.folder_url,d1_0.medecin_id,d1_0.observation,d1_0.patient_id,d1_0.rendezvous_id,d1_0.traitement from dossier_medical d1_0 where (d1_0.deleted_at IS NULL) and d1_0.rendezvous_id=?
+Hibernate: select da1_0.id,da1_0.created_at,da1_0.decided_at,da1_0.patient_id,da1_0.dossier_id,da1_0.statut from dossier_affectation da1_0 where da1_0.id=?
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.27 s -- in com.OS.ClinicOs.dossiermedical.DossierAffectationIntegrationTest
+[INFO] Running com.OS.ClinicOs.dossiermedical.OrdenanceServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in com.OS.ClinicOs.dossiermedical.OrdenanceServiceTest
+[INFO] Running com.OS.ClinicOs.home.HomeApiTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.240 s -- in com.OS.ClinicOs.home.HomeApiTest
+[INFO] Running com.OS.ClinicOs.home.HomeServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.147 s -- in com.OS.ClinicOs.home.HomeServiceTest
+[INFO] Running com.OS.ClinicOs.medecin.MedecinCacheTest
+2026-12-08T16:01:58.649+01:00  WARN 33268 --- [           main] c.O.C.s.config.RedisCacheErrorHandler    : Cache GET indisponible : cache=medecins, erreur=IllegalStateException
+2026-12-08T16:01:58.649+01:00  WARN 33268 --- [           main] c.O.C.s.config.RedisCacheErrorHandler    : Cache PUT indisponible : cache=medecins, erreur=IllegalStateException
+2026-12-08T16:01:58.649+01:00  WARN 33268 --- [           main] c.O.C.s.config.RedisCacheErrorHandler    : Cache CLEAR indisponible : cache=medecins, erreur=IllegalStateException
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.480 s -- in com.OS.ClinicOs.medecin.MedecinCacheTest
+[INFO] Running com.OS.ClinicOs.medecin.MedecinControllersTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.506 s -- in com.OS.ClinicOs.medecin.MedecinControllersTest
+[INFO] Running com.OS.ClinicOs.medecin.MedecinServiceTest
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.776 s -- in com.OS.ClinicOs.medecin.MedecinServiceTest
+[INFO] Running com.OS.ClinicOs.medecin.SoftDeleteMedecinTest
+2026-12-08T16:02:01.051+01:00  INFO 33268 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.OS.ClinicOs.medecin.SoftDeleteMedecinTest]: SoftDeleteMedecinTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T16:02:01.125+01:00  INFO 33268 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.OS.ClinicOs.ClinicOsApplication for test class com.OS.ClinicOs.medecin.SoftDeleteMedecinTest
+2026-12-08T16:02:01.125+01:00  INFO 33268 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.OS.ClinicOs.medecin.SoftDeleteMedecinTest]: SoftDeleteMedecinTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T16:02:01.151+01:00  INFO 33268 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.OS.ClinicOs.ClinicOsApplication for test class com.OS.ClinicOs.medecin.SoftDeleteMedecinTest
+2026-12-08T16:02:01.155+01:00  INFO 33268 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.7)
+
+2026-12-08T16:02:01.201+01:00  INFO 33268 --- [           main] c.O.C.medecin.SoftDeleteMedecinTest      : Starting SoftDeleteMedecinTest using Java 21.0.12.1 with PID 33268 (started by PC in C:\Users\PC\Desktop\CabinetOs_Saas\ClinicOs)
+2026-12-08T16:02:01.201+01:00  INFO 33268 --- [           main] c.O.C.medecin.SoftDeleteMedecinTest      : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T16:02:01.475+01:00  INFO 33268 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-08T16:02:01.475+01:00  INFO 33268 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T16:02:01.624+01:00  INFO 33268 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 146 ms. Found 26 JPA repository interfaces.
+2026-12-08T16:02:01.643+01:00  INFO 33268 --- [           main] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-12-08T16:02:01.657+01:00  INFO 33268 --- [           main] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:9bcac0af-0fa9-4544-bd5f-682a372b61b3;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-08T16:02:01.731+01:00  INFO 33268 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-08T16:02:01.763+01:00  INFO 33268 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T16:02:01.767+01:00  WARN 33268 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-08T16:02:01.767+01:00  INFO 33268 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:9bcac0af-0fa9-4544-bd5f-682a372b61b3]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: 9BCAC0AF-0FA9-4544-BD5F-682A372B61B3/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-08T16:02:02.133+01:00  INFO 33268 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: drop table if exists abonnement cascade 
+Hibernate: drop table if exists application cascade 
+Hibernate: drop table if exists audit_log cascade 
+Hibernate: drop table if exists avis cascade 
+Hibernate: drop table if exists cabinet cascade 
+Hibernate: drop table if exists candidateprofil cascade 
+Hibernate: drop table if exists chat_conversation cascade 
+Hibernate: drop table if exists chat_lecture cascade 
+Hibernate: drop table if exists chat_message cascade 
+Hibernate: drop table if exists disponibilite_medcin cascade 
+Hibernate: drop table if exists document_medical cascade 
+Hibernate: drop table if exists dossier_affectation cascade 
+Hibernate: drop table if exists dossier_medical cascade 
+Hibernate: drop table if exists indisponibilite cascade 
+Hibernate: drop table if exists interviews cascade 
+Hibernate: drop table if exists joboofre cascade 
+Hibernate: drop table if exists medecin cascade 
+Hibernate: drop table if exists notification cascade 
+Hibernate: drop table if exists ordonnance cascade 
+Hibernate: drop table if exists paiement cascade 
+Hibernate: drop table if exists patient cascade 
+Hibernate: drop table if exists planabonnement cascade 
+Hibernate: drop table if exists refresh_token cascade 
+Hibernate: drop table if exists rendezvous cascade 
+Hibernate: drop table if exists secretaire cascade 
+Hibernate: drop table if exists users cascade 
+Hibernate: create table abonnement (created_at timestamp(6), date_annulation timestamp(6), date_debut timestamp(6), date_fin timestamp(6), deleted_at timestamp(6), prochain_facturation timestamp(6), cabinet_id uuid, id uuid not null, plan_abonnement_id uuid, stripe_customer_id varchar(255), stripe_subscription_id varchar(255), status enum ('ACTIF','ANNULE','EXPIRE','SUSPENDU'), primary key (id))
+Hibernate: create table application (applied_at timestamp(6), cabinet_id uuid, candidate_id uuid, id uuid not null, job_offre_id uuid, cover_littre varchar(255), cv_url varchar(255), status varchar(255), primary key (id))
+Hibernate: create table audit_log (created_at timestamp(6), id bigint generated by default as identity, cabinet_id uuid, user_id uuid, description varchar(255), entite varchar(255), ip_adress varchar(255), user_agent varchar(255), action enum ('CREATE','DELETE','READ','UPDATE'), primary key (id))
+Hibernate: create table avis (note integer not null, created_at timestamp(6), deleted_at timestamp(6), id uuid not null, medecin_id uuid, patient_id uuid, rendezvous_id uuid unique, commentaire varchar(255), status enum ('MASQUE','PUBLIE','SIGNALE'), primary key (id))
+Hibernate: create table cabinet (email_enabled boolean, email_smtp_port integer, latitude float(53), longitude float(53), created_at timestamp(6), deleted_at timestamp(6), updated_at timestamp(6), admin_id uuid, id uuid not null, email_from_name varchar(255), email_password varchar(255), email_smtp_host varchar(255), email_username varchar(255), localisation varchar(255), nom varchar(255), specialite varchar(255), ville varchar(255), status enum ('ACTIF','INACTIF'), primary key (id))
+Hibernate: create table candidateprofil (created_at timestamp(6), id uuid not null, user_id uuid unique, bio varchar(255), city varchar(255), cv_url varchar(255), experienec_year varchar(255), specialite varchar(255), primary key (id))
+Hibernate: create table chat_conversation (created_at timestamp(6), deleted_at timestamp(6), dernier_message_at timestamp(6), updated_at timestamp(6), cabinet_id uuid, id uuid not null, patient_id uuid, type enum ('EQUIPE','PATIENT_MEDECIN','PATIENT_SECRETAIRE'), primary key (id))
+Hibernate: create table chat_lecture (dernier_lu_at timestamp(6), conversation_id uuid, id uuid not null, user_id uuid, primary key (id), unique (conversation_id, user_id))
+Hibernate: create table chat_message (deleted_at timestamp(6), envoye_at timestamp(6), conversation_id uuid, expediteur_id uuid, id uuid not null, contenu TEXT, primary key (id))
+Hibernate: create table disponibilite_medcin (actif boolean, dure_creneau integer not null, heur_debut time(0), heur_fin time(0), pause_debut time(0), pause_fin time(0), created_at timestamp(6), deleted_at timestamp(6), id bigint generated by default as identity, medecin_id uuid, joursemaine enum ('DIMANCHE','JEUDI','LUNDI','MARDI','MERCREDI','SAMEDI','VENDREDI'), primary key (id))
+Hibernate: create table document_medical (created_at timestamp(6), deleted_at timestamp(6), taille bigint, dossier_medical_id uuid, id uuid not null, chemin varchar(500) not null, nom varchar(500) not null, url varchar(500), content_type varchar(255), primary key (id))
+Hibernate: create table dossier_affectation (created_at timestamp(6), decided_at timestamp(6), dossier_id uuid not null unique, id uuid not null, patient_id uuid not null, statut enum ('ACCEPTEE','EN_ATTENTE','REFUSEE') not null, primary key (id))
+Hibernate: create table dossier_medical (created_at timestamp(6), date_consultation timestamp(6), deleted_at timestamp(6), updated_at timestamp(6), id uuid not null, medecin_id uuid, patient_id uuid, rendezvous_id uuid unique, folder_url varchar(500), diagnostic varchar(255), observation varchar(255), traitement varchar(255), primary key (id))
+Hibernate: create table indisponibilite (created_at timestamp(6), date_debut timestamp(6), date_fin timestamp(6), deleted_at timestamp(6), id bigint generated by default as identity, medecin_id uuid, motif varchar(255), type enum ('AUTRE','CONGE','FORMATION','URGENCE'), primary key (id))
+Hibernate: create table interviews (duration_minutes integer, score integer, created_at timestamp(6), scheduled_at timestamp(6), updated_at timestamp(6), application_id uuid, id uuid not null, interviewer_id uuid, feedback TEXT, location varchar(255), notes TEXT, status enum ('CANCELLED','COMPLETED','NO_SHOW','RESCHEDULED','SCHEDULED'), type enum ('ONLINE','ON_SITE','PHONE'), primary key (id))
+Hibernate: create table joboofre (created_at timestamp(6), deadline timestamp(6), cabinet_id uuid, created_by uuid, id uuid not null, city varchar(255), description varchar(255), specialite varchar(255), titre varchar(255), contrattype enum ('CDD','CDI','INTERIM','LIBERAL','STAGE','VACATION'), status enum ('BROUILLON','EXPIREE','FERMEE','PUBLIEE'), primary key (id))
+Hibernate: create table medecin (annees_experience integer, created_at timestamp(6), deleted_at timestamp(6), updated_at timestamp(6), cabinet_id uuid, id uuid not null, user_id uuid unique, photo_url varchar(500), biographie varchar(255), nom varchar(255), numero_order varchar(255), prenom varchar(255), specialite varchar(255), teliphone varchar(255), primary key (id))
+Hibernate: create table notification (lu boolean, date_envoi timestamp(6), date_lecture timestamp(6), deleted_at timestamp(6), id bigint generated by default as identity, cabinet_id uuid, user_id uuid, message varchar(255), titre varchar(255), canal enum ('EMAIL','IN_APP','PUSH'), status enum ('ECHEC','ENVOYEE','EN_ATTENTE'), type enum ('ACTIVITE_MEDECIN','ANNULATION','COMPTE_CREE','PUBLICATION','RAPPEL','RDV_CONFIRMATION','RDV_CREE','RDV_REPORTE'), primary key (id))
+Hibernate: create table ordonnance (created_at timestamp(6), date_prescription timestamp(6), deleted_at timestamp(6), id bigint generated by default as identity, dossier_medical_id uuid, medecin_id uuid, patient_id uuid, instruction_generale varchar(255), status enum ('ACTIVE','ANNULEE','TERMINEE'), primary key (id))
+Hibernate: create table paiement (montant numeric(38,2), created_at timestamp(6), date_paiement timestamp(6), deleted_at timestamp(6), abonnement_id uuid, cabinet_id uuid, id uuid not null, devis varchar(255), stripe_payment_id varchar(255), status enum ('ECHEC','EN_ATTENTE','PAYE','REMBOURSE'), primary key (id))
+Hibernate: create table patient (date_naissance date, created_at timestamp(6), deleted_at timestamp(6), id uuid not null, user_id uuid unique, photo_url varchar(500), adresse varchar(255), allergie varchar(255), antecedents varchar(255), groupe_sanguin varchar(255), ville varchar(255), sex enum ('FEM','HOME'), primary key (id))
+Hibernate: create table planabonnement (actif boolean not null, max_rdv_mensuels integer not null, max_secretaires integer not null, maxpatient integer, prix_annuel numeric(38,2), prix_mensuel numeric(38,2), id uuid not null, code varchar(255), description varchar(255), fonctionnalites varchar(255), name varchar(255), primary key (id))
+Hibernate: create table refresh_token (revoked boolean not null, created_at timestamp(6), date_expiration timestamp(6), id uuid not null, user_id uuid, devis_info varchar(255), ip_address varchar(255), token_hash varchar(255), primary key (id))
+Hibernate: create table rendezvous (date_rendezvous date, heur_debut time(0), heur_fin time(0), created_at timestamp(6), deleted_at timestamp(6), updated_at timestamp(6), cree_par_id uuid, id uuid not null, medecin_id uuid, patient_id uuid, motif varchar(255), note_interne varchar(255), status enum ('ABSENT','ANNULE','CONFIRME','EN_ATTENTE','TERMINE'), primary key (id))
+Hibernate: create table secretaire (created_at timestamp(6), date_embauche timestamp(6), deleted_at timestamp(6), updated_at timestamp(6), cabinet_id uuid, id uuid not null, user_id uuid unique, adresse varchar(255), nom varchar(255), prenom varchar(255), teliphone varchar(255), primary key (id))
+Hibernate: create table users (is_active boolean not null, created_at timestamp(6), deleted_at timestamp(6), updated_at timestamp(6), id uuid not null, email varchar(255), name varchar(255), password varchar(255), role enum ('ADMIN','MEDECIN','PATIENT','SECRETAIRE','SUPER_ADMIN'), primary key (id))
+Hibernate: alter table if exists abonnement add constraint FK15tveiekvlxiiqd8mink4vpxh foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists abonnement add constraint FKem652e3n73mpcu1c3e0krddwu foreign key (plan_abonnement_id) references planabonnement
+Hibernate: alter table if exists application add constraint FKaqe6l88i180rh8i69tlbck5ad foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists application add constraint FKrvcidmmkj5dg5ewwynd569rqd foreign key (candidate_id) references candidateprofil
+Hibernate: alter table if exists application add constraint FK1tvjjamp5j9hktmuaq7kjq4ib foreign key (job_offre_id) references joboofre
+Hibernate: alter table if exists audit_log add constraint FKavy78hagd2449y6ac74hhv56d foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists audit_log add constraint FKk4alalwu62gj4tfbgfefll3tu foreign key (user_id) references users
+Hibernate: alter table if exists avis add constraint FK50ut3m3bqycucjcmra08lolfi foreign key (medecin_id) references medecin
+Hibernate: alter table if exists avis add constraint FKe11kckabl6ggetlcq2s3ca1sm foreign key (patient_id) references patient
+Hibernate: alter table if exists avis add constraint FK4p8vpeerwdbaaxt8ewm6k8mnu foreign key (rendezvous_id) references rendezvous
+Hibernate: alter table if exists cabinet add constraint FKkwihonv8544un8ljia6q2di6w foreign key (admin_id) references users
+Hibernate: alter table if exists candidateprofil add constraint FKakpj7ykgagrma0ggnoq4gqe39 foreign key (user_id) references users
+Hibernate: alter table if exists chat_conversation add constraint FK52467ko0ah2jvdmmv4vcbhtq2 foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists chat_conversation add constraint FKgmnr31yj8ya5j8bi6xgfed8cu foreign key (patient_id) references patient
+Hibernate: alter table if exists chat_lecture add constraint FKe3ft7y8yk7qln8rbjkrh699ew foreign key (conversation_id) references chat_conversation
+Hibernate: alter table if exists chat_lecture add constraint FKt6kxooem2fbid5i3put5xsbbd foreign key (user_id) references users
+Hibernate: alter table if exists chat_message add constraint FK2ojdav5p4lsot6u8fllhp3h7k foreign key (conversation_id) references chat_conversation
+Hibernate: alter table if exists chat_message add constraint FKnmy5avd7s7p11m2pf49iip858 foreign key (expediteur_id) references users
+Hibernate: alter table if exists disponibilite_medcin add constraint FK9y9ejgevq5pmi7evl6wsruvq4 foreign key (medecin_id) references medecin
+Hibernate: alter table if exists document_medical add constraint FK5fibtunoloyntn0wabuu03lak foreign key (dossier_medical_id) references dossier_medical
+Hibernate: alter table if exists dossier_affectation add constraint FKctemkocamssbdvodp4l6kqq36 foreign key (patient_id) references patient
+Hibernate: alter table if exists dossier_affectation add constraint FK9h2l7qriaqcmkngpp4351cfxu foreign key (dossier_id) references dossier_medical
+Hibernate: alter table if exists dossier_medical add constraint FKgdcll3v8fve4rej9f8lxiqbpw foreign key (medecin_id) references medecin
+Hibernate: alter table if exists dossier_medical add constraint FKhacw8x7861tc1hne9q1tbyi9g foreign key (patient_id) references patient
+Hibernate: alter table if exists dossier_medical add constraint FK9sdhgs1jrnyx5b10ffxbfbypa foreign key (rendezvous_id) references rendezvous
+Hibernate: alter table if exists indisponibilite add constraint FKb7qd0d2gh51q1dxj1llkqakhv foreign key (medecin_id) references medecin
+Hibernate: alter table if exists interviews add constraint FK3g0qy21ck5kb5kd7kalod5l6j foreign key (application_id) references application
+Hibernate: alter table if exists interviews add constraint FK9xllui3e3lhrxkfmffxdc37yw foreign key (interviewer_id) references users
+Hibernate: alter table if exists joboofre add constraint FK96f4vdltaigw8k57dn51t03qn foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists joboofre add constraint FKr5cu1942ti7tuac4gvmg786dv foreign key (created_by) references users
+Hibernate: alter table if exists medecin add constraint FK5y4fk7506rowniniepqelyj70 foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists medecin add constraint FKgaiiv5xd4k3ij13qjfwxyloxy foreign key (user_id) references users
+Hibernate: alter table if exists notification add constraint FKocukuenkmoipmghd05yj0vh9m foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists notification add constraint FKnk4ftb5am9ubmkv1661h15ds9 foreign key (user_id) references users
+Hibernate: alter table if exists ordonnance add constraint FK1wpwnvfxb5hbbudvrv5un8t4c foreign key (dossier_medical_id) references dossier_medical
+Hibernate: alter table if exists ordonnance add constraint FKm1dn0w5n63jmjmxx25raq4xxq foreign key (medecin_id) references medecin
+Hibernate: alter table if exists ordonnance add constraint FKpyrgsls35n0ttep37dwdyhv85 foreign key (patient_id) references patient
+Hibernate: alter table if exists paiement add constraint FKjlhdcmw8qbtomurx9wo7hupbf foreign key (abonnement_id) references abonnement
+Hibernate: alter table if exists paiement add constraint FKc3k6q9ex9iexps06rftq3gref foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists patient add constraint FKie6vajiyur53rjcl5nc2pe83t foreign key (user_id) references users
+Hibernate: alter table if exists refresh_token add constraint FKjtx87i0jvq2svedphegvdwcuy foreign key (user_id) references users
+Hibernate: alter table if exists rendezvous add constraint FKg7ypigrlfacxhm4uo3babfjv7 foreign key (cree_par_id) references users
+Hibernate: alter table if exists rendezvous add constraint FK99rj0yecfqe4pm326ns3wggll foreign key (medecin_id) references medecin
+Hibernate: alter table if exists rendezvous add constraint FKlpgg8chyu99ff84cjxwj4sea6 foreign key (patient_id) references patient
+Hibernate: alter table if exists secretaire add constraint FKneqift0ar3j1m5to03frxlero foreign key (cabinet_id) references cabinet
+Hibernate: alter table if exists secretaire add constraint FK1wskli4xaq55u1gdrpw1dqc6b foreign key (user_id) references users
+2026-12-08T16:02:02.202+01:00  INFO 33268 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T16:02:02.559+01:00  INFO 33268 --- [           main] c.O.C.medecin.SoftDeleteMedecinTest      : Started SoftDeleteMedecinTest in 1.404 seconds (process running for 24.132)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select m1_0.id from medecin m1_0 where (m1_0.deleted_at IS NULL) and m1_0.numero_order=? and m1_0.deleted_at is null fetch first ? rows only
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: update medecin set updated_at=?,annees_experience=?,biographie=?,cabinet_id=?,deleted_at=?,nom=?,numero_order=?,photo_url=?,prenom=?,specialite=?,teliphone=?,user_id=? where id=?
+Hibernate: select m1_0.id,m1_0.created_at,m1_0.updated_at,m1_0.annees_experience,m1_0.biographie,m1_0.cabinet_id,m1_0.deleted_at,m1_0.nom,m1_0.numero_order,m1_0.photo_url,m1_0.prenom,m1_0.specialite,m1_0.teliphone,m1_0.user_id from medecin m1_0 where (m1_0.deleted_at IS NULL)
+Hibernate: update medecin set updated_at=?,annees_experience=?,biographie=?,cabinet_id=?,deleted_at=?,nom=?,numero_order=?,photo_url=?,prenom=?,specialite=?,teliphone=?,user_id=? where id=?
+Hibernate: select m1_0.id,m1_0.created_at,m1_0.updated_at,m1_0.annees_experience,m1_0.biographie,m1_0.cabinet_id,m1_0.deleted_at,m1_0.nom,m1_0.numero_order,m1_0.photo_url,m1_0.prenom,m1_0.specialite,m1_0.teliphone,m1_0.user_id from medecin m1_0 where (m1_0.deleted_at IS NULL)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: update medecin set updated_at=?,annees_experience=?,biographie=?,cabinet_id=?,deleted_at=?,nom=?,numero_order=?,photo_url=?,prenom=?,specialite=?,teliphone=?,user_id=? where id=?
+Hibernate: select m1_0.id,m1_0.created_at,m1_0.updated_at,m1_0.annees_experience,m1_0.biographie,m1_0.cabinet_id,m1_0.deleted_at,m1_0.nom,m1_0.numero_order,m1_0.photo_url,m1_0.prenom,m1_0.specialite,m1_0.teliphone,m1_0.user_id from medecin m1_0 where (m1_0.deleted_at IS NULL)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: update medecin set updated_at=?,annees_experience=?,biographie=?,cabinet_id=?,deleted_at=?,nom=?,numero_order=?,photo_url=?,prenom=?,specialite=?,teliphone=?,user_id=? where id=?
+Hibernate: select m1_0.id,m1_0.created_at,m1_0.updated_at,m1_0.annees_experience,m1_0.biographie,m1_0.cabinet_id,m1_0.deleted_at,m1_0.nom,m1_0.numero_order,m1_0.photo_url,m1_0.prenom,m1_0.specialite,m1_0.teliphone,m1_0.user_id from medecin m1_0 where (m1_0.deleted_at IS NULL)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: update medecin set updated_at=?,annees_experience=?,biographie=?,cabinet_id=?,deleted_at=?,nom=?,numero_order=?,photo_url=?,prenom=?,specialite=?,teliphone=?,user_id=? where id=?
+Hibernate: select m1_0.id from medecin m1_0 where (m1_0.deleted_at IS NULL) and m1_0.numero_order=? and m1_0.deleted_at is null fetch first ? rows only
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: update medecin set updated_at=?,annees_experience=?,biographie=?,cabinet_id=?,deleted_at=?,nom=?,numero_order=?,photo_url=?,prenom=?,specialite=?,teliphone=?,user_id=? where id=?
+Hibernate: select m1_0.id,m1_0.created_at,m1_0.updated_at,m1_0.annees_experience,m1_0.biographie,m1_0.cabinet_id,m1_0.deleted_at,m1_0.nom,m1_0.numero_order,m1_0.photo_url,m1_0.prenom,m1_0.specialite,m1_0.teliphone,m1_0.user_id from medecin m1_0 where (m1_0.deleted_at IS NULL)
+Hibernate: insert into medecin (created_at,updated_at,annees_experience,biographie,cabinet_id,deleted_at,nom,numero_order,photo_url,prenom,specialite,teliphone,user_id,id) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: update medecin set updated_at=?,annees_experience=?,biographie=?,cabinet_id=?,deleted_at=?,nom=?,numero_order=?,photo_url=?,prenom=?,specialite=?,teliphone=?,user_id=? where id=?
+Hibernate: select m1_0.id,m1_0.created_at,m1_0.updated_at,m1_0.annees_experience,m1_0.biographie,m1_0.cabinet_id,m1_0.deleted_at,m1_0.nom,m1_0.numero_order,m1_0.photo_url,m1_0.prenom,m1_0.specialite,m1_0.teliphone,m1_0.user_id from medecin m1_0 where (m1_0.deleted_at IS NULL)
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.689 s -- in com.OS.ClinicOs.medecin.SoftDeleteMedecinTest
+[INFO] Running com.OS.ClinicOs.notification.NotificationControllerTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in com.OS.ClinicOs.notification.NotificationControllerTest
+[INFO] Running com.OS.ClinicOs.notification.NotificationServiceTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.206 s -- in com.OS.ClinicOs.notification.NotificationServiceTest
+[INFO] Running com.OS.ClinicOs.patient.PatientControllerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.203 s -- in com.OS.ClinicOs.patient.PatientControllerTest
+[INFO] Running com.OS.ClinicOs.patient.PatientServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.OS.ClinicOs.patient.PatientServiceTest
+[INFO] Running com.OS.ClinicOs.planning.PlanningControllerTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.408 s -- in com.OS.ClinicOs.planning.PlanningControllerTest
+[INFO] Running com.OS.ClinicOs.planning.PlanningServiceTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.260 s -- in com.OS.ClinicOs.planning.PlanningServiceTest
+[INFO] Running com.OS.ClinicOs.renezvous.RendezvousControllerTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.579 s -- in com.OS.ClinicOs.renezvous.RendezvousControllerTest
+[INFO] Running com.OS.ClinicOs.renezvous.RendezvousServiceTest
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.158 s -- in com.OS.ClinicOs.renezvous.RendezvousServiceTest
+[INFO] Running com.OS.ClinicOs.secretaire.SecretaireControllerTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.387 s -- in com.OS.ClinicOs.secretaire.SecretaireControllerTest
+[INFO] Running com.OS.ClinicOs.secretaire.SecretaireServiceTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in com.OS.ClinicOs.secretaire.SecretaireServiceTest
+[INFO] Running com.OS.ClinicOs.Security.JwtServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.501 s -- in com.OS.ClinicOs.Security.JwtServiceTest
+[INFO] Running com.OS.ClinicOs.Security.RoleAuthorizationTest
+2026-12-08T16:02:05.674+01:00  INFO 33268 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.OS.ClinicOs.Security.RoleAuthorizationTest]: RoleAuthorizationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T16:02:05.772+01:00  INFO 33268 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.OS.ClinicOs.ClinicOsApplication for test class com.OS.ClinicOs.Security.RoleAuthorizationTest
+2026-12-08T16:02:05.778+01:00  INFO 33268 --- [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.OS.ClinicOs.Security.RoleAuthorizationTest]: RoleAuthorizationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-08T16:02:05.792+01:00  INFO 33268 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.OS.ClinicOs.ClinicOsApplication for test class com.OS.ClinicOs.Security.RoleAuthorizationTest
+2026-12-08T16:02:05.901+01:00  INFO 33268 --- [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.7)
+
+2026-12-08T16:02:05.990+01:00  INFO 33268 --- [           main] c.O.C.Security.RoleAuthorizationTest     : Starting RoleAuthorizationTest using Java 21.0.12.1 with PID 33268 (started by PC in C:\Users\PC\Desktop\CabinetOs_Saas\ClinicOs)
+2026-12-08T16:02:05.990+01:00  INFO 33268 --- [           main] c.O.C.Security.RoleAuthorizationTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T16:02:07.964+01:00  INFO 33268 --- [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-12-08T16:02:07.964+01:00  WARN 33268 --- [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-12-08T16:02:08.937+01:00  WARN 33268 --- [           main] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-12-08T16:02:09.184+01:00  INFO 33268 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T16:02:09.185+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T16:02:09.187+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-08T16:02:09.235+01:00  INFO 33268 --- [           main] c.O.C.Security.RoleAuthorizationTest     : Started RoleAuthorizationTest in 3.334 seconds (process running for 30.806)
+[INFO] Tests run: 65, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.153 s -- in com.OS.ClinicOs.Security.RoleAuthorizationTest
+[INFO] Running com.OS.ClinicOs.shared.CorsConfigTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.279 s -- in com.OS.ClinicOs.shared.CorsConfigTest
+[INFO] Running com.OS.ClinicOs.shared.EmailServiceTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.527 s -- in com.OS.ClinicOs.shared.EmailServiceTest
+[INFO] Running com.OS.ClinicOs.shared.FileStorageServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.147 s -- in com.OS.ClinicOs.shared.FileStorageServiceTest
+[INFO] Running com.OS.ClinicOs.shared.GlobalExceptionTest
+2026-12-08T16:02:12.810+01:00  INFO 33268 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-08T16:02:12.810+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T16:02:12.810+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-08T16:02:12.942+01:00  INFO 33268 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-08T16:02:12.942+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T16:02:12.942+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-08T16:02:12.942+01:00 ERROR 33268 --- [           main] c.O.C.shared.exception.GlobalException   : Erreur interne non geree
+
+java.lang.IllegalStateException: sensitive-internal-detail
+	at com.OS.ClinicOs.shared.GlobalExceptionTest.unexpectedFailureDoesNotExposeItsMessage(GlobalExceptionTest.java:74) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
+
+2026-12-08T16:02:12.986+01:00  INFO 33268 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-08T16:02:12.986+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T16:02:12.986+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-08T16:02:12.999+01:00  INFO 33268 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-08T16:02:12.999+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T16:02:12.999+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-08T16:02:12.999+01:00 ERROR 33268 --- [           main] c.O.C.shared.exception.GlobalException   : Erreur interne non geree
+
+org.springframework.jdbc.BadSqlGrammarException: query; bad SQL grammar [SELECT private_data]
+	at com.OS.ClinicOs.shared.GlobalExceptionTest.malformedSqlIsAnInternalErrorRatherThanAnOutage(GlobalExceptionTest.java:54) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
+Caused by: java.sql.SQLException
+	... 82 common frames omitted
+
+2026-12-08T16:02:13.019+01:00  INFO 33268 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-08T16:02:13.019+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T16:02:13.019+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-08T16:02:13.019+01:00 ERROR 33268 --- [           main] c.O.C.shared.exception.GlobalException   : Conflit d'integrite des donnees
+
+org.springframework.dao.DataIntegrityViolationException: private-table
+	at com.OS.ClinicOs.shared.GlobalExceptionTest.integrityConflictUses409RatherThanGenericDatabaseHandler(GlobalExceptionTest.java:47) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
+
+2026-12-08T16:02:13.042+01:00  INFO 33268 --- [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-08T16:02:13.042+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T16:02:13.042+01:00  INFO 33268 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-08T16:02:13.042+01:00 ERROR 33268 --- [           main] c.O.C.shared.exception.GlobalException   : Base de donnees indisponible
+
+org.springframework.dao.DataAccessResourceFailureException: private-host:5432
+	at com.OS.ClinicOs.shared.GlobalExceptionTest.databaseUnavailableReturns503WithoutTechnicalDetails(GlobalExceptionTest.java:38) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:701) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:502) ~[junit-platform-commons-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:45) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:123) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70) ~[junit-jupiter-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:138) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58) ~[junit-platform-engine-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:246) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:218) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:179) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:108) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:157) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:125) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:57) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:56) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:58) ~[junit-platform-launcher-6.0.3.jar:6.0.3]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125) ~[surefire-api-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
+
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.265 s -- in com.OS.ClinicOs.shared.GlobalExceptionTest
+[INFO] Running com.OS.ClinicOs.statistique.StatistiqueActiviteTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.OS.ClinicOs.statistique.StatistiqueActiviteTest
+[INFO] Running com.OS.ClinicOs.user.UserControllerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.OS.ClinicOs.user.UserControllerTest
+[INFO] Running com.OS.ClinicOs.user.UserServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.OS.ClinicOs.user.UserServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 536, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ ClinicOs ---
+[INFO] Building jar: C:\Users\PC\Desktop\CabinetOs_Saas\ClinicOs\target\ClinicOs.jar
+[INFO] 
+[INFO] --- spring-boot:4.0.7:repackage (repackage) @ ClinicOs ---
+[INFO] Replacing main artifact C:\Users\PC\Desktop\CabinetOs_Saas\ClinicOs\target\ClinicOs.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\PC\Desktop\CabinetOs_Saas\ClinicOs\target\ClinicOs.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:08 min
+[INFO] Finished at: 2026-12-08T16:02:17+01:00
+[INFO] ------------------------------------------------------------------------
